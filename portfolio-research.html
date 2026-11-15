@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Joker AI — US Portfolio Deep Research &amp; Short Data</title>
+<meta name="description" content="Deep research on 12 US portfolio holdings: positions, short interest, daily short volume, analyst consensus and strategy. Data: Moomoo OpenD + CNBC / Yahoo Finance / brokerage research.">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<style>
+:root{
+  --bg:#0b1120; --card:#12192b; --border:#24304a;
+  --text:#e8eaf2; --muted:#94a3b8;
+  --accent:#3b82f6; --success:#22c55e; --danger:#ef4444; --warning:#f59e0b;
+  --info:#06b6d4; --gold:#d4af37;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+html{font-size:16px;}
+body{background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;line-height:1.55;padding:20px;}
+.wrap{max-width:1100px;margin:0 auto;}
+header{border-bottom:1px solid var(--border);padding:24px 0;margin-bottom:28px;display:flex;flex-wrap:wrap;gap:16px;align-items:center;}
+.brand{font-size:1.35rem;font-weight:800;letter-spacing:-0.02em;color:var(--accent);}
+.brand span{color:var(--text);font-weight:400;}
+.meta{color:var(--muted);font-size:0.86rem;display:flex;flex-wrap:wrap;gap:12px;align-items:center;}
+.meta b{color:var(--text);}
+.kicker{color:var(--accent);font-weight:700;}
+.tag{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:999px;font-size:0.75rem;font-weight:700;border:1px solid var(--border);background:#0f172a;color:var(--muted);margin-left:6px;}
+.tag.moomoo{color:#f59e0b;border-color:#f59e0b;background:rgba(245,158,11,.12);}
+.tag.yahoo{color:#7b2cbf;border-color:#7b2cbf;background:rgba(123,44,191,.12);}
+.tag.cnbc{color:#ef4444;border-color:#ef4444;background:rgba(239,68,68,.12);}
+.tag.broker{color:#2563eb;border-color:#2563eb;background:rgba(37,99,235,.12);}
+.section{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:24px;margin-bottom:26px;}
+.section-title{font-size:1.15rem;font-weight:800;margin-bottom:8px;display:flex;align-items:center;gap:10px;color:var(--text);}
+.section-title .kicker{color:var(--accent);}
+.sub{color:var(--muted);font-size:0.85rem;margin-bottom:18px;}
+h2{font-size:1rem;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin:22px 0 10px;font-weight:700;}
+.kpi-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:10px;}
+.kpi{background:#0f172a;border:1px solid var(--border);border-radius:12px;padding:16px 14px;}
+.kpi .v{font-size:1.45rem;font-weight:800;letter-spacing:-.01em;line-height:1.2;}
+.kpi .l{font-size:.75rem;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;margin-top:4px;}
+.kpi .s{font-size:.78rem;color:var(--muted);margin-top:3px;}
+.pos{color:var(--success);} .neg{color:var(--danger);} .neu{color:var(--warning);}
+table{width:100%;border-collapse:collapse;font-size:13.5px;margin-top:6px;}
+th{text-align:left;font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);padding:9px 8px;border-bottom:1px solid var(--border);white-space:nowrap;}
+td{padding:10px 8px;border-bottom:1px solid #1a2439;font-variant-numeric:tabular-nums;}
+tr:last-child td{border-bottom:none;}
+td.num,th.num{text-align:right;}
+.bar-row{display:grid;grid-template-columns:56px 1fr 74px;align-items:center;gap:10px;margin:7px 0;font-size:13px;}
+.bar-track{background:#0f172a;border-radius:6px;height:14px;overflow:hidden;border:1px solid var(--border);}
+.bar-fill{height:100%;border-radius:5px;}
+.bar-val{color:var(--muted);font-size:12px;text-align:right;font-variant-numeric:tabular-nums;}
+.legend{font-size:12px;color:var(--muted);margin-top:10px;}
+.stock-card{background:#0f172a;border:1px solid var(--border);border-left:4px solid var(--muted);border-radius:10px;padding:16px 18px;margin-bottom:14px;}
+.stock-card.core{border-left-color:var(--success);}
+.stock-card.watch{border-left-color:var(--warning);}
+.stock-card.risk{border-left-color:var(--danger);}
+.stock-card.oddball{border-left-color:var(--info);}
+.stock-head{display:flex;flex-wrap:wrap;gap:10px;align-items:baseline;margin-bottom:6px;}
+.stock-head .sym{font-size:1.05rem;font-weight:800;}
+.stock-head .name{color:var(--muted);font-size:.85rem;}
+.stock-head .px{margin-left:auto;font-weight:700;font-variant-numeric:tabular-nums;}
+.stock-card p{font-size:13.5px;color:var(--ink,#cbd5e1);margin:6px 0;}
+.stock-card .verdict{display:inline-block;margin-top:8px;padding:4px 12px;border-radius:999px;font-size:12px;font-weight:800;letter-spacing:.03em;}
+.verdict.hold{background:rgba(34,197,94,.15);color:var(--success);border:1px solid rgba(34,197,94,.4);}
+.verdict.watch{background:rgba(245,158,11,.15);color:var(--warning);border:1px solid rgba(245,158,11,.4);}
+.verdict.trim{background:rgba(239,68,68,.15);color:var(--danger);border:1px solid rgba(239,68,68,.4);}
+.rec{background:#0f172a;border:1px solid var(--border);border-radius:10px;padding:14px 16px;margin-bottom:10px;font-size:14px;}
+.rec b{color:var(--accent);}
+.rec .n{display:inline-block;width:22px;height:22px;border-radius:50%;background:var(--accent);color:#fff;font-weight:800;font-size:12px;text-align:center;line-height:22px;margin-right:8px;}
+footer{color:var(--muted);font-size:12.5px;border-top:1px solid var(--border);padding-top:16px;display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;}
+a{color:var(--accent);text-decoration:none;}
+a:hover{text-decoration:underline;}
+.charts-2col{display:grid;grid-template-columns:1fr 1fr;gap:26px;}
+@media(max-width:860px){.kpi-grid{grid-template-columns:1fr 1fr;}.charts-2col{grid-template-columns:1fr;}table{font-size:12.5px;}th,td{padding:8px 6px;}}
+@media(max-width:520px){.kpi-grid{grid-template-columns:1fr;}.bar-row{grid-template-columns:50px 1fr 64px;}body{padding:12px;}.section{padding:16px;}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <div class="brand">Joker AI <span>· US Portfolio Deep Research</span></div>
+  <div class="meta">
+    <span>Generated: <b>2026-11-15 SGT</b></span>
+    <span>Prices: <b>last close Nov 13, 2026</b></span>
+    <span>Short interest: <b>2026-10-30</b> (biweekly)</span>
+    <span>Daily short volume: <b>2026-11-13</b></span>
+  </div>
+</header>
+
+<div class="section">
+  <div class="section-title"><span class="kicker">▍</span> Sources</div>
+  <div class="sub">
+    <span class="tag moomoo">Moomoo OpenD — positions, quotes, short interest, daily short volume</span>
+    <span class="tag cnbc">CNBC</span>
+    <span class="tag yahoo">Yahoo Finance</span>
+    <span class="tag broker">BofA / Goldman / Citi / MS / Evercore / Bernstein / Oppenheimer notes</span>
+  </div>
+  <p style="font-size:13.5px;color:#cbd5e1;">Research on all <b>12 US-listed holdings</b> in the margin account: current positions and P&amp;L, short-interest build-up, daily short-selling activity, analyst consensus and price targets, and a strategy call per name. One flag: <b>US.SPCX "SpaceX"</b> — SpaceX is a private company; verify what this instrument actually represents before sizing any trade in it.</p>
+</div>
+
+<div class="section">
+  <div class="kpi-grid">
+    <div class="kpi"><div class="v neg">-$16,520.91</div><div class="l">Unrealized P&amp;L (US)</div><div class="s">12 positions</div></div>
+  <div class="kpi"><div class="v">$54,652</div><div class="l">US Market Value</div><div class="s">cost basis $71,173 · -23.2%</div></div>
+  <div class="kpi"><div class="v neu">~90%</div><div class="l">AI / Semi Concentration</div><div class="s">9 of 12 names</div></div>
+  <div class="kpi"><div class="v neg">9.35%</div><div class="l">Top Short Interest</div><div class="s">CBRS (portfolio max)</div></div>
+</div>
+</div>
+
+<div class="section">
+  <div class="section-title"><span class="kicker">▍</span> Market Context — Post-Crash Caution</div>
+  <div class="sub">Nasdaq just recovered from the Nov 5 AI-chip selloff; valuations still pressured by a higher 10Y.</div>
+  <ul style="font-size:14px;color:#cbd5e1;margin-left:18px;line-height:1.9;">
+    <li><b>Nov 5 crash:</b> Nasdaq -5.52% in one session (worst since Apr 2025), VIX +70% to 28.18, ~$3T in US market value erased in a day, SOX -12.3%.</li>
+    <li><b>Partial recovery:</b> VIX fell ~38% over the following four sessions to the high teens; Nasdaq and NVDA had been printing <b>oversold readings for the first time since April 2025</b>.</li>
+    <li><b>Now (Nov 15 close):</b> S&amp;P 500 7,561.67 (-0.40%), Dow 52,347.55 (+0.10%), Nasdaq 25,136.27 (-0.91%), VIX 19.30.</li>
+    <li><b>Headwinds:</b> 10Y Treasury at <b>5.15%</b> and rising + stronger USD → multiple compression on high-growth tech.</li>
+    <li><b>NVDA-specific:</b> Jensen Huang stepped down as CEO on Nov 12 after ~30 years; the board opened an investigation into a relationship with an alleged Chinese spy — a key-person + governance overhang heading into <b>Q3 earnings on Nov 17</b>.</li>
+  </ul>
+</div>
+
+<div class="section">
+  <div class="section-title"><span class="kicker">▍</span> Portfolio Snapshot — 12 US Positions</div>
+  <div class="sub">Source: Moomoo OpenD, margin account, last close Nov 13 2026. Sorted by market value.</div>
+  <table>
+    <thead><tr><th>Symbol</th><th>Name</th><th class="num">Qty</th><th class="num">Cost</th><th class="num">Last</th><th class="num">Mkt Value</th><th class="num">Unrl P&amp;L</th><th class="num">P&amp;L %</th><th>Size</th></tr></thead>
+    <tbody>
+      <tr><td><b>AMD</b></td><td>Advanced Micro Devices</td><td class="num">25</td><td class="num">565.59</td><td class="num">534.06</td><td class="num">13,351.50</td><td class="num neg">-788.20</td><td class="num neg">-5.57%</td><td><div class="bar-track" style="width:90px"><div class="bar-fill" style="width:100%;background:var(--accent)"></div></div></td></tr>
+      <tr><td><b>INTC</b></td><td>Intel</td><td class="num">130</td><td class="num">102.07</td><td class="num">59.66</td><td class="num">7,755.80</td><td class="num neg">-5,513.55</td><td class="num neg">-41.55%</td><td><div class="bar-track" style="width:90px"><div class="bar-fill" style="width:58%;background:var(--accent)"></div></div></td></tr>
+      <tr><td><b>MU</b></td><td>Micron Technology</td><td class="num">9</td><td class="num">885.27</td><td class="num">778.31</td><td class="num">7,004.79</td><td class="num neg">-962.61</td><td class="num neg">-12.08%</td><td><div class="bar-track" style="width:90px"><div class="bar-fill" style="width:52%;background:var(--accent)"></div></div></td></tr>
+      <tr><td><b>MRVL</b></td><td>Marvell Technology</td><td class="num">35</td><td class="num">253.71</td><td class="num">156.76</td><td class="num">5,486.60</td><td class="num neg">-3,393.40</td><td class="num neg">-38.21%</td><td><div class="bar-track" style="width:90px"><div class="bar-fill" style="width:41%;background:var(--accent)"></div></div></td></tr>
+      <tr><td><b>SKHY</b></td><td>SK hynix</td><td class="num">40</td><td class="num">174.29</td><td class="num">131.79</td><td class="num">5,271.60</td><td class="num neg">-1,699.90</td><td class="num neg">-24.38%</td><td><div class="bar-track" style="width:90px"><div class="bar-fill" style="width:39%;background:var(--accent)"></div></div></td></tr>
+      <tr><td><b>DELL</b></td><td>Dell Technologies</td><td class="num">10</td><td class="num">467.90</td><td class="num">344.53</td><td class="num">3,445.30</td><td class="num neg">-1,233.70</td><td class="num neg">-26.37%</td><td><div class="bar-track" style="width:90px"><div class="bar-fill" style="width:26%;background:var(--accent)"></div></div></td></tr>
+      <tr><td><b>NVDA</b></td><td>NVIDIA</td><td class="num">20</td><td class="num">229.73</td><td class="num">162.85</td><td class="num">3,257.00</td><td class="num neg">-1,337.60</td><td class="num neg">-29.11%</td><td><div class="bar-track" style="width:90px"><div class="bar-fill" style="width:24%;background:var(--accent)"></div></div></td></tr>
+      <tr><td><b>SPCX</b> ⚠️</td><td>SpaceX (verify instrument)</td><td class="num">20</td><td class="num">154.09</td><td class="num">139.11</td><td class="num">2,782.20</td><td class="num neg">-299.60</td><td class="num neg">-9.72%</td><td><div class="bar-track" style="width:90px"><div class="bar-fill" style="width:21%;background:var(--info)"></div></div></td></tr>
+      <tr><td><b>TSM</b></td><td>Taiwan Semiconductor</td><td class="num">5</td><td class="num">412.68</td><td class="num">398.73</td><td class="num">1,993.65</td><td class="num neg">-69.75</td><td class="num neg">-3.38%</td><td><div class="bar-track" style="width:90px"><div class="bar-fill" style="width:15%;background:var(--accent)"></div></div></td></tr>
+      <tr><td><b>CBRS</b></td><td>Cerebras Systems</td><td class="num">15</td><td class="num">137.33</td><td class="num">108.72</td><td class="num">1,630.80</td><td class="num neg">-429.20</td><td class="num neg">-20.83%</td><td><div class="bar-track" style="width:90px"><div class="bar-fill" style="width:12%;background:var(--accent)"></div></div></td></tr>
+      <tr><td><b>GOOG</b></td><td>Alphabet (C)</td><td class="num">5</td><td class="num">319.50</td><td class="num">292.52</td><td class="num">1,462.60</td><td class="num neg">-134.90</td><td class="num neg">-8.44%</td><td><div class="bar-track" style="width:90px"><div class="bar-fill" style="width:11%;background:var(--accent)"></div></div></td></tr>
+      <tr><td><b>NOK</b></td><td>Nokia</td><td class="num">150</td><td class="num">12.46</td><td class="num">8.07</td><td class="num">1,210.50</td><td class="num neg">-658.50</td><td class="num neg">-35.23%</td><td><div class="bar-track" style="width:90px"><div class="bar-fill" style="width:9%;background:var(--accent)"></div></div></td></tr>
+    </tbody>
+  </table>
+  <div class="legend">Size bar = share of US book (AMD = 100%). Total unrealized P&amp;L: <b class="neg">-$16,520.91</b> (-23.2% vs cost).</div>
+</div>
+
+<div class="section">
+  <div class="section-title"><span class="kicker">▍</span> Short Data — Who Is Against You</div>
+  <div class="sub">Short interest (SI) = shares short vs float, 2026-10-30 biweekly report. Daily short volume = short sales as % of that day's volume, 2026-11-13. DTC = days-to-cover (higher = slower/looser short position to unwind).</div>
+  <table>
+    <thead><tr><th>Symbol</th><th class="num">Short Int %</th><th class="num">Short Shares</th><th class="num">DTC</th><th class="num">Daily SV %</th><th class="num">Short Vol (sh)</th><th>Read</th></tr></thead>
+    <tbody>
+      <tr><td><b>CBRS</b></td><td class="num neg"><b>9.35%</b></td><td class="num">22.2M</td><td class="num">2.06</td><td class="num">13.48%</td><td class="num">4.97M</td><td>🔴 Most-shorted name in book; SI rising (8.36% → 9.35%)</td></tr>
+      <tr><td><b>MRVL</b></td><td class="num neu">2.98%</td><td class="num">26.1M</td><td class="num">1.21</td><td class="num">8.81%</td><td class="num">2.10M</td><td>🟡 Elevated — deal doubt</td></tr>
+      <tr><td><b>INTC</b></td><td class="num neu">2.88%</td><td class="num">152.9M</td><td class="num">1.18</td><td class="num">9.22%</td><td class="num">9.46M</td><td>🟡 Elevated, steady</td></tr>
+      <tr><td><b>AMD</b></td><td class="num neu">2.36%</td><td class="num">38.6M</td><td class="num">1.86</td><td class="num">11.17%</td><td class="num">5.52M</td><td>🟡 Moderate — active flow both ways</td></tr>
+      <tr><td><b>MU</b></td><td class="num neu">2.07%</td><td class="num">23.4M</td><td class="num">1.00</td><td class="num">6.94%</td><td class="num">1.94M</td><td>🟡 Moderate, declining</td></tr>
+      <tr><td><b>DELL</b></td><td class="num">1.65%</td><td class="num">10.5M</td><td class="num">1.70</td><td class="num neu">14.83%</td><td class="num">1.43M</td><td>🟡 High daily SV, low SI — tactical shorts</td></tr>
+      <tr><td><b>NOK</b></td><td class="num">1.33%</td><td class="num">75.2M</td><td class="num">1.00</td><td class="num neu">14.95%</td><td class="num">7.60M</td><td>🟡 High daily SV — persistent sellers</td></tr>
+      <tr><td><b>NVDA</b></td><td class="num">1.16%</td><td class="num">280.0M</td><td class="num neu"><b>2.80</b></td><td class="num">5.93%</td><td class="num">21.7M</td><td>Low SI but DTC highest — any squeeze is slow</td></tr>
+      <tr><td><b>SPCX</b></td><td class="num">1.04%</td><td class="num">141.0M</td><td class="num">1.22</td><td class="num neg"><b>16.63%</b></td><td class="num">13.1M</td><td>🔴 Heaviest daily short-selling in book</td></tr>
+      <tr><td><b>TSM</b></td><td class="num pos">0.62%</td><td class="num">32.2M</td><td class="num">2.62</td><td class="num">8.42%</td><td class="num">0.90M</td><td>🟢 Lightly contested</td></tr>
+      <tr><td><b>SKHY</b></td><td class="num pos">0.52%</td><td class="num">36.4M</td><td class="num">1.52</td><td class="num neu">11.64%</td><td class="num">1.91M</td><td>🟢 Light SI, but daily flow is active</td></tr>
+      <tr><td><b>GOOG</b></td><td class="num pos">0.49%</td><td class="num">59.8M</td><td class="num">2.19</td><td class="num">9.67%</td><td class="num">1.79M</td><td>🟢 Lightly contested</td></tr>
+    </tbody>
+  </table>
+
+  <h2>Charts</h2>
+  <div class="charts-2col">
+    <div>
+      <h3 style="font-size:13px;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;margin-bottom:10px;">Short Interest % of Float (Oct 30)</h3>
+      <div class="bar-row"><span><b>CBRS</b></span><div class="bar-track"><div class="bar-fill" style="width:100%;background:var(--danger)"></div></div><span class="bar-val">9.35%</span></div>
+      <div class="bar-row"><span><b>MRVL</b></span><div class="bar-track"><div class="bar-fill" style="width:32%;background:var(--warning)"></div></div><span class="bar-val">2.98%</span></div>
+      <div class="bar-row"><span><b>INTC</b></span><div class="bar-track"><div class="bar-fill" style="width:31%;background:var(--warning)"></div></div><span class="bar-val">2.88%</span></div>
+      <div class="bar-row"><span><b>AMD</b></span><div class="bar-track"><div class="bar-fill" style="width:25%;background:var(--warning)"></div></div><span class="bar-val">2.36%</span></div>
+      <div class="bar-row"><span><b>MU</b></span><div class="bar-track"><div class="bar-fill" style="width:22%;background:var(--warning)"></div></div><span class="bar-val">2.07%</span></div>
+      <div class="bar-row"><span><b>DELL</b></span><div class="bar-track"><div class="bar-fill" style="width:18%;background:var(--accent)"></div></div><span class="bar-val">1.65%</span></div>
+      <div class="bar-row"><span><b>NOK</b></span><div class="bar-track"><div class="bar-fill" style="width:14%;background:var(--accent)"></div></div><span class="bar-val">1.33%</span></div>
+      <div class="bar-row"><span><b>NVDA</b></span><div class="bar-track"><div class="bar-fill" style="width:12%;background:var(--accent)"></div></div><span class="bar-val">1.16%</span></div>
+      <div class="bar-row"><span><b>SPCX</b></span><div class="bar-track"><div class="bar-fill" style="width:11%;background:var(--accent)"></div></div><span class="bar-val">1.04%</span></div>
+      <div class="bar-row"><span><b>TSM</b></span><div class="bar-track"><div class="bar-fill" style="width:7%;background:var(--success)"></div></div><span class="bar-val">0.62%</span></div>
+      <div class="bar-row"><span><b>SKHY</b></span><div class="bar-track"><div class="bar-fill" style="width:6%;background:var(--success)"></div></div><span class="bar-val">0.52%</span></div>
+      <div class="bar-row"><span><b>GOOG</b></span><div class="bar-track"><div class="bar-fill" style="width:5%;background:var(--success)"></div></div><span class="bar-val">0.49%</span></div>
+    </div>
+    <div>
+      <h3 style="font-size:13px;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;margin-bottom:10px;">Daily Short Volume % (Nov 13)</h3>
+      <div class="bar-row"><span><b>SPCX</b></span><div class="bar-track"><div class="bar-fill" style="width:100%;background:var(--danger)"></div></div><span class="bar-val">16.63%</span></div>
+      <div class="bar-row"><span><b>NOK</b></span><div class="bar-track"><div class="bar-fill" style="width:90%;background:var(--warning)"></div></div><span class="bar-val">14.95%</span></div>
+      <div class="bar-row"><span><b>DELL</b></span><div class="bar-track"><div class="bar-fill" style="width:89%;background:var(--warning)"></div></div><span class="bar-val">14.83%</span></div>
+      <div class="bar-row"><span><b>CBRS</b></span><div class="bar-track"><div class="bar-fill" style="width:81%;background:var(--warning)"></div></div><span class="bar-val">13.48%</span></div>
+      <div class="bar-row"><span><b>SKHY</b></span><div class="bar-track"><div class="bar-fill" style="width:70%;background:var(--warning)"></div></div><span class="bar-val">11.64%</span></div>
+      <div class="bar-row"><span><b>AMD</b></span><div class="bar-track"><div class="bar-fill" style="width:67%;background:var(--warning)"></div></div><span class="bar-val">11.17%</span></div>
+      <div class="bar-row"><span><b>GOOG</b></span><div class="bar-track"><div class="bar-fill" style="width:58%;background:var(--accent)"></div></div><span class="bar-val">9.67%</span></div>
+      <div class="bar-row"><span><b>INTC</b></span><div class="bar-track"><div class="bar-fill" style="width:55%;background:var(--accent)"></div></div><span class="bar-val">9.22%</span></div>
+      <div class="bar-row"><span><b>MRVL</b></span><div class="bar-track"><div class="bar-fill" style="width:53%;background:var(--accent)"></div></div><span class="bar-val">8.81%</span></div>
+      <div class="bar-row"><span><b>TSM</b></span><div class="bar-track"><div class="bar-fill" style="width:51%;background:var(--accent)"></div></div><span class="bar-val">8.42%</span></div>
+      <div class="bar-row"><span><b>MU</b></span><div class="bar-track"><div class="bar-fill" style="width:42%;background:var(--success)"></div></div><span class="bar-val">6.94%</span></div>
+      <div class="bar-row"><span><b>NVDA</b></span><div class="bar-track"><div class="bar-fill" style="width:36%;background:var(--success)"></div></div><span class="bar-val">5.93%</span></div>
+    </div>
+  </div>
+  <div class="legend">Takeaways: <b>CBRS</b> is the most contested position (9.35% SI, rising). <b>SPCX</b> sees the heaviest daily short flow (16.6%). <b>NOK / DELL</b> have high daily short-selling but low SI — tactical, not structural. <b>GOOG / TSM / SKHY</b> are lightly contested — shorts are not a meaningful headwind there.</div>
+</div>
+
+<div class="section">
+  <div class="section-title"><span class="kicker">▍</span> Per-Stock Analysis &amp; Strategy</div>
+  <div class="sub">Grouped by recommended action. Price targets are 12-month consensus/selected brokerage levels as of mid-Nov 2026.</div>
+
+  <h2>🟢 Core Holds — Strongest Fundamentals</h2>
+
+  <div class="stock-card core">
+    <div class="stock-head"><span class="sym">AMD</span><span class="name">Advanced Micro Devices</span><span class="px">$534.06 <span class="neg">-5.57% from cost</span></span></div>
+    <p><b>News &amp; analysts:</b> Q3 beat (EPS $2.09 vs $1.95 est; revenue $13.38B vs $13.09B). Data center revenue <b>+97% YoY</b>; Q4 guide ~$17B (+66% YoY); 2027 revenue seen +80%. Oppenheimer upgrade Nov 9 (Outperform, $600). BofA raised to $700 and named AMD its <b>top server-CPU pick</b>. Citi $800, UBS $700, Goldman $675. 48 of 56 analysts Buy/Strong Buy. Catalysts: Anthropic partnership ramp (Q1 2027), MI500 H2 2027, Helios rack-scale.</p>
+    <p><b>Short data:</b> SI 2.36% (moderate) · DTC 1.86 · daily SV 11.17%. Rebounded above its Oct 30 close — relative strength.</p>
+    <p><b>Why it's the anchor:</b> Best risk/reward in the book — real DC-AI momentum, supply (not demand) is the constraint, and it's your largest position at only -5.6% from cost.</p>
+    <span class="verdict hold">HOLD / ADD ON DIP — anchor position</span>
+  </div>
+
+  <div class="stock-card core">
+    <div class="stock-head"><span class="sym">TSM</span><span class="name">Taiwan Semiconductor (ADR)</span><span class="px">$398.73 <span class="neg">-3.38% from cost</span></span></div>
+    <p><b>News &amp; analysts:</b> Record October revenue NT$586.9B (+59.7% YoY). Q3 EPS $4.60 vs $4.45 est. Consensus Strong Buy, avg PT $586.69 (+47%); Bernstein $600 (Outperform), Barclays $670 (Overweight). Foundry monopoly on leading-edge AI silicon; benefits from every competitor's AI buildout.</p>
+    <p><b>Short data:</b> SI 0.62% (lowest tier) · DTC 2.62. Lightly contested.</p>
+    <span class="verdict hold">HOLD — most defensive AI exposure in book</span>
+  </div>
+
+  <div class="stock-card core">
+    <div class="stock-head"><span class="sym">MU</span><span class="name">Micron Technology</span><span class="px">$778.31 <span class="neg">-12.08% from cost</span></span></div>
+    <p><b>News &amp; analysts:</b> Memory supercycle: management says supply-demand gets "much tighter" in FY27–28; HBM pricing raised for CY27; &gt;75% of FY27 shipments already committed under 26 long-term agreements through 2030. Consensus avg PT ~$1,560–1,620 (+85–110%): Bernstein/Citi $1,300, BofA $1,550, DA Davidson a wild $3,000. Hit hard in the Nov 5 crash (-16% single day to ~$670) then recovered.</p>
+    <p><b>Short data:</b> SI 2.07% and declining · daily SV 6.94% (low). Shorts are standing down.</p>
+    <p><b>Watch:</b> Highest beta in the group — expect violent swings while 10Y stays above 5%.</p>
+    <span class="verdict hold">HOLD — tight-HBM story, high volatility</span>
+  </div>
+
+  <div class="stock-card core">
+    <div class="stock-head"><span class="sym">SKHY</span><span class="name">SK hynix (ADR)</span><span class="px">$131.79 <span class="neg">-24.38% from cost</span></span></div>
+    <p><b>News &amp; analysts:</b> HBM market leader alongside Micron; record profit quarter cited in sector coverage (helped fuel the October chip rally). Same tight-memory thesis as MU. Down from your cost — entry was high, but the cycle tailwind is intact.</p>
+    <p><b>Short data:</b> SI 0.52% (light) but daily SV 11.64% — active day-trade flow both ways.</p>
+    <span class="verdict hold">HOLD — HBM co-leader; monitor vs MU (pick your lane)</span>
+  </div>
+
+  <div class="stock-card core">
+    <div class="stock-head"><span class="sym">GOOG</span><span class="name">Alphabet Class C</span><span class="px">$292.52 <span class="neg">-8.44% from cost</span></span></div>
+    <p><b>News &amp; analysts:</b> Most resilient name in the book — traded <b>above</b> its Oct 30 level through the crash. Alphabet is both an AI buyer (capex) and seller (Gemini, TPU); diversified earnings vs pure semis.</p>
+    <p><b>Short data:</b> SI 0.49% (lowest in book) · DTC 2.19. Barely contested.</p>
+    <span class="verdict hold">HOLD — ballast for the semi-heavy book</span>
+  </div>
+
+  <h2>🟡 Hold &amp; Watch — Catalysts or Overhangs</h2>
+
+  <div class="stock-card watch">
+    <div class="stock-head"><span class="sym">NVDA</span><span class="name">NVIDIA</span><span class="px">$162.85 <span class="neg">-29.11% from cost</span></span></div>
+    <p><b>News &amp; analysts:</b> <b>Jensen Huang resigned as CEO Nov 12</b> after ~30 years; the board launched an investigation into his relationship with an alleged Chinese spy — key-person + governance overhang. Street is split: Evercore slashed its PT 60% ($465→$186, downgrade), Bernstein halved to $200 (downgrade), Stifel $315→$205, Wells $300; BofA still Buy $280, Goldman $220. Consensus Buy, avg PT $276.56 (+70%). <b>Q3 earnings Nov 17 — options price ~6.7% move. This is the binary event for your book.</b></p>
+    <p><b>Short data:</b> SI 1.16% (modest) but <b>DTC 2.80 — highest in book</b>. Any short squeeze would be a slow grind, not a pop.</p>
+    <span class="verdict watch">HOLD, DO NOT ADD before Nov 17 earnings — then reassess; consider a protective put if size grows</span>
+  </div>
+
+  <div class="stock-card watch">
+    <div class="stock-head"><span class="sym">MRVL</span><span class="name">Marvell Technology</span><span class="px">$156.76 <span class="neg">-38.21% from cost</span></span></div>
+    <p><b>News &amp; analysts:</b> <b>Lumentum acquisition</b> is the overhang: TD Cowen downgraded to Hold ($175) — dilutive year one, bad cycle timing. B. Riley trimmed to $250. But consensus remains Strong Buy, avg PT $310 (+98%), range $175–450 — analysts genuinely disagree. $115B AI-linked deal, CoreWeave relationship, Supercomputing 2026 connectivity push. ~52x trailing earnings = little room for error. <b>Earnings Dec 1.</b></p>
+    <p><b>Short data:</b> SI 2.98% (2nd highest) · DTC 1.21. Deal-skeptic shorts.</p>
+    <span class="verdict watch">HOLD — long-term AI optical story intact, near-term dilution; decide at Dec 1 print</span>
+  </div>
+
+  <div class="stock-card watch">
+    <div class="stock-head"><span class="sym">DELL</span><span class="name">Dell Technologies</span><span class="px">$344.53 <span class="neg">-26.37% from cost</span></span></div>
+    <p><b>News &amp; analysts:</b> <b>$95B AI-server backlog</b> (Q2 FY27: $60.9B AI orders vs $16.4B revenue recognized); FY27 revenue guide raised to $192B; AI-optimized server revenue now guided to $74B. Consensus Moderate Buy, avg PT ~$590–600 (+70%): Bernstein $650, BofA $600. Down 36% in the past month on the PC-demand warning — but the stock now sits at ~12x forward earnings, cheap for its growth.</p>
+    <p><b>Short data:</b> SI 1.65% (low) · daily SV 14.83% (high) — tactical shorts fading the AI-server story, not structural.</p>
+    <span class="verdict watch">HOLD — backlog is a real moat; the PC warning is the swing factor</span>
+  </div>
+
+  <h2>🔴 High Risk — Trim / De-risk Candidates</h2>
+
+  <div class="stock-card risk">
+    <div class="stock-head"><span class="sym">INTC</span><span class="name">Intel</span><span class="px">$59.66 <span class="neg">-41.55% from cost</span></span></div>
+    <p><b>News &amp; analysts:</b> Fell ~30% in one session on weak Q4 guide (rev $15–16B, EPS $0.25): weak PC demand, higher memory costs, and the <b>Israel Fab 28 accident</b> (~$300M lost revenue). BofA cut PT $100→$80 (Neutral), Morgan Stanley $84→$75; a long list cut targets. Consensus Hold, avg PT $90.65 (+52%) — but Intel has a history of missing those targets. Bull case = data-center/agentic-AI CPU demand + foundry turnaround (Terafab); bear case = execution risk everywhere.</p>
+    <p><b>Short data:</b> SI 2.88% (3rd highest) · daily SV 9.22% · DTC 1.18.</p>
+    <p><b>Book impact:</b> Your <b>largest dollar loss (-$5,513.55)</b> and worst % drawdown. It's 14% of the US book.</p>
+    <span class="verdict trim">TRIM / HARD STOP-LOSS — #1 de-risk candidate; keep only the turnaround-conviction slice</span>
+  </div>
+
+  <div class="stock-card risk">
+    <div class="stock-head"><span class="sym">CBRS</span><span class="name">Cerebras Systems</span><span class="px">$108.72 <span class="neg">-20.83% from cost</span></span></div>
+    <p><b>News &amp; analysts:</b> IPO'd May 14 2026 at $185 (largest semiconductor IPO ever, $6.4B raised); now <b>41% below IPO price</b>. OpenAI is a close partner ($1B working-capital facility, ~$10B agreement reported). Pre-lockup-expiry dynamics + post-IPO de-rating. High single-customer concentration.</p>
+    <p><b>Short data:</b> <b>SI 9.35% — highest in the book and rising</b> (8.36% → 9.35%) · DTC 2.06 · daily SV 13.48%. The market is actively skeptical.</p>
+    <p><b>Book impact:</b> Small ($1,631) but the most contested name; a -30% week here still costs more than a GOOG round-trip.</p>
+    <span class="verdict trim">TRIM / TIGHT STOP — highest short interest; speculative post-IPO tape</span>
+  </div>
+
+  <div class="stock-card risk">
+    <div class="stock-head"><span class="sym">NOK</span><span class="name">Nokia</span><span class="px">$8.07 <span class="neg">-35.23% from cost</span></span></div>
+    <p><b>News &amp; analysts:</b> Telecom-infrastructure story (5G/6G, networks) with recent AI/cloud sales gains, but it's the <b>only non-AI laggard</b> in the book and keeps making new lows ($8.56 → $8.07 since Oct 30). Small position ($1,211, 2.2% of book) that is dragging with no offsetting role.</p>
+    <p><b>Short data:</b> SI 1.33% (low) but daily SV 14.95% (2nd highest) — persistent day-trading sellers.</p>
+    <span class="verdict trim">CONSIDER EXIT — recycle the $1.2K into core AI names or cash</span>
+  </div>
+
+  <h2>⚠️ Verify First</h2>
+
+  <div class="stock-card oddball">
+    <div class="stock-head"><span class="sym">SPCX</span><span class="name">"SpaceX" (US-listed) — verify instrument</span><span class="px">$139.11 <span class="neg">-9.72% from cost</span></span></div>
+    <p><b>Flag:</b> SpaceX is a <b>private company</b> — it does not trade on US exchanges. US.SPCX in Moomoo shows very high daily volume (78.5M sh). Before sizing any trade, confirm in the Moomoo app what this product actually is (synthetic/proxy/ETF/tokenized exposure) and its liquidity terms.</p>
+    <p><b>Short data:</b> SI 1.04% · <b>daily SV 16.63% — heaviest daily short flow in the book</b> · DTC 1.22.</p>
+    <span class="verdict watch">HOLD CAUTIOUSLY — resolve the instrument question before adding</span>
+  </div>
+</div>
+
+<div class="section">
+  <div class="section-title"><span class="kicker">▍</span> Portfolio-Level Recommendations</div>
+  <div class="sub">Order of priority. None of this is executed — it's a decision framework.</div>
+  <div class="rec"><span class="n">1</span><b>De-risk the two weakest first:</b> trim <b>INTC</b> (largest loss, -41.5%, execution risk) and <b>CBRS</b> (9.35% and rising short interest, post-IPO de-rating). NOK is the smallest position — a clean exit recycles ~$1.2K with minimal book impact.</div>
+  <div class="rec"><span class="n">2</span><b>Recycle into the strength:</b> freed cash is better parked in <b>AMD / MU / TSM / GOOG</b> — the names with real momentum, tight-supply stories, or low short interest — or held as dry powder until VIX settles.</div>
+  <div class="rec"><span class="n">3</span><b>NVDA Nov 17 earnings is the binary event:</b> do not add before the print; the CEO investigation + key-person risk means a "good print" may still gap down. If you want to keep full size, a protective put is cheaper than another -29% position drawdown.</div>
+  <div class="rec"><span class="n">4</span><b>Concentration is the real risk:</b> ~90% of the US book is AI/semis, so this book has zero diversification versus the Nov 5 type of day. A 20–30% cash/defensive allocation (GOOG, T, GLD, or T-bills) would have materially reduced the crash damage.</div>
+  <div class="rec"><span class="n">5</span><b>Macro gating for adds:</b> with the 10Y at 5.15% and rising plus a firmer dollar, avoid adding to the highest-multiple names (MRVL ~52x, CBRS) until rates calm. Memory (MU/SKHY) is the most defensible add — supply discipline is doing the work.</div>
+  <div class="rec"><span class="n">6</span><b>Shorts are a warning label, not a trade:</b> high SI (CBRS, MRVL, INTC) signals skepticism to respect on the upside; high daily SV (SPCX, NOK, DELL) signals active two-way flow — expect big intraday ranges. Don't fade the shorts in a falling knife.</div>
+</div>
+
+<div class="section">
+  <div class="section-title"><span class="kicker">▍</span> Analyst Consensus Snapshot</div>
+  <table>
+    <thead><tr><th>Symbol</th><th>Consensus</th><th class="num">Avg PT</th><th class="num">Implied</th><th class="num">Analysts</th><th>Selected Notes</th></tr></thead>
+    <tbody>
+      <tr><td><b>AMD</b></td><td class="pos">Buy (48/56)</td><td class="num">~$670</td><td class="num pos">+25%</td><td class="num">56</td><td>BofA $700 top CPU pick · Citi $800 · Oppenheimer upgrade Nov 9</td></tr>
+      <tr><td><b>MU</b></td><td class="pos">Strong Buy</td><td class="num">~$1,590</td><td class="num pos">+104%</td><td class="num">29</td><td>BofA $1,550 · DA Davidson $3,000 · HBM tight to 2028</td></tr>
+      <tr><td><b>DELL</b></td><td class="pos">Moderate Buy</td><td class="num">~$595</td><td class="num pos">+72%</td><td class="num">28</td><td>Bernstein $650 · BofA $600 · $95B backlog, 12x fwd</td></tr>
+      <tr><td><b>TSM</b></td><td class="pos">Strong Buy</td><td class="num">$586.69</td><td class="num pos">+47%</td><td class="num">21</td><td>Bernstein $600 · Barclays $670 · record Oct revenue</td></tr>
+      <tr><td><b>MRVL</b></td><td class="pos">Strong Buy</td><td class="num">$310.32</td><td class="num pos">+98%</td><td class="num">43</td><td>Wide range $175–450 · TD Cowen Hold on Lumentum deal</td></tr>
+      <tr><td><b>NVDA</b></td><td class="pos">Buy</td><td class="num">$276.56</td><td class="num pos">+70%</td><td class="num">61</td><td>Split post-CEO news · Evercore $186 vs BofA $280 · <b>earnings Nov 17</b></td></tr>
+      <tr><td><b>INTC</b></td><td class="neu">Hold</td><td class="num">$90.65</td><td class="num pos">+52%</td><td class="num">49</td><td>BofA $80 · MS $75 · Fab 28 accident ~$300M</td></tr>
+      <tr><td><b>CBRS</b></td><td class="neu">Limited coverage</td><td class="num">—</td><td class="num">—</td><td class="num">few</td><td>Post-IPO May 2026 at $185 · OpenAI $1B facility</td></tr>
+    </tbody>
+  </table>
+  <div class="legend">Consensus figures from Yahoo Finance / stockanalysis.com aggregations, mid-Nov 2026. NOK, SKHY, GOOG, SPCX not shown (telecom/Korean ADR/private-proxy coverage is thinner); see per-stock notes above.</div>
+</div>
+
+<footer>
+  <span>Joker AI — US Portfolio Deep Research — 2026-11-15 SGT</span>
+  <span>Research reference only, not investment advice — verify all figures with your broker (Moomoo)</span>
+  <span><a href="reports.html">← All reports</a></span>
+</footer>
+
+</div>
+</body>
+</html>
