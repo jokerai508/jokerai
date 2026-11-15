@@ -84,6 +84,7 @@ a:hover{text-decoration:underline;}
     <span>Prices: <b>last close Nov 13, 2026</b></span>
     <span>Short interest: <b>2026-10-30</b> (biweekly)</span>
     <span>Daily short volume: <b>2026-11-13</b></span>
+    <span>Market-wide FINRA short share: <b>through 2026-11-13</b></span>
   </div>
 </header>
 
@@ -93,6 +94,7 @@ a:hover{text-decoration:underline;}
     <span class="tag moomoo">Moomoo OpenD — positions, quotes, short interest, daily short volume</span>
     <span class="tag cnbc">CNBC</span>
     <span class="tag yahoo">Yahoo Finance</span>
+    <span class="tag" style="color:#eab308;border-color:#eab308;background:rgba(234,179,8,.12);">FINRA Reg SHO — market-wide short volume</span>
     <span class="tag broker">BofA / Goldman / Citi / MS / Evercore / Bernstein / Oppenheimer notes</span>
   </div>
   <p style="font-size:13.5px;color:#cbd5e1;">Research on all <b>12 US-listed holdings</b> in the margin account: current positions and P&amp;L, short-interest build-up, daily short-selling activity, analyst consensus and price targets, and a strategy call per name. One flag: <b>US.SPCX "SpaceX"</b> — SpaceX is a private company; verify what this instrument actually represents before sizing any trade in it.</p>
@@ -117,6 +119,73 @@ a:hover{text-decoration:underline;}
     <li><b>Headwinds:</b> 10Y Treasury at <b>5.15%</b> and rising + stronger USD → multiple compression on high-growth tech.</li>
     <li><b>NVDA-specific:</b> Jensen Huang stepped down as CEO on Nov 12 after ~30 years; the board opened an investigation into a relationship with an alleged Chinese spy — a key-person + governance overhang heading into <b>Q3 earnings on Nov 17</b>.</li>
   </ul>
+</div>
+
+
+<div class="section">
+  <div class="section-title"><span class="kicker">▍</span> Market-Wide Short Volume — Reading the Tape</div>
+  <div class="sub">FINRA Reg SHO daily files: short volume as a share of all FINRA-reported volume, market-wide (44–55% is the normal baseline band — market makers' same-day short sales are included, so read relative change, not absolute level). Moomoo US short-selling rank = latest daily snapshot.</div>
+
+  <svg viewBox="0 0 1000 260" style="width:100%;height:auto;display:block;background:#0f172a;border:1px solid #24304a;border-radius:10px;">
+<rect x="46" y="77.4" width="940" height="59.4" fill="#22c55e" opacity="0.06"/>
+<rect x="565.5" y="18" width="98.9" height="208" fill="#f59e0b" opacity="0.05"/>
+<rect x="788.1" y="18" width="49.5" height="208" fill="#ef4444" opacity="0.06"/>
+<rect x="862.3" y="18" width="123.7" height="208" fill="#22c55e" opacity="0.05"/>
+<line x1="46" y1="196.3" x2="986" y2="196.3" stroke="#24304a" stroke-width="1"/><text x="38" y="200.3" fill="#94a3b8" font-size="12" text-anchor="end">44%</text><line x1="46" y1="166.6" x2="986" y2="166.6" stroke="#24304a" stroke-width="1"/><text x="38" y="170.6" fill="#94a3b8" font-size="12" text-anchor="end">46%</text><line x1="46" y1="136.9" x2="986" y2="136.9" stroke="#24304a" stroke-width="1"/><text x="38" y="140.9" fill="#94a3b8" font-size="12" text-anchor="end">48%</text><line x1="46" y1="107.1" x2="986" y2="107.1" stroke="#24304a" stroke-width="1"/><text x="38" y="111.1" fill="#94a3b8" font-size="12" text-anchor="end">50%</text><line x1="46" y1="77.4" x2="986" y2="77.4" stroke="#24304a" stroke-width="1"/><text x="38" y="81.4" fill="#94a3b8" font-size="12" text-anchor="end">52%</text><line x1="46" y1="47.7" x2="986" y2="47.7" stroke="#24304a" stroke-width="1"/><text x="38" y="51.7" fill="#94a3b8" font-size="12" text-anchor="end">54%</text><line x1="46" y1="18.0" x2="986" y2="18.0" stroke="#24304a" stroke-width="1"/><text x="38" y="22.0" fill="#94a3b8" font-size="12" text-anchor="end">56%</text><text x="46.0" y="250" fill="#94a3b8" font-size="11" text-anchor="middle">9/22</text><text x="219.2" y="250" fill="#94a3b8" font-size="11" text-anchor="middle">10/1</text><text x="318.1" y="250" fill="#94a3b8" font-size="11" text-anchor="middle">10/7</text><text x="392.3" y="250" fill="#94a3b8" font-size="11" text-anchor="middle">10/12</text><text x="565.5" y="250" fill="#94a3b8" font-size="11" text-anchor="middle">10/21</text><text x="664.4" y="250" fill="#94a3b8" font-size="11" text-anchor="middle">10/27</text><text x="763.4" y="250" fill="#94a3b8" font-size="11" text-anchor="middle">11/2</text><text x="837.6" y="250" fill="#94a3b8" font-size="11" text-anchor="middle">11/5</text><text x="887.1" y="250" fill="#94a3b8" font-size="11" text-anchor="middle">11/9</text><text x="936.5" y="250" fill="#94a3b8" font-size="11" text-anchor="middle">11/11</text><text x="986.0" y="250" fill="#94a3b8" font-size="11" text-anchor="middle">11/13</text>
+<polygon points="46.0,226 46.0,136.9 70.7,136.9 95.5,107.1 120.2,107.1 144.9,107.1 169.7,92.3 194.4,107.1 219.2,77.4 243.9,107.1 268.6,107.1 293.4,107.1 318.1,32.9 342.8,77.4 367.6,107.1 392.3,77.4 417.1,136.9 441.8,122.0 466.5,136.9 491.3,122.0 516.0,107.1 540.7,107.1 565.5,62.6 590.2,62.6 614.9,77.4 639.7,62.6 664.4,107.1 689.2,151.7 713.9,107.1 738.6,136.9 763.4,151.7 788.1,122.0 812.8,151.7 837.6,107.1 862.3,136.9 887.1,122.0 911.8,122.0 936.5,196.3 961.3,122.0 986.0,136.9 986.0,226" fill="url(#sg)" opacity="0.25"/>
+<defs><linearGradient id="sg" x1="0" y1="0" x2="0" y2="1">
+<stop offset="0%" stop-color="#3b82f6" stop-opacity="0.9"/><stop offset="100%" stop-color="#3b82f6" stop-opacity="0"/></linearGradient></defs>
+<polyline points="46.0,136.9 70.7,136.9 95.5,107.1 120.2,107.1 144.9,107.1 169.7,92.3 194.4,107.1 219.2,77.4 243.9,107.1 268.6,107.1 293.4,107.1 318.1,32.9 342.8,77.4 367.6,107.1 392.3,77.4 417.1,136.9 441.8,122.0 466.5,136.9 491.3,122.0 516.0,107.1 540.7,107.1 565.5,62.6 590.2,62.6 614.9,77.4 639.7,62.6 664.4,107.1 689.2,151.7 713.9,107.1 738.6,136.9 763.4,151.7 788.1,122.0 812.8,151.7 837.6,107.1 862.3,136.9 887.1,122.0 911.8,122.0 936.5,196.3 961.3,122.0 986.0,136.9" fill="none" stroke="#3b82f6" stroke-width="2.5" stroke-linejoin="round"/>
+<circle cx="318.1" cy="32.9" r="4" fill="#ef4444"/><text x="318.1" y="22.9" fill="#ef4444" font-size="12" text-anchor="middle">Oct 7: 55% peak</text><circle cx="936.5" cy="196.3" r="5" fill="#f59e0b"/><text x="936.5" y="218.3" fill="#f59e0b" font-size="12" text-anchor="middle">Nov 11: 44% washout low</text><circle cx="788.1" cy="151.7" r="4" fill="#3b82f6"/><text x="758.1" y="141.7" fill="#3b82f6" font-size="12" text-anchor="end">Nov 4-5 crash</text>
+</svg>
+
+  <div class="kpi-grid" style="margin-top:16px;">
+    <div class="kpi"><div class="v neg">55.8M</div><div class="l">Put Options Traded (Nov 5)</div><div class="s">Record single-day; then protective positions unwound at one of the fastest rates in history (Goldman vol desk)</div></div>
+    <div class="kpi"><div class="v neu">43.3%</div><div class="l">HF Net Leverage</div><div class="s">5-year low; cut 8.7pts in one week — largest since Mar 2020 (GS Prime)</div></div>
+    <div class="kpi"><div class="v pos">+2.35%</div><div class="l">S&amp;P One Day (Nov 9)</div><div class="s">Best day since Iran ceasefire · Nasdaq 100 +3.4% · SOX +6.8% · "no tickets to sell"</div></div>
+    <div class="kpi"><div class="v pos">-27%</div><div class="l">VIX Weekly (to 18.7)</div><div class="s">Largest single-week VIX decline in a year; risk appetite still fragile (VVIX at record highs)</div></div>
+  </div>
+
+  <h2>The 5-Phase Short Cycle (Sep 22 → Nov 13)</h2>
+  <table>
+    <thead><tr><th>Phase</th><th>Dates</th><th>Short Volume Signal</th><th>Market Reaction</th></tr></thead>
+    <tbody>
+      <tr><td><b>1. Baseline</b></td><td>Sep 22 – Oct 9</td><td>48–50%, calm; Oct 7 spike to 55% = first warning</td><td>Grind higher to the highs</td></tr>
+      <tr><td><b>2. Shorts pile in</b></td><td>Oct 12 – 27</td><td>Four days at 52–53% — heaviest shorting stretch in 2 months, right at the market top</td><td>NVDA -21% on Oct 29, semi complex stalls</td></tr>
+      <tr><td><b>3. Crash</b></td><td>Nov 4 – 5</td><td>47–50% (short volume NOT spiking — the damage was done by puts: record 55.8M contracts)</td><td>Nasdaq -5.5%, VIX +70% to 28.2, ~$3T erased</td></tr>
+      <tr><td><b>4. Washout</b></td><td>Nov 6 – 11</td><td><b>Nov 11: 44% — 2-month low</b>; shorts stopped adding and started covering; $30B+ of institutional tech net-selling exhausted</td><td>Bottoming; VIX begins to compress</td></tr>
+      <tr><td><b>5. Squeeze + consolidation</b></td><td>Nov 9 – 13</td><td>Back to 48–49% baseline — neutral; positioning washed out, "no tickets to sell"</td><td>S&amp;P +2% week despite NVDA scandal + hot CPI/PPI + Fed 50bp Dec hike hint; S&amp;P now pressing the 100-day MA</td></tr>
+    </tbody>
+  </table>
+
+  <h2>Who the Market Is Shorting Now (Moomoo US Short-Selling Rank, top large caps)</h2>
+  <table>
+    <thead><tr><th>Symbol</th><th>Name</th><th class="num">Short % of Day Vol</th><th class="num">Short Shares</th><th class="num">Short Position %</th><th class="num">DTC</th><th class="num">5d Chg</th><th>Read</th></tr></thead>
+    <tbody>
+      <tr><td><b>NU</b></td><td>Nu Holdings</td><td class="num neg"><b>21.2%</b></td><td class="num">32.4M</td><td class="num">3.4%</td><td class="num">1.69</td><td class="num pos">+9.9%</td><td>Biggest daily short build: +23.7M vs prior day — fresh attack despite rally</td></tr>
+      <tr><td><b>TQQQ</b></td><td>UltraPro QQQ 3x</td><td class="num neu">19.6%</td><td class="num">16.0M</td><td class="num">4.2%</td><td class="num">1.0</td><td class="num pos">+10.4%</td><td>Nasdaq beta itself is contested</td></tr>
+      <tr><td><b>CSCO</b></td><td>Cisco</td><td class="num neu">18.7%</td><td class="num">5.4M</td><td class="num">1.5%</td><td class="num">4.01</td><td class="num pos">+1.9%</td><td>Big-cap with heavy fresh short flow</td></tr>
+      <tr><td><b>RIVN</b></td><td>Rivian</td><td class="num neu">18.5%</td><td class="num">5.3M</td><td class="num">11.9%</td><td class="num">5.88</td><td class="num neg">-10.5%</td><td>Chronic short target, still falling</td></tr>
+      <tr><td><b>SOXX</b></td><td>iShares Semiconductor ETF</td><td class="num neu">15.8%</td><td class="num">7.6M</td><td class="num neu"><b>17.1%</b></td><td class="num">1.56</td><td class="num pos">+9.4%</td><td>🔴 The whole semi sector: 17.1% of ETF shares short — the squeeze in semis is incomplete</td></tr>
+      <tr><td><b>T</b></td><td>AT&amp;T</td><td class="num neu">15.7%</td><td class="num">7.9M</td><td class="num">2.0%</td><td class="num">2.38</td><td class="num pos">+2.5%</td><td>Defensive also being shorted — macro-bearish tape</td></tr>
+      <tr><td><b>SPDN</b></td><td>S&amp;P Bear 1x ETF</td><td class="num neu">15.2%</td><td class="num">16.7M</td><td class="num">3.7%</td><td class="num">1.0</td><td class="num neg">-2.4%</td><td>Hedging vehicles active</td></tr>
+      <tr><td><b>PLUG</b></td><td>Plug Power</td><td class="num">10.1%</td><td class="num">4.9M</td><td class="num neu">20.1%</td><td class="num">6.19</td><td class="num neg">-23.4%</td><td>20% of float short, -23% in 5d</td></tr>
+      <tr><td><b>CBRS</b></td><td>Cerebras <span class="tag" style="margin:0">in your book</span></td><td class="num neu">13.5%</td><td class="num">5.0M</td><td class="num neu">9.3%</td><td class="num">2.06</td><td class="num pos">+21.2%</td><td>Top-15 most-shorted large cap in the whole US market — your position is in the national spotlight</td></tr>
+      <tr><td><b>INTC</b></td><td>Intel <span class="tag" style="margin:0">in your book</span></td><td class="num neu">9.2%</td><td class="num">9.5M</td><td class="num neu">2.9%</td><td class="num">1.18</td><td class="num pos">+6.0%</td><td>Moderate, steady flow; rebounding with the semi tape</td></tr>
+    </tbody>
+  </table>
+
+  <h2>What Market Short Volume Says About the Trend</h2>
+  <ul style="font-size:14px;color:#cbd5e1;margin-left:18px;line-height:1.9;">
+    <li><b>The squeeze already happened (wave 1):</b> the Nov 9 +2.35% day was "lack of supply, not buyers chasing" (Goldman). Shorts were washed out (HF net leverage at a 5-yr low, $30B+ tech net-selling exhausted, record puts unwound fast). <b>Do not chase this rebound as if the trend had resumed</b> — it was positioning, not demand.</li>
+    <li><b>Short volume is back to baseline (48–50%):</b> neither extreme bearish build-up nor extreme washout. The market is now a coin-flip driven by macro: <b>10Y broke 5.15%</b>, 2Y +35bp in a week (biggest since Oct 2024), Fed hinting a <b>50bp December hike</b>. As GS's Privorotsky put it: "The market needs oil prices to stabilize and interest rates to fall — neither happened."</li>
+    <li><b>The semis are the contested sector:</b> SOXX has <b>17.1% of its shares short</b> (DTC 1.56) even after the +6.8% squeeze day, and TQQQ 19.6%. That is why the rebound is stalling at the S&amp;P 100-day MA: every up-day meets fresh short supply in the sector that drives the index. For you: INTC/MRVL/CBRS lagging the tape is shorts-at-work, not (only) fundamentals.</li>
+    <li><b>Rotation, not exit — the important nuance:</b> NVDA -11% for the week after the CEO scandal, but <b>AMD +30% and Broadcom +24%</b> in the same week. AI money moved across semis, it didn't leave. This confirms the AMD-anchor call and means the portfolio's AI tilt is still the market's own tilt — the question is <i>which</i> names carry it.</li>
+    <li><b>Bears are exhausted but not gone:</b> market-wide short position data (Oct 30 settlement) still shows elevated short interest in tech (NBIS 20.8%, AAOI 19.2%, HUT 14.7%, etc. — Ortex: ~$6B unrealized short profit in neocloud/AI-DC names). A rate shock or an Anthropic IPO stumble would re-ignite this fuel. The 463-name Reg SHO fails list is also at an elevated count.</li>
+    <li><b>Next two tests:</b> <b>NVDA earnings Nov 17</b> (retail bought NVDA at 41x normal levels during the resignation week — crowded bid either way) and the <b>Anthropic IPO</b> (≈6x oversubscribed, up to $90.4B — the largest listing ever; its pricing is the market's AI-sentiment referendum). Both land inside your NVDA earnings window.</li>
+  </ul>
+
+  <div class="legend">Sources: FINRA Reg SHO daily short-volume files (via EarningsTracker), Goldman Sachs Prime/volatility desk data (via Wall Street CN / CNBC), Ortex short-profit data, Moomoo OpenD US short-selling rank. Caveat: FINRA "short share" counts reported off-exchange volume only and includes market-maker short sales — it is a flow indicator, not a position measure.</div>
 </div>
 
 <div class="section">
