@@ -2,117 +2,155 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Joker AI — US Portfolio Deep Research &amp; Short Data</title>
 <meta name="description" content="Deep research on 12 US portfolio holdings: positions, short interest, daily short volume, analyst consensus and strategy. Data: Moomoo OpenD + CNBC / Yahoo Finance / brokerage research.">
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
 :root{
-  --bg:#0b1120; --card:#12192b; --border:#24304a;
-  --text:#e8eaf2; --muted:#94a3b8;
-  --accent:#3b82f6; --success:#22c55e; --danger:#ef4444; --warning:#f59e0b;
-  --info:#06b6d4; --gold:#d4af37;
+  --bg:#0b1016; --card:#161b24; --ink:#e8e4d9; --muted:#9aa3b2; --line:#2b303b;
+  --gold:#d9a832; --gold2:#f0c75e; --goldbg:rgba(217,168,50,.13);
+  --green:#2ABA77; --green2:#3AD29F; --red:#f87171; --amber:#f59e0b; --cyan:#3eb9d6; --violet:#a78bfa;
 }
 *{box-sizing:border-box;margin:0;padding:0;}
-html{font-size:16px;}
-body{background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;line-height:1.55;padding:20px;}
-.wrap{max-width:1100px;margin:0 auto;}
-header{border-bottom:1px solid var(--border);padding:24px 0;margin-bottom:28px;display:flex;flex-wrap:wrap;gap:16px;align-items:center;}
-.brand{font-size:1.35rem;font-weight:800;letter-spacing:-0.02em;color:var(--accent);}
-.brand span{color:var(--text);font-weight:400;}
-.meta{color:var(--muted);font-size:0.86rem;display:flex;flex-wrap:wrap;gap:12px;align-items:center;}
-.meta b{color:var(--text);}
-.kicker{color:var(--accent);font-weight:700;}
-.tag{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:999px;font-size:0.75rem;font-weight:700;border:1px solid var(--border);background:#0f172a;color:var(--muted);margin-left:6px;}
-.tag.moomoo{color:#f59e0b;border-color:#f59e0b;background:rgba(245,158,11,.12);}
-.tag.yahoo{color:#7b2cbf;border-color:#7b2cbf;background:rgba(123,44,191,.12);}
-.tag.cnbc{color:#ef4444;border-color:#ef4444;background:rgba(239,68,68,.12);}
-.tag.broker{color:#2563eb;border-color:#2563eb;background:rgba(37,99,235,.12);}
-.section{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:24px;margin-bottom:26px;}
-.section-title{font-size:1.15rem;font-weight:800;margin-bottom:8px;display:flex;align-items:center;gap:10px;color:var(--text);}
-.section-title .kicker{color:var(--accent);}
-.sub{color:var(--muted);font-size:0.85rem;margin-bottom:18px;}
-h2{font-size:1rem;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin:22px 0 10px;font-weight:700;}
-.kpi-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:10px;}
-.kpi{background:#0f172a;border:1px solid var(--border);border-radius:12px;padding:16px 14px;}
-.kpi .v{font-size:1.45rem;font-weight:800;letter-spacing:-.01em;line-height:1.2;}
-.kpi .l{font-size:.75rem;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;margin-top:4px;}
-.kpi .s{font-size:.78rem;color:var(--muted);margin-top:3px;}
-.pos{color:var(--success);} .neg{color:var(--danger);} .neu{color:var(--warning);}
-table{width:100%;border-collapse:collapse;font-size:13.5px;margin-top:6px;}
-th{text-align:left;font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);padding:9px 8px;border-bottom:1px solid var(--border);white-space:nowrap;}
-td{padding:10px 8px;border-bottom:1px solid #1a2439;font-variant-numeric:tabular-nums;}
+html{font-size:16px;-webkit-text-size-adjust:100%;}
+body{font-family:Inter,"Segoe UI",system-ui,-apple-system,Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;padding:0 0 30px;}
+.wrap{max-width:1180px;margin:0 auto;padding:14px 14px 0;}
+/* ---- hero (Growin gold) ---- */
+.hero{background:linear-gradient(120deg,#221a07 0%,#3d2e0c 55%,#5a4510 100%);border:1px solid rgba(217,168,50,.42);border-radius:18px;padding:22px 20px;margin-bottom:16px;position:relative;overflow:hidden;color:#fff;}
+.hero::after{content:"";position:absolute;right:-70px;top:-70px;width:260px;height:260px;border-radius:50%;background:radial-gradient(circle,rgba(240,199,94,.24),transparent 70%);}
+.brand{display:flex;align-items:center;gap:12px;margin-bottom:14px;position:relative;z-index:1;}
+.logo{width:44px;height:44px;border-radius:12px;background:rgba(217,168,50,.16);border:1px solid rgba(217,168,50,.5);color:var(--gold2);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:20px;flex:none;}
+.brand small{display:block;font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold2);}
+.brand strong{font-size:14px;color:#fff;}
+.hero h1{font-size:26px;letter-spacing:-.5px;color:#fff;position:relative;z-index:1;line-height:1.25;}
+.hero h1 .gold{color:var(--gold2);}
+.hero .meta{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:12px;font-size:12.5px;color:rgba(255,255,255,.82);position:relative;z-index:1;}
+.hero .meta b{color:#fff;font-weight:700;}
+/* ---- sections ---- */
+.section{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:14px;}
+.section-title{font-size:16.5px;font-weight:800;margin-bottom:6px;display:flex;align-items:center;gap:8px;color:var(--ink);}
+.section-title .kicker{color:var(--gold);font-size:14px;}
+.sub{color:var(--muted);font-size:13px;margin-bottom:14px;line-height:1.55;}
+h2{font-size:12.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;margin:24px 0 4px;font-weight:700;}
+/* ---- KPIs ---- */
+.kpi-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:4px;}
+.kpi{background:#111620;border:1px solid var(--line);border-radius:12px;padding:14px;}
+.kpi .v{font-size:1.4rem;font-weight:800;letter-spacing:-.01em;line-height:1.2;font-variant-numeric:tabular-nums;}
+.kpi .l{font-size:.7rem;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin-top:4px;}
+.kpi .s{font-size:.75rem;color:var(--muted);margin-top:3px;line-height:1.45;}
+.pos{color:var(--green);} .neg{color:var(--red);} .neu{color:var(--amber);}
+/* ---- scrollable tables (iPhone) ---- */
+.tscroll{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--line);border-radius:10px;margin-top:8px;}
+.tscroll table{width:100%;border-collapse:collapse;font-size:13.5px;min-width:780px;}
+.tscroll.wide table{min-width:940px;}
+.tscroll.xwide table{min-width:1080px;}
+th{text-align:left;font-size:10.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);padding:10px;border-bottom:1px solid var(--line);white-space:nowrap;background:var(--card);}
+td{padding:11px 10px;border-bottom:1px solid #1f2530;font-variant-numeric:tabular-nums;vertical-align:top;min-width:76px;}
 tr:last-child td{border-bottom:none;}
-td.num,th.num{text-align:right;}
-.bar-row{display:grid;grid-template-columns:56px 1fr 74px;align-items:center;gap:10px;margin:7px 0;font-size:13px;}
-.bar-track{background:#0f172a;border-radius:6px;height:14px;overflow:hidden;border:1px solid var(--border);}
+td.num,th.num{text-align:right;white-space:nowrap;}
+.tscroll th:first-child,.tscroll td:first-child{position:sticky;left:0;background:var(--card);z-index:2;box-shadow:1px 0 0 var(--line);}
+.swipe{display:none;font-size:10px;color:var(--muted);letter-spacing:.1em;text-transform:uppercase;margin-top:6px;text-align:right;}
+/* ---- lists ---- */
+ul.bl{list-style:none;}
+ul.bl li{font-size:14.5px;color:#cfd4de;margin:11px 0;line-height:1.65;padding-left:18px;position:relative;}
+ul.bl li::before{content:"▸";position:absolute;left:0;color:var(--gold);}
+ul.bl li b{color:var(--ink);}
+/* ---- bars ---- */
+.bar-row{display:grid;grid-template-columns:54px 1fr 64px;align-items:center;gap:10px;margin:8px 0;font-size:13.5px;}
+.bar-track{background:#111620;border-radius:6px;height:14px;overflow:hidden;border:1px solid var(--line);}
 .bar-fill{height:100%;border-radius:5px;}
-.bar-val{color:var(--muted);font-size:12px;text-align:right;font-variant-numeric:tabular-nums;}
-.legend{font-size:12px;color:var(--muted);margin-top:10px;}
-.stock-card{background:#0f172a;border:1px solid var(--border);border-left:4px solid var(--muted);border-radius:10px;padding:16px 18px;margin-bottom:14px;}
-.stock-card.core{border-left-color:var(--success);}
-.stock-card.watch{border-left-color:var(--warning);}
-.stock-card.risk{border-left-color:var(--danger);}
-.stock-card.oddball{border-left-color:var(--info);}
-.stock-head{display:flex;flex-wrap:wrap;gap:10px;align-items:baseline;margin-bottom:6px;}
+.bar-val{color:var(--muted);font-size:12.5px;text-align:right;font-variant-numeric:tabular-nums;}
+.legend{font-size:12px;color:var(--muted);margin-top:10px;line-height:1.6;}
+.charts-2col{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:8px;}
+.charts-2col h3{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin-bottom:10px;}
+/* ---- chips ---- */
+.chip{display:inline-flex;align-items:center;padding:4px 11px;border-radius:999px;font-size:11px;font-weight:700;border:1px solid var(--line);background:#111620;color:var(--muted);margin:0 6px 6px 0;}
+.chip.moomoo{color:var(--amber);border-color:rgba(245,158,11,.5);background:rgba(245,158,11,.1);}
+.chip.finra{color:var(--gold2);border-color:rgba(217,168,50,.5);background:var(--goldbg);}
+.chip.yahoo{color:var(--violet);border-color:rgba(167,139,250,.5);background:rgba(167,139,250,.1);}
+.chip.cnbc{color:var(--red);border-color:rgba(248,113,113,.5);background:rgba(248,113,113,.1);}
+.chip.broker{color:var(--cyan);border-color:rgba(62,185,214,.5);background:rgba(62,185,214,.1);}
+.chip.book{color:var(--gold2);border-color:rgba(217,168,50,.5);background:var(--goldbg);margin:0 0 0 6px;padding:1px 8px;font-size:10px;}
+/* ---- stock cards ---- */
+.stock-card{background:#111620;border:1px solid var(--line);border-left:4px solid var(--muted);border-radius:12px;padding:15px;margin-bottom:13px;}
+.stock-card.core{border-left-color:var(--green);}
+.stock-card.watch{border-left-color:var(--amber);}
+.stock-card.risk{border-left-color:var(--red);}
+.stock-card.oddball{border-left-color:var(--cyan);}
+.stock-head{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline;margin-bottom:8px;}
 .stock-head .sym{font-size:1.05rem;font-weight:800;}
 .stock-head .name{color:var(--muted);font-size:.85rem;}
-.stock-head .px{margin-left:auto;font-weight:700;font-variant-numeric:tabular-nums;}
-.stock-card p{font-size:13.5px;color:var(--ink,#cbd5e1);margin:6px 0;}
-.stock-card .verdict{display:inline-block;margin-top:8px;padding:4px 12px;border-radius:999px;font-size:12px;font-weight:800;letter-spacing:.03em;}
-.verdict.hold{background:rgba(34,197,94,.15);color:var(--success);border:1px solid rgba(34,197,94,.4);}
-.verdict.watch{background:rgba(245,158,11,.15);color:var(--warning);border:1px solid rgba(245,158,11,.4);}
-.verdict.trim{background:rgba(239,68,68,.15);color:var(--danger);border:1px solid rgba(239,68,68,.4);}
-.rec{background:#0f172a;border:1px solid var(--border);border-radius:10px;padding:14px 16px;margin-bottom:10px;font-size:14px;}
-.rec b{color:var(--accent);}
-.rec .n{display:inline-block;width:22px;height:22px;border-radius:50%;background:var(--accent);color:#fff;font-weight:800;font-size:12px;text-align:center;line-height:22px;margin-right:8px;}
-footer{color:var(--muted);font-size:12.5px;border-top:1px solid var(--border);padding-top:16px;display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;}
-a{color:var(--accent);text-decoration:none;}
-a:hover{text-decoration:underline;}
-.charts-2col{display:grid;grid-template-columns:1fr 1fr;gap:26px;}
-@media(max-width:860px){.kpi-grid{grid-template-columns:1fr 1fr;}.charts-2col{grid-template-columns:1fr;}table{font-size:12.5px;}th,td{padding:8px 6px;}}
-@media(max-width:520px){.kpi-grid{grid-template-columns:1fr;}.bar-row{grid-template-columns:50px 1fr 64px;}body{padding:12px;}.section{padding:16px;}}
+.stock-head .px{margin-left:auto;font-weight:700;font-variant-numeric:tabular-nums;font-size:.95rem;text-align:right;}
+.stock-card p{font-size:14px;color:#cfd4de;margin:7px 0;line-height:1.62;}
+.stock-card .verdict{display:inline-block;margin-top:10px;padding:6px 13px;border-radius:999px;font-size:12px;font-weight:800;letter-spacing:.03em;}
+.verdict.hold{background:rgba(42,186,119,.14);color:var(--green2);border:1px solid rgba(42,186,119,.4);}
+.verdict.watch{background:rgba(245,158,11,.13);color:var(--amber);border:1px solid rgba(245,158,11,.4);}
+.verdict.trim{background:rgba(248,113,113,.13);color:var(--red);border:1px solid rgba(248,113,113,.4);}
+/* ---- recs ---- */
+.rec{background:#111620;border:1px solid var(--line);border-radius:12px;padding:13px 15px;margin-bottom:10px;font-size:14.5px;line-height:1.6;color:#cfd4de;}
+.rec b{color:var(--ink);}
+.rec .n{display:inline-flex;width:24px;height:24px;border-radius:50%;background:var(--goldbg);color:var(--gold2);border:1px solid rgba(217,168,50,.5);font-weight:800;font-size:12.5px;align-items:center;justify-content:center;margin-right:9px;flex:none;}
+footer{color:var(--muted);font-size:12px;border-top:1px solid var(--line);margin-top:6px;padding:16px 4px 8px;display:flex;flex-wrap:wrap;gap:8px 16px;justify-content:space-between;}
+a{color:var(--gold2);text-decoration:none;}
+/* ---- mobile ---- */
+@media(max-width:860px){
+  .wrap{padding:10px 10px 0;}
+  .hero{padding:18px 16px;border-radius:16px;}
+  .hero h1{font-size:22px;}
+  .kpi-grid{grid-template-columns:1fr 1fr;gap:10px;}
+  .charts-2col{grid-template-columns:1fr;gap:18px;}
+  .section{padding:16px 14px;}
+  .swipe{display:block;}
+  .stock-head .px{margin-left:0;width:100%;text-align:left;}
+}
+@media(min-width:1200px){ .kpi .v{font-size:1.55rem;} }
 </style>
 </head>
 <body>
 <div class="wrap">
 
-<header>
-  <div class="brand">Joker AI <span>· US Portfolio Deep Research</span></div>
+<header class="hero">
+  <div class="brand">
+    <div class="logo">J</div>
+    <div><small>Joker AI</small><strong>US Portfolio Deep Research &amp; Short Data</strong></div>
+  </div>
+  <h1>US Portfolio <span class="gold">Deep Research</span></h1>
   <div class="meta">
-    <span>Generated: <b>2026-11-15 SGT</b></span>
-    <span>Prices: <b>last close Nov 13, 2026</b></span>
-    <span>Short interest: <b>2026-10-30</b> (biweekly)</span>
-    <span>Daily short volume: <b>2026-11-13</b></span>
-    <span>Market-wide FINRA short share: <b>through 2026-11-13</b></span>
+    <span>Generated <b>2026-11-15 SGT</b></span>
+    <span>Prices <b>last close Nov 13, 2026</b></span>
+    <span>Short interest <b>2026-10-30</b> (biweekly)</span>
+    <span>Daily short volume <b>2026-11-13</b></span>
+    <span>FINRA tape <b>through 2026-11-13</b></span>
   </div>
 </header>
 
 <div class="section">
   <div class="section-title"><span class="kicker">▍</span> Sources</div>
   <div class="sub">
-    <span class="tag moomoo">Moomoo OpenD — positions, quotes, short interest, daily short volume</span>
-    <span class="tag cnbc">CNBC</span>
-    <span class="tag yahoo">Yahoo Finance</span>
-    <span class="tag" style="color:#eab308;border-color:#eab308;background:rgba(234,179,8,.12);">FINRA Reg SHO — market-wide short volume</span>
-    <span class="tag broker">BofA / Goldman / Citi / MS / Evercore / Bernstein / Oppenheimer notes</span>
+    <span class="chip moomoo">Moomoo OpenD — positions, quotes, short interest, daily short volume</span>
+    <span class="chip cnbc">CNBC</span>
+    <span class="chip yahoo">Yahoo Finance</span>
+    <span class="chip finra">FINRA Reg SHO — market-wide short volume</span>
+    <span class="chip broker">BofA / Goldman / Citi / MS / Evercore / Bernstein / Oppenheimer notes</span>
   </div>
-  <p style="font-size:13.5px;color:#cbd5e1;">Research on all <b>12 US-listed holdings</b> in the margin account: current positions and P&amp;L, short-interest build-up, daily short-selling activity, analyst consensus and price targets, and a strategy call per name. One flag: <b>US.SPCX "SpaceX"</b> — SpaceX is a private company; verify what this instrument actually represents before sizing any trade in it.</p>
+  <p style="font-size:14px;color:#cfd4de;">Research on all <b>12 US-listed holdings</b> in the margin account: current positions and P&amp;L, short-interest build-up, daily short-selling activity, analyst consensus and price targets, and a strategy call per name. One flag: <b>US.SPCX "SpaceX"</b> — SpaceX is a private company; verify what this instrument actually represents before sizing any trade in it.</p>
 </div>
 
 <div class="section">
   <div class="kpi-grid">
     <div class="kpi"><div class="v neg">-$16,520.91</div><div class="l">Unrealized P&amp;L (US)</div><div class="s">12 positions</div></div>
-  <div class="kpi"><div class="v">$54,652</div><div class="l">US Market Value</div><div class="s">cost basis $71,173 · -23.2%</div></div>
-  <div class="kpi"><div class="v neu">~90%</div><div class="l">AI / Semi Concentration</div><div class="s">9 of 12 names</div></div>
-  <div class="kpi"><div class="v neg">9.35%</div><div class="l">Top Short Interest</div><div class="s">CBRS (portfolio max)</div></div>
-</div>
+    <div class="kpi"><div class="v">$54,652</div><div class="l">US Market Value</div><div class="s">cost basis $71,173 · -23.2%</div></div>
+    <div class="kpi"><div class="v neu">~90%</div><div class="l">AI / Semi Concentration</div><div class="s">9 of 12 names</div></div>
+    <div class="kpi"><div class="v neg">9.35%</div><div class="l">Top Short Interest</div><div class="s">CBRS (portfolio max)</div></div>
+  </div>
 </div>
 
 <div class="section">
   <div class="section-title"><span class="kicker">▍</span> Market Context — Post-Crash Caution</div>
   <div class="sub">Nasdaq just recovered from the Nov 5 AI-chip selloff; valuations still pressured by a higher 10Y.</div>
-  <ul style="font-size:14px;color:#cbd5e1;margin-left:18px;line-height:1.9;">
+  <ul class="bl">
     <li><b>Nov 5 crash:</b> Nasdaq -5.52% in one session (worst since Apr 2025), VIX +70% to 28.18, ~$3T in US market value erased in a day, SOX -12.3%.</li>
     <li><b>Partial recovery:</b> VIX fell ~38% over the following four sessions to the high teens; Nasdaq and NVDA had been printing <b>oversold readings for the first time since April 2025</b>.</li>
     <li><b>Now (Nov 15 close):</b> S&amp;P 500 7,561.67 (-0.40%), Dow 52,347.55 (+0.10%), Nasdaq 25,136.27 (-0.91%), VIX 19.30.</li>
@@ -121,22 +159,21 @@ a:hover{text-decoration:underline;}
   </ul>
 </div>
 
-
 <div class="section">
   <div class="section-title"><span class="kicker">▍</span> Market-Wide Short Volume — Reading the Tape</div>
   <div class="sub">FINRA Reg SHO daily files: short volume as a share of all FINRA-reported volume, market-wide (44–55% is the normal baseline band — market makers' same-day short sales are included, so read relative change, not absolute level). Moomoo US short-selling rank = latest daily snapshot.</div>
 
-  <svg viewBox="0 0 1000 260" style="width:100%;height:auto;display:block;background:#0f172a;border:1px solid #24304a;border-radius:10px;">
-<rect x="46" y="77.4" width="940" height="59.4" fill="#22c55e" opacity="0.06"/>
+  <svg viewBox="0 0 1000 260" style="width:100%;height:auto;display:block;background:#111620;border:1px solid #2b303b;border-radius:10px;">
+<rect x="46" y="77.4" width="940" height="59.4" fill="#2ABA77" opacity="0.06"/>
 <rect x="565.5" y="18" width="98.9" height="208" fill="#f59e0b" opacity="0.05"/>
-<rect x="788.1" y="18" width="49.5" height="208" fill="#ef4444" opacity="0.06"/>
-<rect x="862.3" y="18" width="123.7" height="208" fill="#22c55e" opacity="0.05"/>
-<line x1="46" y1="196.3" x2="986" y2="196.3" stroke="#24304a" stroke-width="1"/><text x="38" y="200.3" fill="#94a3b8" font-size="12" text-anchor="end">44%</text><line x1="46" y1="166.6" x2="986" y2="166.6" stroke="#24304a" stroke-width="1"/><text x="38" y="170.6" fill="#94a3b8" font-size="12" text-anchor="end">46%</text><line x1="46" y1="136.9" x2="986" y2="136.9" stroke="#24304a" stroke-width="1"/><text x="38" y="140.9" fill="#94a3b8" font-size="12" text-anchor="end">48%</text><line x1="46" y1="107.1" x2="986" y2="107.1" stroke="#24304a" stroke-width="1"/><text x="38" y="111.1" fill="#94a3b8" font-size="12" text-anchor="end">50%</text><line x1="46" y1="77.4" x2="986" y2="77.4" stroke="#24304a" stroke-width="1"/><text x="38" y="81.4" fill="#94a3b8" font-size="12" text-anchor="end">52%</text><line x1="46" y1="47.7" x2="986" y2="47.7" stroke="#24304a" stroke-width="1"/><text x="38" y="51.7" fill="#94a3b8" font-size="12" text-anchor="end">54%</text><line x1="46" y1="18.0" x2="986" y2="18.0" stroke="#24304a" stroke-width="1"/><text x="38" y="22.0" fill="#94a3b8" font-size="12" text-anchor="end">56%</text><text x="46.0" y="250" fill="#94a3b8" font-size="11" text-anchor="middle">9/22</text><text x="219.2" y="250" fill="#94a3b8" font-size="11" text-anchor="middle">10/1</text><text x="318.1" y="250" fill="#94a3b8" font-size="11" text-anchor="middle">10/7</text><text x="392.3" y="250" fill="#94a3b8" font-size="11" text-anchor="middle">10/12</text><text x="565.5" y="250" fill="#94a3b8" font-size="11" text-anchor="middle">10/21</text><text x="664.4" y="250" fill="#94a3b8" font-size="11" text-anchor="middle">10/27</text><text x="763.4" y="250" fill="#94a3b8" font-size="11" text-anchor="middle">11/2</text><text x="837.6" y="250" fill="#94a3b8" font-size="11" text-anchor="middle">11/5</text><text x="887.1" y="250" fill="#94a3b8" font-size="11" text-anchor="middle">11/9</text><text x="936.5" y="250" fill="#94a3b8" font-size="11" text-anchor="middle">11/11</text><text x="986.0" y="250" fill="#94a3b8" font-size="11" text-anchor="middle">11/13</text>
+<rect x="788.1" y="18" width="49.5" height="208" fill="#f87171" opacity="0.06"/>
+<rect x="862.3" y="18" width="123.7" height="208" fill="#2ABA77" opacity="0.05"/>
+<line x1="46" y1="196.3" x2="986" y2="196.3" stroke="#2b303b" stroke-width="1"/><text x="38" y="200.3" fill="#9aa3b2" font-size="12" text-anchor="end">44%</text><line x1="46" y1="166.6" x2="986" y2="166.6" stroke="#2b303b" stroke-width="1"/><text x="38" y="170.6" fill="#9aa3b2" font-size="12" text-anchor="end">46%</text><line x1="46" y1="136.9" x2="986" y2="136.9" stroke="#2b303b" stroke-width="1"/><text x="38" y="140.9" fill="#9aa3b2" font-size="12" text-anchor="end">48%</text><line x1="46" y1="107.1" x2="986" y2="107.1" stroke="#2b303b" stroke-width="1"/><text x="38" y="111.1" fill="#9aa3b2" font-size="12" text-anchor="end">50%</text><line x1="46" y1="77.4" x2="986" y2="77.4" stroke="#2b303b" stroke-width="1"/><text x="38" y="81.4" fill="#9aa3b2" font-size="12" text-anchor="end">52%</text><line x1="46" y1="47.7" x2="986" y2="47.7" stroke="#2b303b" stroke-width="1"/><text x="38" y="51.7" fill="#9aa3b2" font-size="12" text-anchor="end">54%</text><line x1="46" y1="18.0" x2="986" y2="18.0" stroke="#2b303b" stroke-width="1"/><text x="38" y="22.0" fill="#9aa3b2" font-size="12" text-anchor="end">56%</text><text x="46.0" y="250" fill="#9aa3b2" font-size="11" text-anchor="middle">9/22</text><text x="219.2" y="250" fill="#9aa3b2" font-size="11" text-anchor="middle">10/1</text><text x="318.1" y="250" fill="#9aa3b2" font-size="11" text-anchor="middle">10/7</text><text x="392.3" y="250" fill="#9aa3b2" font-size="11" text-anchor="middle">10/12</text><text x="565.5" y="250" fill="#9aa3b2" font-size="11" text-anchor="middle">10/21</text><text x="664.4" y="250" fill="#9aa3b2" font-size="11" text-anchor="middle">10/27</text><text x="763.4" y="250" fill="#9aa3b2" font-size="11" text-anchor="middle">11/2</text><text x="837.6" y="250" fill="#9aa3b2" font-size="11" text-anchor="middle">11/5</text><text x="887.1" y="250" fill="#9aa3b2" font-size="11" text-anchor="middle">11/9</text><text x="936.5" y="250" fill="#9aa3b2" font-size="11" text-anchor="middle">11/11</text><text x="986.0" y="250" fill="#9aa3b2" font-size="11" text-anchor="middle">11/13</text>
 <polygon points="46.0,226 46.0,136.9 70.7,136.9 95.5,107.1 120.2,107.1 144.9,107.1 169.7,92.3 194.4,107.1 219.2,77.4 243.9,107.1 268.6,107.1 293.4,107.1 318.1,32.9 342.8,77.4 367.6,107.1 392.3,77.4 417.1,136.9 441.8,122.0 466.5,136.9 491.3,122.0 516.0,107.1 540.7,107.1 565.5,62.6 590.2,62.6 614.9,77.4 639.7,62.6 664.4,107.1 689.2,151.7 713.9,107.1 738.6,136.9 763.4,151.7 788.1,122.0 812.8,151.7 837.6,107.1 862.3,136.9 887.1,122.0 911.8,122.0 936.5,196.3 961.3,122.0 986.0,136.9 986.0,226" fill="url(#sg)" opacity="0.25"/>
 <defs><linearGradient id="sg" x1="0" y1="0" x2="0" y2="1">
-<stop offset="0%" stop-color="#3b82f6" stop-opacity="0.9"/><stop offset="100%" stop-color="#3b82f6" stop-opacity="0"/></linearGradient></defs>
-<polyline points="46.0,136.9 70.7,136.9 95.5,107.1 120.2,107.1 144.9,107.1 169.7,92.3 194.4,107.1 219.2,77.4 243.9,107.1 268.6,107.1 293.4,107.1 318.1,32.9 342.8,77.4 367.6,107.1 392.3,77.4 417.1,136.9 441.8,122.0 466.5,136.9 491.3,122.0 516.0,107.1 540.7,107.1 565.5,62.6 590.2,62.6 614.9,77.4 639.7,62.6 664.4,107.1 689.2,151.7 713.9,107.1 738.6,136.9 763.4,151.7 788.1,122.0 812.8,151.7 837.6,107.1 862.3,136.9 887.1,122.0 911.8,122.0 936.5,196.3 961.3,122.0 986.0,136.9" fill="none" stroke="#3b82f6" stroke-width="2.5" stroke-linejoin="round"/>
-<circle cx="318.1" cy="32.9" r="4" fill="#ef4444"/><text x="318.1" y="22.9" fill="#ef4444" font-size="12" text-anchor="middle">Oct 7: 55% peak</text><circle cx="936.5" cy="196.3" r="5" fill="#f59e0b"/><text x="936.5" y="218.3" fill="#f59e0b" font-size="12" text-anchor="middle">Nov 11: 44% washout low</text><circle cx="788.1" cy="151.7" r="4" fill="#3b82f6"/><text x="758.1" y="141.7" fill="#3b82f6" font-size="12" text-anchor="end">Nov 4-5 crash</text>
+<stop offset="0%" stop-color="#f0c75e" stop-opacity="0.9"/><stop offset="100%" stop-color="#f0c75e" stop-opacity="0"/></linearGradient></defs>
+<polyline points="46.0,136.9 70.7,136.9 95.5,107.1 120.2,107.1 144.9,107.1 169.7,92.3 194.4,107.1 219.2,77.4 243.9,107.1 268.6,107.1 293.4,107.1 318.1,32.9 342.8,77.4 367.6,107.1 392.3,77.4 417.1,136.9 441.8,122.0 466.5,136.9 491.3,122.0 516.0,107.1 540.7,107.1 565.5,62.6 590.2,62.6 614.9,77.4 639.7,62.6 664.4,107.1 689.2,151.7 713.9,107.1 738.6,136.9 763.4,151.7 788.1,122.0 812.8,151.7 837.6,107.1 862.3,136.9 887.1,122.0 911.8,122.0 936.5,196.3 961.3,122.0 986.0,136.9" fill="none" stroke="#f0c75e" stroke-width="2.5" stroke-linejoin="round"/>
+<circle cx="318.1" cy="32.9" r="4" fill="#f87171"/><text x="318.1" y="22.9" fill="#f87171" font-size="12" text-anchor="middle">Oct 7: 55% peak</text><circle cx="936.5" cy="196.3" r="5" fill="#f59e0b"/><text x="936.5" y="218.3" fill="#f59e0b" font-size="12" text-anchor="middle">Nov 11: 44% washout low</text><circle cx="788.1" cy="151.7" r="4" fill="#f0c75e"/><text x="758.1" y="141.7" fill="#f0c75e" font-size="12" text-anchor="end">Nov 4-5 crash</text>
 </svg>
 
   <div class="kpi-grid" style="margin-top:16px;">
@@ -147,6 +184,7 @@ a:hover{text-decoration:underline;}
   </div>
 
   <h2>The 5-Phase Short Cycle (Sep 22 → Nov 13)</h2>
+  <div class="tscroll">
   <table>
     <thead><tr><th>Phase</th><th>Dates</th><th>Short Volume Signal</th><th>Market Reaction</th></tr></thead>
     <tbody>
@@ -157,8 +195,11 @@ a:hover{text-decoration:underline;}
       <tr><td><b>5. Squeeze + consolidation</b></td><td>Nov 9 – 13</td><td>Back to 48–49% baseline — neutral flow; positioning washed out, "no tickets to sell"</td><td>S&amp;P +2% week despite NVDA scandal + hot CPI/PPI + Fed 50bp Dec hike hint. <b>Event context the first pass missed: the Nov 3 US midterms</b> — a crash two days after a national election, then a melt-up the following Monday, is <i>prima facie</i> event-resolution + vol crush. S&amp;P now pressing the 100-day MA</td></tr>
     </tbody>
   </table>
+  </div>
+  <div class="swipe">‹ swipe to scroll ›</div>
 
   <h2>Who the Market Is Shorting Now (Moomoo US Short-Selling Rank, top large caps)</h2>
+  <div class="tscroll xwide">
   <table>
     <thead><tr><th>Symbol</th><th>Name</th><th class="num">Short % of Day Vol</th><th class="num">Short Shares</th><th class="num">Short Position %</th><th class="num">DTC</th><th class="num">5d Chg</th><th>Read</th></tr></thead>
     <tbody>
@@ -170,13 +211,15 @@ a:hover{text-decoration:underline;}
       <tr><td><b>T</b></td><td>AT&amp;T</td><td class="num neu">15.7%</td><td class="num">7.9M</td><td class="num">2.0%</td><td class="num">2.38</td><td class="num pos">+2.5%</td><td>Defensive also being shorted — macro-bearish tape</td></tr>
       <tr><td><b>SPDN</b></td><td>S&amp;P Bear 1x ETF</td><td class="num neu">15.2%</td><td class="num">16.7M</td><td class="num">3.7%</td><td class="num">1.0</td><td class="num neg">-2.4%</td><td>Hedging vehicles active</td></tr>
       <tr><td><b>PLUG</b></td><td>Plug Power</td><td class="num">10.1%</td><td class="num">4.9M</td><td class="num neu">20.1%</td><td class="num">6.19</td><td class="num neg">-23.4%</td><td>20% of float short, -23% in 5d</td></tr>
-      <tr><td><b>CBRS</b></td><td>Cerebras <span class="tag" style="margin:0">in your book</span></td><td class="num neu">13.5%</td><td class="num">5.0M</td><td class="num neu">9.3%</td><td class="num">2.06</td><td class="num pos">+21.2%</td><td>Top-15 most-shorted large cap in the whole US market — your position is in the national spotlight</td></tr>
-      <tr><td><b>INTC</b></td><td>Intel <span class="tag" style="margin:0">in your book</span></td><td class="num neu">9.2%</td><td class="num">9.5M</td><td class="num neu">2.9%</td><td class="num">1.18</td><td class="num pos">+6.0%</td><td>Moderate, steady flow; rebounding with the semi tape</td></tr>
+      <tr><td><b>CBRS</b></td><td>Cerebras <span class="chip book">in your book</span></td><td class="num neu">13.5%</td><td class="num">5.0M</td><td class="num neu">9.3%</td><td class="num">2.06</td><td class="num pos">+21.2%</td><td>Top-15 most-shorted large cap in the whole US market — your position is in the national spotlight</td></tr>
+      <tr><td><b>INTC</b></td><td>Intel <span class="chip book">in your book</span></td><td class="num neu">9.2%</td><td class="num">9.5M</td><td class="num neu">2.9%</td><td class="num">1.18</td><td class="num pos">+6.0%</td><td>Moderate, steady flow; rebounding with the semi tape</td></tr>
     </tbody>
   </table>
+  </div>
+  <div class="swipe">‹ swipe to scroll ›</div>
 
   <h2>What Market Short Volume Says About the Trend</h2>
-  <ul style="font-size:14px;color:#cbd5e1;margin-left:18px;line-height:1.9;">
+  <ul class="bl">
     <li><b>The squeeze already happened (wave 1):</b> the Nov 9 +2.35% day was "lack of supply, not buyers chasing" (Goldman). Shorts were washed out (HF net leverage at a 5-yr low, $30B+ tech net-selling exhausted, record puts unwound fast). But be precise about the drivers: the rebound was <b>three things at once</b> — (a) positioning washout, (b) <b>event resolution: the Nov 3 US midterms</b> (crash two days after a national election, melt-up the following Monday = classic event-resolution + vol crush), and (c) mechanics: rapid put unwinding creates a dealer vanna/charm bid, and VIX 28→18.7 mechanically forced vol-target funds to re-lever. So "no new demand" was too strong — <b>do not chase the first-wave squeeze, but don't dismiss the mechanical bid either.</b></li>
     <li><b>Short volume is back to baseline (48–50%) — and that's a flow, not a position:</b> daily short volume measures trade prints with a mechanical market-maker baseline; most institutional shorts sit in futures, swaps and options that never appear in these files. The more honest positioning read is the GS prime number: <b>net leverage at a 5-year low is dry powder — historically a completed de-grossing is contrarian-bullish convexity, not "neutral."</b> The real gating variable is macro: <b>10Y broke 5.15%</b>, 2Y +35bp in a week (biggest since Oct 2024), Fed hinting a <b>50bp December hike</b>. As GS's Privorotsky put it: "The market needs oil prices to stabilize and interest rates to fall — neither happened."</li>
     <li><b>The semis are the hedged sector:</b> SOXX shows 17.1% short interest — but <b>ETF short interest is dominated by create/redeem arbitrage and dealer delta hedging, and the denominator drifts daily</b>, so treat it as "the sector is heavily hedged," not as directional shorts (DTC 1.56 is actually <i>low</i> squeeze convexity — shorts can exit in ~1.6 days). The directional short signal lives in the single names: <b>CBRS 9.3%, MRVL 3.0%, INTC 2.9%, AMD 2.4%</b> — and that's why your INTC/MRVL/CBRS lag the tape even on green days.</li>
@@ -192,29 +235,33 @@ a:hover{text-decoration:underline;}
 <div class="section">
   <div class="section-title"><span class="kicker">▍</span> Portfolio Snapshot — 12 US Positions</div>
   <div class="sub">Source: Moomoo OpenD, margin account, last close Nov 13 2026. Sorted by market value.</div>
+  <div class="tscroll wide">
   <table>
     <thead><tr><th>Symbol</th><th>Name</th><th class="num">Qty</th><th class="num">Cost</th><th class="num">Last</th><th class="num">Mkt Value</th><th class="num">Unrl P&amp;L</th><th class="num">P&amp;L %</th><th>Size</th></tr></thead>
     <tbody>
-      <tr><td><b>AMD</b></td><td>Advanced Micro Devices</td><td class="num">25</td><td class="num">565.59</td><td class="num">534.06</td><td class="num">13,351.50</td><td class="num neg">-788.20</td><td class="num neg">-5.57%</td><td><div class="bar-track" style="width:90px"><div class="bar-fill" style="width:100%;background:var(--accent)"></div></div></td></tr>
-      <tr><td><b>INTC</b></td><td>Intel</td><td class="num">130</td><td class="num">102.07</td><td class="num">59.66</td><td class="num">7,755.80</td><td class="num neg">-5,513.55</td><td class="num neg">-41.55%</td><td><div class="bar-track" style="width:90px"><div class="bar-fill" style="width:58%;background:var(--accent)"></div></div></td></tr>
-      <tr><td><b>MU</b></td><td>Micron Technology</td><td class="num">9</td><td class="num">885.27</td><td class="num">778.31</td><td class="num">7,004.79</td><td class="num neg">-962.61</td><td class="num neg">-12.08%</td><td><div class="bar-track" style="width:90px"><div class="bar-fill" style="width:52%;background:var(--accent)"></div></div></td></tr>
-      <tr><td><b>MRVL</b></td><td>Marvell Technology</td><td class="num">35</td><td class="num">253.71</td><td class="num">156.76</td><td class="num">5,486.60</td><td class="num neg">-3,393.40</td><td class="num neg">-38.21%</td><td><div class="bar-track" style="width:90px"><div class="bar-fill" style="width:41%;background:var(--accent)"></div></div></td></tr>
-      <tr><td><b>SKHY</b></td><td>SK hynix</td><td class="num">40</td><td class="num">174.29</td><td class="num">131.79</td><td class="num">5,271.60</td><td class="num neg">-1,699.90</td><td class="num neg">-24.38%</td><td><div class="bar-track" style="width:90px"><div class="bar-fill" style="width:39%;background:var(--accent)"></div></div></td></tr>
-      <tr><td><b>DELL</b></td><td>Dell Technologies</td><td class="num">10</td><td class="num">467.90</td><td class="num">344.53</td><td class="num">3,445.30</td><td class="num neg">-1,233.70</td><td class="num neg">-26.37%</td><td><div class="bar-track" style="width:90px"><div class="bar-fill" style="width:26%;background:var(--accent)"></div></div></td></tr>
-      <tr><td><b>NVDA</b></td><td>NVIDIA</td><td class="num">20</td><td class="num">229.73</td><td class="num">162.85</td><td class="num">3,257.00</td><td class="num neg">-1,337.60</td><td class="num neg">-29.11%</td><td><div class="bar-track" style="width:90px"><div class="bar-fill" style="width:24%;background:var(--accent)"></div></div></td></tr>
-      <tr><td><b>SPCX</b> ⚠️</td><td>SpaceX (verify instrument)</td><td class="num">20</td><td class="num">154.09</td><td class="num">139.11</td><td class="num">2,782.20</td><td class="num neg">-299.60</td><td class="num neg">-9.72%</td><td><div class="bar-track" style="width:90px"><div class="bar-fill" style="width:21%;background:var(--info)"></div></div></td></tr>
-      <tr><td><b>TSM</b></td><td>Taiwan Semiconductor</td><td class="num">5</td><td class="num">412.68</td><td class="num">398.73</td><td class="num">1,993.65</td><td class="num neg">-69.75</td><td class="num neg">-3.38%</td><td><div class="bar-track" style="width:90px"><div class="bar-fill" style="width:15%;background:var(--accent)"></div></div></td></tr>
-      <tr><td><b>CBRS</b></td><td>Cerebras Systems</td><td class="num">15</td><td class="num">137.33</td><td class="num">108.72</td><td class="num">1,630.80</td><td class="num neg">-429.20</td><td class="num neg">-20.83%</td><td><div class="bar-track" style="width:90px"><div class="bar-fill" style="width:12%;background:var(--accent)"></div></div></td></tr>
-      <tr><td><b>GOOG</b></td><td>Alphabet (C)</td><td class="num">5</td><td class="num">319.50</td><td class="num">292.52</td><td class="num">1,462.60</td><td class="num neg">-134.90</td><td class="num neg">-8.44%</td><td><div class="bar-track" style="width:90px"><div class="bar-fill" style="width:11%;background:var(--accent)"></div></div></td></tr>
-      <tr><td><b>NOK</b></td><td>Nokia</td><td class="num">150</td><td class="num">12.46</td><td class="num">8.07</td><td class="num">1,210.50</td><td class="num neg">-658.50</td><td class="num neg">-35.23%</td><td><div class="bar-track" style="width:90px"><div class="bar-fill" style="width:9%;background:var(--accent)"></div></div></td></tr>
+      <tr><td><b>AMD</b></td><td>Advanced Micro Devices</td><td class="num">25</td><td class="num">565.59</td><td class="num">534.06</td><td class="num">13,351.50</td><td class="num neg">-788.20</td><td class="num neg">-5.57%</td><td><div class="bar-track" style="width:90px"><div class="bar-fill" style="width:100%;background:var(--gold)"></div></div></td></tr>
+      <tr><td><b>INTC</b></td><td>Intel</td><td class="num">130</td><td class="num">102.07</td><td class="num">59.66</td><td class="num">7,755.80</td><td class="num neg">-5,513.55</td><td class="num neg">-41.55%</td><td><div class="bar-track" style="width:90px"><div class="bar-fill" style="width:58%;background:var(--gold)"></div></div></td></tr>
+      <tr><td><b>MU</b></td><td>Micron Technology</td><td class="num">9</td><td class="num">885.27</td><td class="num">778.31</td><td class="num">7,004.79</td><td class="num neg">-962.61</td><td class="num neg">-12.08%</td><td><div class="bar-track" style="width:90px"><div class="bar-fill" style="width:52%;background:var(--gold)"></div></div></td></tr>
+      <tr><td><b>MRVL</b></td><td>Marvell Technology</td><td class="num">35</td><td class="num">253.71</td><td class="num">156.76</td><td class="num">5,486.60</td><td class="num neg">-3,393.40</td><td class="num neg">-38.21%</td><td><div class="bar-track" style="width:90px"><div class="bar-fill" style="width:41%;background:var(--gold)"></div></div></td></tr>
+      <tr><td><b>SKHY</b></td><td>SK hynix</td><td class="num">40</td><td class="num">174.29</td><td class="num">131.79</td><td class="num">5,271.60</td><td class="num neg">-1,699.90</td><td class="num neg">-24.38%</td><td><div class="bar-track" style="width:90px"><div class="bar-fill" style="width:39%;background:var(--gold)"></div></div></td></tr>
+      <tr><td><b>DELL</b></td><td>Dell Technologies</td><td class="num">10</td><td class="num">467.90</td><td class="num">344.53</td><td class="num">3,445.30</td><td class="num neg">-1,233.70</td><td class="num neg">-26.37%</td><td><div class="bar-track" style="width:90px"><div class="bar-fill" style="width:26%;background:var(--gold)"></div></div></td></tr>
+      <tr><td><b>NVDA</b></td><td>NVIDIA</td><td class="num">20</td><td class="num">229.73</td><td class="num">162.85</td><td class="num">3,257.00</td><td class="num neg">-1,337.60</td><td class="num neg">-29.11%</td><td><div class="bar-track" style="width:90px"><div class="bar-fill" style="width:24%;background:var(--gold)"></div></div></td></tr>
+      <tr><td><b>SPCX</b> ⚠️</td><td>SpaceX (verify instrument)</td><td class="num">20</td><td class="num">154.09</td><td class="num">139.11</td><td class="num">2,782.20</td><td class="num neg">-299.60</td><td class="num neg">-9.72%</td><td><div class="bar-track" style="width:90px"><div class="bar-fill" style="width:21%;background:var(--cyan)"></div></div></td></tr>
+      <tr><td><b>TSM</b></td><td>Taiwan Semiconductor</td><td class="num">5</td><td class="num">412.68</td><td class="num">398.73</td><td class="num">1,993.65</td><td class="num neg">-69.75</td><td class="num neg">-3.38%</td><td><div class="bar-track" style="width:90px"><div class="bar-fill" style="width:15%;background:var(--gold)"></div></div></td></tr>
+      <tr><td><b>CBRS</b></td><td>Cerebras Systems</td><td class="num">15</td><td class="num">137.33</td><td class="num">108.72</td><td class="num">1,630.80</td><td class="num neg">-429.20</td><td class="num neg">-20.83%</td><td><div class="bar-track" style="width:90px"><div class="bar-fill" style="width:12%;background:var(--gold)"></div></div></td></tr>
+      <tr><td><b>GOOG</b></td><td>Alphabet (C)</td><td class="num">5</td><td class="num">319.50</td><td class="num">292.52</td><td class="num">1,462.60</td><td class="num neg">-134.90</td><td class="num neg">-8.44%</td><td><div class="bar-track" style="width:90px"><div class="bar-fill" style="width:11%;background:var(--gold)"></div></div></td></tr>
+      <tr><td><b>NOK</b></td><td>Nokia</td><td class="num">150</td><td class="num">12.46</td><td class="num">8.07</td><td class="num">1,210.50</td><td class="num neg">-658.50</td><td class="num neg">-35.23%</td><td><div class="bar-track" style="width:90px"><div class="bar-fill" style="width:9%;background:var(--gold)"></div></div></td></tr>
     </tbody>
   </table>
+  </div>
+  <div class="swipe">‹ swipe to scroll ›</div>
   <div class="legend">Size bar = share of US book (AMD = 100%). Total unrealized P&amp;L: <b class="neg">-$16,520.91</b> (-23.2% vs cost).</div>
 </div>
 
 <div class="section">
   <div class="section-title"><span class="kicker">▍</span> Short Data — Who Is Against You</div>
   <div class="sub">Short interest (SI) = shares short vs float, 2026-10-30 biweekly report. Daily short volume = short sales as % of that day's volume, 2026-11-13. DTC = days-to-cover (higher = slower/looser short position to unwind).</div>
+  <div class="tscroll wide">
   <table>
     <thead><tr><th>Symbol</th><th class="num">Short Int %</th><th class="num">Short Shares</th><th class="num">DTC</th><th class="num">Daily SV %</th><th class="num">Short Vol (sh)</th><th>Read</th></tr></thead>
     <tbody>
@@ -232,38 +279,40 @@ a:hover{text-decoration:underline;}
       <tr><td><b>GOOG</b></td><td class="num pos">0.49%</td><td class="num">59.8M</td><td class="num">2.19</td><td class="num">9.67%</td><td class="num">1.79M</td><td>🟢 Lightly contested</td></tr>
     </tbody>
   </table>
+  </div>
+  <div class="swipe">‹ swipe to scroll ›</div>
 
   <h2>Charts</h2>
   <div class="charts-2col">
     <div>
-      <h3 style="font-size:13px;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;margin-bottom:10px;">Short Interest % of Float (Oct 30)</h3>
-      <div class="bar-row"><span><b>CBRS</b></span><div class="bar-track"><div class="bar-fill" style="width:100%;background:var(--danger)"></div></div><span class="bar-val">9.35%</span></div>
-      <div class="bar-row"><span><b>MRVL</b></span><div class="bar-track"><div class="bar-fill" style="width:32%;background:var(--warning)"></div></div><span class="bar-val">2.98%</span></div>
-      <div class="bar-row"><span><b>INTC</b></span><div class="bar-track"><div class="bar-fill" style="width:31%;background:var(--warning)"></div></div><span class="bar-val">2.88%</span></div>
-      <div class="bar-row"><span><b>AMD</b></span><div class="bar-track"><div class="bar-fill" style="width:25%;background:var(--warning)"></div></div><span class="bar-val">2.36%</span></div>
-      <div class="bar-row"><span><b>MU</b></span><div class="bar-track"><div class="bar-fill" style="width:22%;background:var(--warning)"></div></div><span class="bar-val">2.07%</span></div>
-      <div class="bar-row"><span><b>DELL</b></span><div class="bar-track"><div class="bar-fill" style="width:18%;background:var(--accent)"></div></div><span class="bar-val">1.65%</span></div>
-      <div class="bar-row"><span><b>NOK</b></span><div class="bar-track"><div class="bar-fill" style="width:14%;background:var(--accent)"></div></div><span class="bar-val">1.33%</span></div>
-      <div class="bar-row"><span><b>NVDA</b></span><div class="bar-track"><div class="bar-fill" style="width:12%;background:var(--accent)"></div></div><span class="bar-val">1.16%</span></div>
-      <div class="bar-row"><span><b>SPCX</b></span><div class="bar-track"><div class="bar-fill" style="width:11%;background:var(--accent)"></div></div><span class="bar-val">1.04%</span></div>
-      <div class="bar-row"><span><b>TSM</b></span><div class="bar-track"><div class="bar-fill" style="width:7%;background:var(--success)"></div></div><span class="bar-val">0.62%</span></div>
-      <div class="bar-row"><span><b>SKHY</b></span><div class="bar-track"><div class="bar-fill" style="width:6%;background:var(--success)"></div></div><span class="bar-val">0.52%</span></div>
-      <div class="bar-row"><span><b>GOOG</b></span><div class="bar-track"><div class="bar-fill" style="width:5%;background:var(--success)"></div></div><span class="bar-val">0.49%</span></div>
+      <h3>Short Interest % of Float (Oct 30)</h3>
+      <div class="bar-row"><span><b>CBRS</b></span><div class="bar-track"><div class="bar-fill" style="width:100%;background:var(--red)"></div></div><span class="bar-val">9.35%</span></div>
+      <div class="bar-row"><span><b>MRVL</b></span><div class="bar-track"><div class="bar-fill" style="width:32%;background:var(--amber)"></div></div><span class="bar-val">2.98%</span></div>
+      <div class="bar-row"><span><b>INTC</b></span><div class="bar-track"><div class="bar-fill" style="width:31%;background:var(--amber)"></div></div><span class="bar-val">2.88%</span></div>
+      <div class="bar-row"><span><b>AMD</b></span><div class="bar-track"><div class="bar-fill" style="width:25%;background:var(--amber)"></div></div><span class="bar-val">2.36%</span></div>
+      <div class="bar-row"><span><b>MU</b></span><div class="bar-track"><div class="bar-fill" style="width:22%;background:var(--amber)"></div></div><span class="bar-val">2.07%</span></div>
+      <div class="bar-row"><span><b>DELL</b></span><div class="bar-track"><div class="bar-fill" style="width:18%;background:var(--gold)"></div></div><span class="bar-val">1.65%</span></div>
+      <div class="bar-row"><span><b>NOK</b></span><div class="bar-track"><div class="bar-fill" style="width:14%;background:var(--gold)"></div></div><span class="bar-val">1.33%</span></div>
+      <div class="bar-row"><span><b>NVDA</b></span><div class="bar-track"><div class="bar-fill" style="width:12%;background:var(--gold)"></div></div><span class="bar-val">1.16%</span></div>
+      <div class="bar-row"><span><b>SPCX</b></span><div class="bar-track"><div class="bar-fill" style="width:11%;background:var(--gold)"></div></div><span class="bar-val">1.04%</span></div>
+      <div class="bar-row"><span><b>TSM</b></span><div class="bar-track"><div class="bar-fill" style="width:7%;background:var(--green)"></div></div><span class="bar-val">0.62%</span></div>
+      <div class="bar-row"><span><b>SKHY</b></span><div class="bar-track"><div class="bar-fill" style="width:6%;background:var(--green)"></div></div><span class="bar-val">0.52%</span></div>
+      <div class="bar-row"><span><b>GOOG</b></span><div class="bar-track"><div class="bar-fill" style="width:5%;background:var(--green)"></div></div><span class="bar-val">0.49%</span></div>
     </div>
     <div>
-      <h3 style="font-size:13px;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;margin-bottom:10px;">Daily Short Volume % (Nov 13)</h3>
-      <div class="bar-row"><span><b>SPCX</b></span><div class="bar-track"><div class="bar-fill" style="width:100%;background:var(--danger)"></div></div><span class="bar-val">16.63%</span></div>
-      <div class="bar-row"><span><b>NOK</b></span><div class="bar-track"><div class="bar-fill" style="width:90%;background:var(--warning)"></div></div><span class="bar-val">14.95%</span></div>
-      <div class="bar-row"><span><b>DELL</b></span><div class="bar-track"><div class="bar-fill" style="width:89%;background:var(--warning)"></div></div><span class="bar-val">14.83%</span></div>
-      <div class="bar-row"><span><b>CBRS</b></span><div class="bar-track"><div class="bar-fill" style="width:81%;background:var(--warning)"></div></div><span class="bar-val">13.48%</span></div>
-      <div class="bar-row"><span><b>SKHY</b></span><div class="bar-track"><div class="bar-fill" style="width:70%;background:var(--warning)"></div></div><span class="bar-val">11.64%</span></div>
-      <div class="bar-row"><span><b>AMD</b></span><div class="bar-track"><div class="bar-fill" style="width:67%;background:var(--warning)"></div></div><span class="bar-val">11.17%</span></div>
-      <div class="bar-row"><span><b>GOOG</b></span><div class="bar-track"><div class="bar-fill" style="width:58%;background:var(--accent)"></div></div><span class="bar-val">9.67%</span></div>
-      <div class="bar-row"><span><b>INTC</b></span><div class="bar-track"><div class="bar-fill" style="width:55%;background:var(--accent)"></div></div><span class="bar-val">9.22%</span></div>
-      <div class="bar-row"><span><b>MRVL</b></span><div class="bar-track"><div class="bar-fill" style="width:53%;background:var(--accent)"></div></div><span class="bar-val">8.81%</span></div>
-      <div class="bar-row"><span><b>TSM</b></span><div class="bar-track"><div class="bar-fill" style="width:51%;background:var(--accent)"></div></div><span class="bar-val">8.42%</span></div>
-      <div class="bar-row"><span><b>MU</b></span><div class="bar-track"><div class="bar-fill" style="width:42%;background:var(--success)"></div></div><span class="bar-val">6.94%</span></div>
-      <div class="bar-row"><span><b>NVDA</b></span><div class="bar-track"><div class="bar-fill" style="width:36%;background:var(--success)"></div></div><span class="bar-val">5.93%</span></div>
+      <h3>Daily Short Volume % (Nov 13)</h3>
+      <div class="bar-row"><span><b>SPCX</b></span><div class="bar-track"><div class="bar-fill" style="width:100%;background:var(--red)"></div></div><span class="bar-val">16.63%</span></div>
+      <div class="bar-row"><span><b>NOK</b></span><div class="bar-track"><div class="bar-fill" style="width:90%;background:var(--amber)"></div></div><span class="bar-val">14.95%</span></div>
+      <div class="bar-row"><span><b>DELL</b></span><div class="bar-track"><div class="bar-fill" style="width:89%;background:var(--amber)"></div></div><span class="bar-val">14.83%</span></div>
+      <div class="bar-row"><span><b>CBRS</b></span><div class="bar-track"><div class="bar-fill" style="width:81%;background:var(--amber)"></div></div><span class="bar-val">13.48%</span></div>
+      <div class="bar-row"><span><b>SKHY</b></span><div class="bar-track"><div class="bar-fill" style="width:70%;background:var(--amber)"></div></div><span class="bar-val">11.64%</span></div>
+      <div class="bar-row"><span><b>AMD</b></span><div class="bar-track"><div class="bar-fill" style="width:67%;background:var(--amber)"></div></div><span class="bar-val">11.17%</span></div>
+      <div class="bar-row"><span><b>GOOG</b></span><div class="bar-track"><div class="bar-fill" style="width:58%;background:var(--gold)"></div></div><span class="bar-val">9.67%</span></div>
+      <div class="bar-row"><span><b>INTC</b></span><div class="bar-track"><div class="bar-fill" style="width:55%;background:var(--gold)"></div></div><span class="bar-val">9.22%</span></div>
+      <div class="bar-row"><span><b>MRVL</b></span><div class="bar-track"><div class="bar-fill" style="width:53%;background:var(--gold)"></div></div><span class="bar-val">8.81%</span></div>
+      <div class="bar-row"><span><b>TSM</b></span><div class="bar-track"><div class="bar-fill" style="width:51%;background:var(--gold)"></div></div><span class="bar-val">8.42%</span></div>
+      <div class="bar-row"><span><b>MU</b></span><div class="bar-track"><div class="bar-fill" style="width:42%;background:var(--green)"></div></div><span class="bar-val">6.94%</span></div>
+      <div class="bar-row"><span><b>NVDA</b></span><div class="bar-track"><div class="bar-fill" style="width:36%;background:var(--green)"></div></div><span class="bar-val">5.93%</span></div>
     </div>
   </div>
   <div class="legend">Takeaways: <b>CBRS</b> is the most contested position (9.35% SI, rising). <b>SPCX</b> sees the heaviest daily short flow (16.6%). <b>NOK / DELL</b> have high daily short-selling but low SI — tactical, not structural. <b>GOOG / TSM / SKHY</b> are lightly contested — shorts are not a meaningful headwind there.</div>
@@ -383,6 +432,7 @@ a:hover{text-decoration:underline;}
 
 <div class="section">
   <div class="section-title"><span class="kicker">▍</span> Analyst Consensus Snapshot</div>
+  <div class="tscroll">
   <table>
     <thead><tr><th>Symbol</th><th>Consensus</th><th class="num">Avg PT</th><th class="num">Implied</th><th class="num">Analysts</th><th>Selected Notes</th></tr></thead>
     <tbody>
@@ -396,6 +446,8 @@ a:hover{text-decoration:underline;}
       <tr><td><b>CBRS</b></td><td class="neu">Limited coverage</td><td class="num">—</td><td class="num">—</td><td class="num">few</td><td>Post-IPO May 2026 at $185 · OpenAI $1B facility</td></tr>
     </tbody>
   </table>
+  </div>
+  <div class="swipe">‹ swipe to scroll ›</div>
   <div class="legend">Consensus figures from Yahoo Finance / stockanalysis.com aggregations, mid-Nov 2026. NOK, SKHY, GOOG, SPCX not shown (telecom/Korean ADR/private-proxy coverage is thinner); see per-stock notes above.</div>
 </div>
 
