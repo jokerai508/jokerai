@@ -1,0 +1,320 @@
+{
+  "generated_sgt": "2026-11-16 23:32 SGT",
+  "date": "2026-11-16",
+  "time": "23:32",
+  "quotes": {
+    "ADBE": {
+      "code": "US.ADBE",
+      "name": "Adobe",
+      "price": 247.395,
+      "prev_close": 243.08,
+      "change": 4.315,
+      "change_pct": 1.7751,
+      "volume": 731491,
+      "update_time": "2026-11-16 10:32:20"
+    },
+    "AMD": {
+      "code": "US.AMD",
+      "name": "Advanced Micro Devices",
+      "price": 506.436,
+      "prev_close": 534.06,
+      "change": -27.624,
+      "change_pct": -5.1725,
+      "volume": 12870225,
+      "update_time": "2026-11-16 10:32:34"
+    },
+    "ANET": {
+      "code": "US.ANET",
+      "name": "Arista Networks",
+      "price": 185.665,
+      "prev_close": 197.29,
+      "change": -11.625,
+      "change_pct": -5.8923,
+      "volume": 1683441,
+      "update_time": "2026-11-16 10:32:24"
+    },
+    "AVGO": {
+      "code": "US.AVGO",
+      "name": "Broadcom",
+      "price": 330.9,
+      "prev_close": 347.01,
+      "change": -16.11,
+      "change_pct": -4.6425,
+      "volume": 6596264,
+      "update_time": "2026-11-16 10:32:34"
+    },
+    "CBRS": {
+      "code": "US.CBRS",
+      "name": "Cerebras Systems",
+      "price": 99.8801,
+      "prev_close": 108.72,
+      "change": -8.8399,
+      "change_pct": -8.1309,
+      "volume": 4930288,
+      "update_time": "2026-11-16 10:32:34"
+    },
+    "DELL": {
+      "code": "US.DELL",
+      "name": "Dell Technologies",
+      "price": 325.14,
+      "prev_close": 344.53,
+      "change": -19.39,
+      "change_pct": -5.628,
+      "volume": 2660322,
+      "update_time": "2026-11-16 10:32:35"
+    },
+    "INTC": {
+      "code": "US.INTC",
+      "name": "Intel",
+      "price": 56.11,
+      "prev_close": 59.66,
+      "change": -3.55,
+      "change_pct": -5.9504,
+      "volume": 25147585,
+      "update_time": "2026-11-16 10:32:35"
+    },
+    "MRVL": {
+      "code": "US.MRVL",
+      "name": "Marvell Technology",
+      "price": 145.69,
+      "prev_close": 156.76,
+      "change": -11.07,
+      "change_pct": -7.0618,
+      "volume": 6484120,
+      "update_time": "2026-11-16 10:32:34"
+    },
+    "NOK": {
+      "code": "US.NOK",
+      "name": "Nokia Oyj",
+      "price": 7.805,
+      "prev_close": 8.07,
+      "change": -0.265,
+      "change_pct": -3.2838,
+      "volume": 20701539,
+      "update_time": "2026-11-16 10:32:22"
+    },
+    "RIOT": {
+      "code": "US.RIOT",
+      "name": "Riot Platforms",
+      "price": 16.6401,
+      "prev_close": 17.52,
+      "change": -0.8799,
+      "change_pct": -5.0223,
+      "volume": 4134353,
+      "update_time": "2026-11-16 10:32:35"
+    },
+    "TSM": {
+      "code": "US.TSM",
+      "name": "Taiwan Semiconductor",
+      "price": 374.1046,
+      "prev_close": 398.73,
+      "change": -24.6254,
+      "change_pct": -6.176,
+      "volume": 6634365,
+      "update_time": "2026-11-16 10:32:34"
+    }
+  },
+  "technicals": {
+    "ADBE": {
+      "price": 247.395,
+      "rsi14": 51.63,
+      "ma20": 248.69,
+      "trend": "DOWNTREND",
+      "volume": 731491,
+      "vol20": 3809501.05,
+      "vol_ratio": 0.19,
+      "lo52": 190.12,
+      "hi52": 362.71,
+      "hi_dist_pct": 31.79,
+      "lo_dist_pct": 30.13,
+      "range_pos_pct": 33.19,
+      "bars": 261
+    },
+    "AMD": {
+      "price": 506.436,
+      "rsi14": 46.98,
+      "ma20": 517.44,
+      "trend": "DOWNTREND",
+      "volume": 12870242,
+      "vol20": 34326366.4,
+      "vol_ratio": 0.37,
+      "lo52": 188.22,
+      "hi52": 658.52,
+      "hi_dist_pct": 23.09,
+      "lo_dist_pct": 169.07,
+      "range_pos_pct": 67.66,
+      "bars": 261
+    },
+    "ANET": {
+      "price": 185.665,
+      "rsi14": 49.55,
+      "ma20": 180.65,
+      "trend": "UPTREND",
+      "volume": 1683441,
+      "vol20": 8406542.05,
+      "vol_ratio": 0.2,
+      "lo52": 114.52,
+      "hi52": 217.4099,
+      "hi_dist_pct": 14.6,
+      "lo_dist_pct": 62.12,
+      "range_pos_pct": 69.15,
+      "bars": 261
+    },
+    "AVGO": {
+      "price": 330.9,
+      "rsi14": 48.09,
+      "ma20": 330.77,
+      "trend": "UPTREND",
+      "volume": 6596746,
+      "vol20": 26308893.0,
+      "vol_ratio": 0.25,
+      "lo52": 289.767,
+      "hi52": 495.0,
+      "hi_dist_pct": 33.15,
+      "lo_dist_pct": 14.2,
+      "range_pos_pct": 20.04,
+      "bars": 261
+    },
+    "CBRS": {
+      "price": 99.8801,
+      "rsi14": 40.41,
+      "ma20": 103.79,
+      "trend": "DOWNTREND",
+      "volume": 4930288,
+      "vol20": 12129335.15,
+      "vol_ratio": 0.41,
+      "lo52": 77.8411,
+      "hi52": 386.34,
+      "hi_dist_pct": 74.15,
+      "lo_dist_pct": 28.31,
+      "range_pos_pct": 7.14,
+      "bars": 129
+    },
+    "DELL": {
+      "price": 325.14,
+      "rsi14": 33.76,
+      "ma20": 406.68,
+      "trend": "DOWNTREND",
+      "volume": 2660322,
+      "vol20": 7061874.2,
+      "vol_ratio": 0.38,
+      "lo52": 110.22,
+      "hi52": 595.51,
+      "hi_dist_pct": 45.4,
+      "lo_dist_pct": 194.99,
+      "range_pos_pct": 44.29,
+      "bars": 261
+    },
+    "INTC": {
+      "price": 56.11,
+      "rsi14": 30.24,
+      "ma20": 71.95,
+      "trend": "DOWNTREND",
+      "volume": 25148130,
+      "vol20": 141551402.1,
+      "vol_ratio": 0.18,
+      "lo52": 32.89,
+      "hi52": 142.35,
+      "hi_dist_pct": 60.58,
+      "lo_dist_pct": 70.6,
+      "range_pos_pct": 21.21,
+      "bars": 261
+    },
+    "MRVL": {
+      "price": 145.69,
+      "rsi14": 32.63,
+      "ma20": 190.18,
+      "trend": "DOWNTREND",
+      "volume": 6484640,
+      "vol20": 29637349.7,
+      "vol_ratio": 0.22,
+      "lo52": 70.685,
+      "hi52": 329.88,
+      "hi_dist_pct": 55.84,
+      "lo_dist_pct": 106.11,
+      "range_pos_pct": 28.94,
+      "bars": 261
+    },
+    "NOK": {
+      "price": 7.805,
+      "rsi14": 38.99,
+      "ma20": 8.4,
+      "trend": "DOWNTREND",
+      "volume": 20701539,
+      "vol20": 74546197.6,
+      "vol_ratio": 0.28,
+      "lo52": 5.86,
+      "hi52": 17.45,
+      "hi_dist_pct": 55.27,
+      "lo_dist_pct": 33.19,
+      "range_pos_pct": 16.78,
+      "bars": 261
+    },
+    "RIOT": {
+      "price": 16.6401,
+      "rsi14": 51.57,
+      "ma20": 14.95,
+      "trend": "UPTREND",
+      "volume": 4134353,
+      "vol20": 27408541.95,
+      "vol_ratio": 0.15,
+      "lo52": 11.5,
+      "hi52": 30.32,
+      "hi_dist_pct": 45.12,
+      "lo_dist_pct": 44.7,
+      "range_pos_pct": 27.31,
+      "bars": 261
+    },
+    "TSM": {
+      "price": 374.1046,
+      "rsi14": 38.84,
+      "ma20": 406.55,
+      "trend": "DOWNTREND",
+      "volume": 6634390,
+      "vol20": 14185777.75,
+      "vol_ratio": 0.47,
+      "lo52": 266.82,
+      "hi52": 487.47,
+      "hi_dist_pct": 23.26,
+      "lo_dist_pct": 40.21,
+      "range_pos_pct": 48.62,
+      "bars": 261
+    }
+  },
+  "regime": {
+    "S&P 500": {
+      "code": "US.SPY",
+      "price": 745.09,
+      "change_pct": -1.23,
+      "update_time": "2026-11-16 10:32:34"
+    },
+    "Nasdaq": {
+      "code": "US.QQQ",
+      "price": 665.23,
+      "change_pct": -2.16,
+      "update_time": "2026-11-16 10:32:35"
+    },
+    "VIX": {
+      "error": "unavailable"
+    },
+    "US 10Y Yield": {
+      "error": "unavailable"
+    },
+    "DXY": {
+      "error": "unavailable"
+    },
+    "BTC": {
+      "error": "unavailable"
+    }
+  },
+  "portfolio": {
+    "market_val": 0.0,
+    "unrealized_pl": 0.0,
+    "cost": 0.0,
+    "positions": [],
+    "note": "portfolio fetch error: 'OpenSecTradeContext' object has no attribute 'get_account_list'"
+  },
+  "errors": [
+    "portfolio: 'OpenSecTradeContext' object has no attribute 'get_account_list'"
+  ]
+}

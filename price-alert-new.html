@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>US Stock Price Alert — Hermes Agent</title>
+<link rel="stylesheet" href="report-style.css">
+</head>
+<body>
+<div class="container">
+
+<header class="header">
+  <div class="meta">
+    <div><b>Report date:</b> 2026-11-23 (SGT)</div>
+    <div><b>Generation time:</b> 07:00 SGT</div>
+    <div><b>Data source:</b> Moomoo OpenD (~15-min delay) + Web</div>
+    <div><b>vs last run 06:18:</b> index levels unchanged (S&amp;P 6,910.39, VIX 35.89); regime call Risk-Off → Neutral on mixed inputs</div>
+  </div>
+  <h1>📉 US Stock Price Alert</h1>
+  <div class="subtitle">Watchlist: CBRS · RIOT · DELL · ANET · AMD · MRVL · AVGO · ADBE &nbsp;|&nbsp; Portfolio: TSM · NOK · MRVL · INTC · DELL · CBRS · AMD</div>
+</header>
+
+<!-- 1. Executive Summary -->
+<div class="card">
+  <h2><span class="emoji">📋</span> Executive Summary</h2>
+  <div class="kpi-row">
+    <div class="kpi"><div class="val neg">$35,104.35</div><div class="lbl">Portfolio market value (7 tracked US positions)</div></div>
+    <div class="kpi"><div class="val neg">-$19,406.10</div><div class="lbl">Unrealized P&amp;L &nbsp;<span class="neg">(-35.60%)</span></div></div>
+    <div class="kpi"><div class="val neut">14 / 10</div><div class="lbl">Active alert instances / unique tickers on alert</div></div>
+  </div>
+  <div class="section-note"><b>Top 3 most urgent alerts this run:</b></div>
+  <div style="margin-bottom:4px;"><b>1. AMD</b> — $424.39 · <span class="chg-neg">-13.25%</span> · DOWNTREND · vol 1.66× avg — largest single-day drop in watchlist</div>
+  <div style="margin-bottom:4px;"><b>2. AVGO</b> — $304.41 · <span class="chg-neg">-12.19%</span> · DOWNTREND · vol spike 1.98× · only 7.6% above 52w low</div>
+  <div style="margin-bottom:8px;"><b>3. MRVL</b> — $122.28 · <span class="chg-neg">-11.69%</span> · DOWNTREND · RSI 27.9 (oversold) · dd 62.9% from 52w high</div>
+  <div class="regime-bar regime-neutral">
+    <span class="regime-dot"></span>
+    <div>
+      <div style="display:flex;justify-content:space-between"><span class="regime-label">🟡 Market regime: Neutral (mixed signals)</span></div>
+      <div class="regime-detail">VIX 35.89 &gt;25 (panic, Off) · 10Y 4.91% falling (On) · DXY 103.84 firm (Off) · BTC $61,099 up 1.79% (On). S&amp;P 500 -3.70% (7th straight loss, in correction), Nasdaq -5.28%. Formula = Neutral, but equity internals are clearly risk-off — treat with caution.</div>
+    </div>
+  </div>
+</div>
+
+<!-- 2. Watchlist Movers -->
+<div class="card">
+  <h2><span class="emoji">🔥</span> Watchlist Movers</h2>
+  <table>
+    <thead><tr><th>Symbol</th><th>Name</th><th class="mono">Price</th><th class="mono">Chg$</th><th class="mono">Chg%</th><th>Badge</th><th>RSI(14)</th><th>Volume</th><th>52w Range Position</th></tr></thead>
+    <tbody>
+      <tr><td class="sym">CBRS</td><td class="name">Cerebras Systems</td><td class="mono">82.67</td><td class="chg-neg mono">-4.29</td><td class="chg-neg mono">-4.93%</td><td><span class="badge badge-review">🔴 Review</span></td><td><span class="rsi-chip rsi-neutral">33.8 Neutral</span></td><td class="mono vol-spike">22.6M ⚡ spike (1.65×)</td><td><div class="range-wrap"><div class="range-bar"><div class="range-fill" style="--pct:1.6%"></div></div><div class="range-labels"><span>Low $77.84</span><span>Pos 1.6%</span><span>High $386.34</span></div></div></td></tr>
+      <tr><td class="sym">RIOT</td><td class="name">Riot Platforms</td><td class="mono">16.23</td><td class="chg-neg mono">-1.50</td><td class="chg-neg mono">-8.46%</td><td><span class="badge badge-urgent">🚨 Urgent</span></td><td><span class="rsi-chip rsi-neutral">48.2 Neutral</span></td><td class="mono vol-normal">34.2M (1.13×)</td><td><div class="range-wrap"><div class="range-bar"><div class="range-fill" style="--pct:25.1%"></div></div><div class="range-labels"><span>Low $11.50</span><span>Pos 25.1%</span><span>High $30.32</span></div></div></td></tr>
+      <tr><td class="sym">DELL</td><td class="name">Dell Technologies</td><td class="mono">278.02</td><td class="chg-neg mono">-34.52</td><td class="chg-neg mono">-11.04%</td><td><span class="badge badge-urgent">🚨 Urgent</span></td><td><span class="rsi-chip rsi-oversold">28.5 Oversold 🟢</span></td><td class="mono vol-spike">12.6M ⚡ spike (1.60×)</td><td><div class="range-wrap"><div class="range-bar"><div class="range-fill" style="--pct:34.7%"></div></div><div class="range-labels"><span>Low $109.55</span><span>Pos 34.7%</span><span>High $594.69</span></div></div></td></tr>
+      <tr><td class="sym">ANET</td><td class="name">Arista Networks</td><td class="mono">167.62</td><td class="chg-neg mono">-21.97</td><td class="chg-neg mono">-11.59%</td><td><span class="badge badge-urgent">🚨 Urgent</span></td><td><span class="rsi-chip rsi-neutral">41.5 Neutral</span></td><td class="mono vol-spike">13.9M ⚡ spike (1.52×)</td><td><div class="range-wrap"><div class="range-bar"><div class="range-fill" style="--pct:51.2%"></div></div><div class="range-labels"><span>Low $115.42</span><span>Pos 51.2%</span><span>High $217.41</span></div></div></td></tr>
+      <tr><td class="sym">AMD</td><td class="name">Advanced Micro Devices</td><td class="mono">424.39</td><td class="chg-neg mono">-64.80</td><td class="chg-neg mono">-13.25%</td><td><span class="badge badge-urgent">🚨 Urgent</span></td><td><span class="rsi-chip rsi-neutral">38.4 Neutral</span></td><td class="mono vol-spike">70.3M ⚡ spike (1.66×)</td><td><div class="range-wrap"><div class="range-bar"><div class="range-fill" style="--pct:50.2%"></div></div><div class="range-labels"><span>Low $188.22</span><span>Pos 50.2%</span><span>High $658.52</span></div></div></td></tr>
+      <tr><td class="sym">MRVL</td><td class="name">Marvell Technology</td><td class="mono">122.28</td><td class="chg-neg mono">-16.19</td><td class="chg-neg mono">-11.69%</td><td><span class="badge badge-urgent">🚨 Urgent</span></td><td><span class="rsi-chip rsi-oversold">27.9 Oversold 🟢</span></td><td class="mono vol-normal">40.5M (1.23×)</td><td><div class="range-wrap"><div class="range-bar"><div class="range-fill" style="--pct:19.9%"></div></div><div class="range-labels"><span>Low $70.62</span><span>Pos 19.9%</span><span>High $329.73</span></div></div></td></tr>
+      <tr><td class="sym">AVGO</td><td class="name">Broadcom</td><td class="mono">304.41</td><td class="chg-neg mono">-42.24</td><td class="chg-neg mono">-12.19%</td><td><span class="badge badge-urgent">🚨 Urgent</span></td><td><span class="rsi-chip rsi-neutral">40.8 Neutral</span></td><td class="mono vol-spike">60.1M ⚡ spike (1.98×)</td><td><div class="range-wrap"><div class="range-bar"><div class="range-fill" style="--pct:7.6%"></div></div><div class="range-labels"><span>Low $288.98</span><span>Pos 7.6%</span><span>High $493.32</span></div></div></td></tr>
+      <tr><td class="sym">ADBE</td><td class="name">Adobe</td><td class="mono">217.71</td><td class="chg-neg mono">-3.97</td><td class="chg-neg mono">-1.79%</td><td><span class="badge badge-calm">⚪ Calm</span></td><td><span class="rsi-chip rsi-neutral">30.9 Neutral</span></td><td class="mono vol-normal">5.5M (1.37×)</td><td><div class="range-wrap"><div class="range-bar"><div class="range-fill" style="--pct:16.0%"></div></div><div class="range-labels"><span>Low $190.12</span><span>Pos 16.0%</span><span>High $362.71</span></div></div></td></tr>
+    </tbody>
+  </table>
+  <div class="section-note" style="margin-top:8px;">Badge tiers: 🟡 Watch ≥2% · 🔴 Review ≥3% · 🚨 Urgent ≥5% · ⚪ Calm. RSI: &lt;30 Oversold 🟢 / &gt;70 Overbought 🔴. Vol vs 20-day avg: ⚡ &gt;1.5× spike. 52w range: Moomoo snapshot range over ~252 trading days (ADBE 252 bars; CBRS 133 bars from 2026-05-14 IPO). Data ~15-min delayed via Moomoo OpenD.</div>
+</div>
+
+<!-- 3. Portfolio Alerts -->
+<div class="card">
+  <h2><span class="emoji">🚨</span> Portfolio Alerts</h2>
+  <p class="section-note">Only positions with |change| ≥ 2% (all 7 tracked holdings qualify). P&amp;L vs cost basis; drawdown from 52-week high.</p>
+  <table>
+    <thead><tr><th>Symbol</th><th class="mono">Price</th><th class="mono">Chg%</th><th class="mono">Cost Basis</th><th class="mono">Unrealized P/L%</th><th class="mono">DD from 52w High</th><th>Action Signal</th></tr></thead>
+    <tbody>
+      <tr>
+        <td class="sym">TSM</td><td class="mono">318.71</td><td class="chg-neg mono">-9.48%</td><td class="mono">357.17</td><td class="chg-neg mono">-10.77%</td><td class="chg-neg mono">-34.62%</td>
+        <td><span class="signal signal-add">ADD</span><span class="reason">RSI 28.3 oversold &amp; ~35% off 52w high — accumulator candidate; wait for stabilization before sizing up.</span><span class="conf-med">Confidence: Med</span></td>
+      </tr>
+      <tr>
+        <td class="sym">NOK</td><td class="mono">6.88</td><td class="chg-neg mono">-8.27%</td><td class="mono">12.46</td><td class="chg-neg mono">-44.78%</td><td class="chg-neg mono">-60.22%</td>
+        <td><span class="signal signal-hold">HOLD</span><span class="reason">Deep value but downtrend intact (MA20 8.16, RSI 30.9); no momentum confirmation to add.</span><span class="conf-low">Confidence: Low</span></td>
+      </tr>
+      <tr>
+        <td class="sym">MRVL</td><td class="mono">122.28</td><td class="chg-neg mono">-11.69%</td><td class="mono">253.71</td><td class="chg-neg mono">-51.80%</td><td class="chg-neg mono">-62.91%</td>
+        <td><span class="signal signal-add">ADD</span><span class="reason">RSI 27.9 oversold with volume normal; deep drawdown (62.9%) — small tranche only, trend still down.</span><span class="conf-med">Confidence: Med</span></td>
+      </tr>
+      <tr>
+        <td class="sym">INTC</td><td class="mono">51.28</td><td class="chg-neg mono">-7.97%</td><td class="mono">102.07</td><td class="chg-neg mono">-49.76%</td><td class="chg-neg mono">-63.98%</td>
+        <td><span class="signal signal-hold">HOLD</span><span class="reason">RSI 28.0 oversold but structural downtrend (MA20 64.90); avoid averaging into a broken trend.</span><span class="conf-low">Confidence: Low</span></td>
+      </tr>
+      <tr>
+        <td class="sym">DELL</td><td class="mono">278.02</td><td class="chg-neg mono">-11.04%</td><td class="mono">467.90</td><td class="chg-neg mono">-40.58%</td><td class="chg-neg mono">-53.25%</td>
+        <td><span class="signal signal-add">ADD</span><span class="reason">RSI 28.5 oversold + vol spike 1.60× suggests capitulation; bounce candidate, trend still down.</span><span class="conf-med">Confidence: Med</span></td>
+      </tr>
+      <tr>
+        <td class="sym">CBRS</td><td class="mono">82.67</td><td class="chg-neg mono">-4.93%</td><td class="mono">137.33</td><td class="chg-neg mono">-39.80%</td><td class="chg-neg mono">-78.60%</td>
+        <td><span class="signal signal-avoid">AVOID</span><span class="reason">New issue down ~79% from its 52w high (IPO May 2026); no established support — stay away.</span><span class="conf-med">Confidence: Med</span></td>
+      </tr>
+      <tr>
+        <td class="sym">AMD</td><td class="mono">424.39</td><td class="chg-neg mono">-13.25%</td><td class="mono">553.66</td><td class="chg-neg mono">-23.35%</td><td class="chg-neg mono">-35.55%</td>
+        <td><span class="signal signal-hold">HOLD</span><span class="reason">Largest % drop today (-13.25%) but RSI 38.4 not yet oversold; downtrend intact — hold, no add.</span><span class="conf-med">Confidence: Med</span></td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- 4. Market Regime & Sector Heat -->
+<div class="card">
+  <h2><span class="emoji">📊</span> Market Regime &amp; Sector Heat</h2>
+  <table style="margin-top:0;">
+    <thead><tr><th style="width:50%">Index / Market Data (close, ~15-min delayed)</th><th class="mono">Value</th><th class="mono">1-Day Chg</th></tr></thead>
+    <tbody>
+      <tr><td>S&amp;P 500 (^GSPC)</td><td class="mono">6,910.39</td><td class="chg-neg mono">-3.70%</td></tr>
+      <tr><td>Nasdaq Composite (^IXIC)</td><td class="mono">22,617.73</td><td class="chg-neg mono">-5.28%</td></tr>
+      <tr><td>VIX (^VIX)</td><td class="mono">35.89</td><td class="chg-neg mono">+26.20% — panic (&gt;30)</td></tr>
+      <tr><td>US 10Y Yield (^TNX)</td><td class="mono">4.91%</td><td class="chg-neg mono">-2.77% (falling)</td></tr>
+      <tr><td>DXY Dollar Index (DX-Y.NYB)</td><td class="mono">103.84</td><td class="chg-pos mono">+0.03% (firm)</td></tr>
+      <tr><td>Bitcoin (BTC-USD)</td><td class="mono">$61,099.31</td><td class="chg-pos mono">+1.79%</td></tr>
+    </tbody>
+  </table>
+  <div class="section-note" style="margin-top:10px;"><b>Sector performance (Fri Nov 20 close, S&amp;P 500 sectors):</b></div>
+  <div class="sector-label">🟢 Leading (top 3)</div>
+  <div class="sector-row"><span class="sector-name">Consumer Staples</span><span class="sector-up">+0.77%</span></div>
+  <div class="sector-row"><span class="sector-name">Health Care</span><span class="sector-down">-0.17%</span></div>
+  <div class="sector-row"><span class="sector-name">Energy</span><span class="sector-down">-0.46%</span></div>
+  <div class="sector-label">🔴 Lagging (top 3)</div>
+  <div class="sector-row"><span class="sector-name">Technology</span><span class="sector-down">-7.15%</span></div>
+  <div class="sector-row"><span class="sector-name">Consumer Discretionary</span><span class="sector-down">-3.76%</span></div>
+  <div class="sector-row"><span class="sector-name">Communication Services</span><span class="sector-down">-3.05%</span></div>
+  <div class="section-note" style="margin-top:8px;"><b>VIX context:</b> 35.89 — panic zone (&gt;30; &lt;15 calm · 15–20 normal · 20–30 elevated · &gt;30 panic). 9-day high was 41.38. Regime rule outputs Neutral (2 On / 2 Off inputs), but price action is clearly risk-off: S&amp;P 500 in correction (-8.6% week), Nasdaq -5.3% today, Technology sector -7.15%.</div>
+</div>
+
+<!-- 5. News & Sentiment (24h) -->
+<div class="card">
+  <h2><span class="emoji">📰</span> News &amp; Sentiment (last 24h)</h2>
+  <div class="section-note"><b>USA-branded news (Schwab · Investopedia · Yahoo Finance · CNBC):</b></div>
+  <div class="empty-cat">⚪ 24h内无相关报道 — no items from Schwab, Investopedia, Yahoo Finance, or CNBC dated within the last 24h (all recovered items were Fri Nov 20 or earlier and were dropped per the no-padding rule).</div>
+
+  <div class="section-note" style="margin-top:14px;"><b>X / Twitter sentiment — AltIndex (past 24h, refreshed Nov 21, 2026):</b></div>
+  <table style="margin-top:0;">
+    <thead><tr><th>Ticker</th><th class="mono">Mentions (24h)</th><th>Bullish</th><th>Bearish</th></tr></thead>
+    <tbody>
+      <tr><td class="sent-ticker">AMD</td><td class="mono">411</td><td class="sent-bull">~87%</td><td class="sent-bear">~13%</td></tr>
+      <tr><td class="sent-ticker">AVGO</td><td class="mono">158</td><td class="sent-bull">~86%</td><td class="sent-bear">~14%</td></tr>
+      <tr><td class="sent-ticker">INTC</td><td class="mono">141</td><td class="sent-bull">~85%</td><td class="sent-bear">~15%</td></tr>
+    </tbody>
+  </table>
+  <div class="section-note" style="margin-top:8px;">Note: X sentiment is bullish-hedged across our tech tickers while prices gap down — sentiment is not leading price today. StockTwits 24h shows RIOT Neutral (54 msgs), NOK/INTC Bearish-leaning (34/30 msgs).</div>
+</div>
+
+<!-- 6. YouTube Hot Videos -->
+<div class="card">
+  <h2><span class="emoji">▶️</span> YouTube Hot Videos (last 5 days)</h2>
+  <div class="yt-item">
+    <div class="title">TECH STOCKS COLLAPSE! November 20 Market Sell-Off — Is the AI Bubble Finally Bursting?</div>
+    <div class="meta">Ticker Wise · Nov 20, 2026</div>
+    <div class="take">Takeaway: Nasdaq broke below 23,500 intraday; AI/tech selloff intensifies across NVDA, AMD, AVGO, MRVL; watch November CPI for the next catalyst.</div>
+  </div>
+  <div class="yt-item">
+    <div class="title">November 20, 2026 — The Fed Just Crushed Tech Stocks. Is the Selloff Only Beginning?</div>
+    <div class="meta">Orestes Capital Management · Nov 21, 2026</div>
+    <div class="take">Takeaway: S&amp;P 500 at 6,910.39 (7th straight down day); Nvidia -6.8% on SEC accounting-probe reports; AMD and Micron double-digit drops.</div>
+  </div>
+  <div class="yt-item">
+    <div class="title">NVDA Plunges 14% as AI Rout Wipes Out All 2026 Gains | Nov 20, 2026</div>
+    <div class="meta">Tech Money Madness · Nov 20, 2026</div>
+    <div class="take">Takeaway: NVDA -14% wipes out its 2026 gains; Nasdaq deletes YTD gains; rotation into staples (XLP, VDC, SCHD); Alphabet most resilient mega-cap.</div>
+  </div>
+</div>
+
+<!-- 7. Signal Summary -->
+<div class="card">
+  <h2><span class="emoji">📈</span> Signal Summary</h2>
+  <table>
+    <thead><tr><th>Ticker</th><th>Signal</th><th>Confidence</th><th>1-Line Reason</th></tr></thead>
+    <tbody>
+      <tr><td class="sym">TSM</td><td><span class="signal signal-add">ADD</span></td><td><span class="conf-med">Med</span></td><td>RSI 28.3 oversold ~35% below 52w high; accumulator once trend stabilizes.</td></tr>
+      <tr><td class="sym">NOK</td><td><span class="signal signal-hold">HOLD</span></td><td><span class="conf-low">Low</span></td><td>Deep value (-44.8% P/L) but downtrend intact, no momentum confirmation.</td></tr>
+      <tr><td class="sym">MRVL</td><td><span class="signal signal-add">ADD</span></td><td><span class="conf-med">Med</span></td><td>RSI 27.9 oversold; deep drawdown — small tranche only, trend still down.</td></tr>
+      <tr><td class="sym">INTC</td><td><span class="signal signal-hold">HOLD</span></td><td><span class="conf-low">Low</span></td><td>Oversold RSI but broken structural trend; avoid averaging down.</td></tr>
+      <tr><td class="sym">DELL</td><td><span class="signal signal-add">ADD</span></td><td><span class="conf-med">Med</span></td><td>RSI 28.5 + vol spike suggests capitulation bounce candidate.</td></tr>
+      <tr><td class="sym">CBRS</td><td><span class="signal signal-avoid">AVOID</span></td><td><span class="conf-med">Med</span></td><td>New issue ~79% below 52w high with no established support.</td></tr>
+      <tr><td class="sym">AMD</td><td><span class="signal signal-hold">HOLD</span></td><td><span class="conf-med">Med</span></td><td>Worst watchlist drop (-13.25%) but RSI 38.4 not yet oversold; hold, no add.</td></tr>
+      <tr><td class="sym">ANET · AVGO · RIOT</td><td colspan="3">Watchlist-only names — no position signal assigned (no cost basis on file). ANET/AVGO: urgent, downtrend, vol spike — reduce exposure into strength. RIOT: urgent but uptrend intact (above MA20).</td></tr>
+      <tr><td class="sym">ADBE</td><td colspan="3">Calm (-1.79%). No signal.</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<div class="footer">Generated by Hermes Agent · Moomoo OpenD Real-Time · 2026-11-23 07:00 SGT · Data delay: ~15 min</div>
+
+<div class="disclaimer">
+  Not financial advice. Prices sourced from Moomoo OpenD (~15-min delayed snapshots); technicals computed from daily klines (2026-01-02 → 2026-11-20) via Hermes Agent; market indices, sector performance, news timestamps, X sentiment and YouTube metadata sourced from public web (Yahoo Finance, Quantisnow, CappNotes, AltIndex, Schwab, Investopedia, CNBC, YouTube) — verify before acting. News and social items are filtered to the stated windows; nothing older was padded in.<br>
+  <div class="cn">仅供参考，不构成投资建议。行情来自 Moomoo OpenD（约15分钟延迟快照）；技术指标由 Hermes Agent 基于日K线（2026-01-02 → 2026-11-20）计算；大盘指数、板块表现、新闻时间戳、X 情绪及 YouTube 元数据来自公开网络（Yahoo Finance、Quantisnow、CappNotes、AltIndex、Schwab、Investopedia、CNBC、YouTube），交易前请自行核实。新闻和社交内容按说明窗口过滤，未补填过时内容。</div>
+</div>
+
+</div>
+</body>
+</html>

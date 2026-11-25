@@ -1,0 +1,18 @@
+{
+  "news": [
+    {
+      "source": "Yahoo Finance",
+      "title": "US markets routed Friday as AI trade meltdown continues; all three major indexes close negative",
+      "summary": "U.S. equities sold off sharply on Friday as the AI trade unwound. The S&P 500 slid 3.7% to 6,910.39 (below 7,000 for the first time since mid-April), the Nasdaq Composite plunged 5.3% to 22,617.73, and the Dow fell 1.9% to 48,147.33. All 11 S&P sectors ended in negative territory; the S&P 500 dropped 8.6% for the week, its worst since April 2025.",
+      "ts": "2026-11-23"
+    },
+    {
+      "source": "CNBC",
+      "title": "Futures rally after Wall Street's nightmare week; premarket relief bounce",
+      "summary": "U.S. equity futures rebounded Monday premarket after Friday's correction-zone close. Dow futures gained roughly 1.5-2%, S&P 500 futures added about 2.1-2.8%, and Nasdaq-100 futures rose roughly 2.9-3.4%. Chip stocks rebounded from the prior week's sell-off amid a shortened holiday week.",
+      "ts": "2026-11-23"
+    }
+  ],
+  "sentiment": [],
+  "youtube": []
+}

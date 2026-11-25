@@ -1,0 +1,119 @@
+{
+  "US.XLK": {
+    "name": "The Technology Select Sector SPDR\u00ae Fund",
+    "last_price": 149.01,
+    "prev_close": 160.69,
+    "change": null,
+    "change_rate": null,
+    "volume": 36416058.0,
+    "update_time": "2026-11-20 16:00:00"
+  },
+  "US.XLF": {
+    "name": "Financial Select Sector SPDR Fund",
+    "last_price": 54.57,
+    "prev_close": 55.58,
+    "change": null,
+    "change_rate": null,
+    "volume": 81850242.0,
+    "update_time": "2026-11-20 16:00:00"
+  },
+  "US.XLV": {
+    "name": "The Health Care Select Sector SPDR\u00ae Fund",
+    "last_price": 177.24,
+    "prev_close": 177.46,
+    "change": null,
+    "change_rate": null,
+    "volume": 18078474.0,
+    "update_time": "2026-11-20 16:00:00"
+  },
+  "US.XLI": {
+    "name": "Industrial Select Sector SPDR Fund",
+    "last_price": 156.37,
+    "prev_close": 161.36,
+    "change": null,
+    "change_rate": null,
+    "volume": 13435608.0,
+    "update_time": "2026-11-20 16:00:00"
+  },
+  "US.XLY": {
+    "name": "Consumer Discretionary Select Sector SPDR Fund",
+    "last_price": 112.46,
+    "prev_close": 115.88,
+    "change": null,
+    "change_rate": null,
+    "volume": 12644349.0,
+    "update_time": "2026-11-20 16:00:00"
+  },
+  "US.XLC": {
+    "name": "The Communication Services Select Sector SPDR\u00ae Fund",
+    "last_price": 100.03,
+    "prev_close": 102.76,
+    "change": null,
+    "change_rate": null,
+    "volume": 9948258.0,
+    "update_time": "2026-11-20 16:00:00"
+  },
+  "US.XLP": {
+    "name": "Consumer Staples Select Sector SPDR Fund",
+    "last_price": 90.46,
+    "prev_close": 89.86,
+    "change": null,
+    "change_rate": null,
+    "volume": 34386646.0,
+    "update_time": "2026-11-20 16:00:00"
+  },
+  "US.XLE": {
+    "name": "Energy Select Sector SPDR Fund",
+    "last_price": 60.51,
+    "prev_close": 60.89,
+    "change": null,
+    "change_rate": null,
+    "volume": 47098203.0,
+    "update_time": "2026-11-20 16:00:00"
+  },
+  "US.XLB": {
+    "name": "Materials Select Sector SPDR ETF",
+    "last_price": 48.34,
+    "prev_close": 49.42,
+    "change": null,
+    "change_rate": null,
+    "volume": 18563087.0,
+    "update_time": "2026-11-20 15:59:59"
+  },
+  "US.XLRE": {
+    "name": "Real Estate Select Sector Spdr Fund (The)",
+    "last_price": 42.46,
+    "prev_close": 42.88,
+    "change": null,
+    "change_rate": null,
+    "volume": 10634216.0,
+    "update_time": "2026-11-20 16:00:00"
+  },
+  "US.XLU": {
+    "name": "Utilities Select Sector SPDR Fund",
+    "last_price": 42.69,
+    "prev_close": 43.01,
+    "change": null,
+    "change_rate": null,
+    "volume": 30254650.0,
+    "update_time": "2026-11-20 16:00:00"
+  },
+  "US.SPX": {
+    "name": "Unknown stock.",
+    "last_price": 0.0,
+    "prev_close": 0.0,
+    "change": null,
+    "change_rate": null,
+    "volume": 0.0,
+    "update_time": ""
+  },
+  "US.NDX": {
+    "name": "Unknown stock.",
+    "last_price": 0.0,
+    "prev_close": 0.0,
+    "change": null,
+    "change_rate": null,
+    "volume": 0.0,
+    "update_time": ""
+  }
+}

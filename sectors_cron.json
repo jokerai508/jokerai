@@ -1,0 +1,68 @@
+[
+  {
+    "code": "US.XLP",
+    "sector": "Staples",
+    "last": 91.345,
+    "pct": 1.65
+  },
+  {
+    "code": "US.XLU",
+    "sector": "Utilities",
+    "last": 43.305,
+    "pct": 0.69
+  },
+  {
+    "code": "US.XLV",
+    "sector": "Health Care",
+    "last": 178.51,
+    "pct": 0.59
+  },
+  {
+    "code": "US.XLE",
+    "sector": "Energy",
+    "last": 61.225,
+    "pct": 0.55
+  },
+  {
+    "code": "US.XLRE",
+    "sector": "Real Estate",
+    "last": 42.985,
+    "pct": 0.24
+  },
+  {
+    "code": "US.XLF",
+    "sector": "Financials",
+    "last": 55.17,
+    "pct": -0.74
+  },
+  {
+    "code": "US.XLB",
+    "sector": "Materials",
+    "last": 48.915,
+    "pct": -1.02
+  },
+  {
+    "code": "US.XLC",
+    "sector": "Communication",
+    "last": 101.32,
+    "pct": -1.4
+  },
+  {
+    "code": "US.XLY",
+    "sector": "Discretionary",
+    "last": 113.98,
+    "pct": -1.64
+  },
+  {
+    "code": "US.XLI",
+    "sector": "Industrials",
+    "last": 158.25,
+    "pct": -1.93
+  },
+  {
+    "code": "US.XLK",
+    "sector": "Technology",
+    "last": 152.46,
+    "pct": -5.12
+  }
+]

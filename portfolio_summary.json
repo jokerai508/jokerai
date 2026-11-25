@@ -1,0 +1,244 @@
+{
+  "accounts": [
+    {
+      "acc_id": 4592540,
+      "trd_env": "SIMULATE",
+      "acc_type": "CASH",
+      "funds": {
+        "total_assets": 1000000.0,
+        "cash": 1000000.0,
+        "market_val": 0.0,
+        "us_cash": 0.0,
+        "hk_cash": 0.0,
+        "cn_cash": 0.0,
+        "frozen_cash": 0.0,
+        "power": 0.0
+      },
+      "positions": []
+    },
+    {
+      "acc_id": 4592539,
+      "trd_env": "SIMULATE",
+      "acc_type": "MARGIN",
+      "funds": {
+        "total_assets": 1000000.0,
+        "cash": 1000000.0,
+        "market_val": 0.0,
+        "us_cash": 1000000.0,
+        "hk_cash": 0.0,
+        "cn_cash": 0.0,
+        "frozen_cash": 0.0,
+        "power": 2000000.0
+      },
+      "positions": []
+    },
+    {
+      "acc_id": 4592543,
+      "trd_env": "SIMULATE",
+      "acc_type": "MARGIN",
+      "funds": {
+        "total_assets": 10000000.0,
+        "cash": 10000000.0,
+        "market_val": 0.0,
+        "us_cash": 0.0,
+        "hk_cash": 0.0,
+        "cn_cash": 0.0,
+        "frozen_cash": 0.0,
+        "power": 10000000.0
+      },
+      "positions": []
+    },
+    {
+      "acc_id": 4592544,
+      "trd_env": "SIMULATE",
+      "acc_type": "MARGIN",
+      "funds": {
+        "total_assets": 10000000.0,
+        "cash": 10000000.0,
+        "market_val": 0.0,
+        "us_cash": 0.0,
+        "hk_cash": 0.0,
+        "cn_cash": 0.0,
+        "frozen_cash": 0.0,
+        "power": 10000000.0
+      },
+      "positions": []
+    },
+    {
+      "acc_id": 283726804520289218,
+      "trd_env": "REAL",
+      "acc_type": "MARGIN",
+      "funds": {
+        "total_assets": 488177.9501,
+        "cash": -11220.77,
+        "market_val": 454901.5501,
+        "us_cash": -1431.11,
+        "hk_cash": 0.0,
+        "cn_cash": 0.0,
+        "frozen_cash": 0.0,
+        "power": 293025.02329837
+      },
+      "positions": [
+        {
+          "symbol": "TSM",
+          "name": "Taiwan Semiconductor",
+          "qty": 10.0,
+          "avg_cost": 390.34,
+          "price": 341.5,
+          "market_val": 3415.0,
+          "unrealized_pl": -488.4,
+          "pl_pct": -12.509999999999998
+        },
+        {
+          "symbol": "SPCX",
+          "name": "SpaceX",
+          "qty": 30.0,
+          "avg_cost": 150.393,
+          "price": 135.25,
+          "market_val": 4057.5,
+          "unrealized_pl": -454.3,
+          "pl_pct": -10.07
+        },
+        {
+          "symbol": "SKHY",
+          "name": "SK hynix",
+          "qty": 40.0,
+          "avg_cost": 174.288,
+          "price": 119.38,
+          "market_val": 4775.2,
+          "unrealized_pl": -2196.3,
+          "pl_pct": -31.5
+        },
+        {
+          "symbol": "NVDA",
+          "name": "NVIDIA",
+          "qty": 20.0,
+          "avg_cost": 229.73,
+          "price": 143.6,
+          "market_val": 2872.0,
+          "unrealized_pl": -1722.6,
+          "pl_pct": -37.49
+        },
+        {
+          "symbol": "NOK",
+          "name": "Nokia Oyj",
+          "qty": 150.0,
+          "avg_cost": 12.46,
+          "price": 7.33,
+          "market_val": 1099.5,
+          "unrealized_pl": -769.5,
+          "pl_pct": -41.17
+        },
+        {
+          "symbol": "MU",
+          "name": "Micron Technology",
+          "qty": 9.0,
+          "avg_cost": 885.267,
+          "price": 673.18,
+          "market_val": 6058.62,
+          "unrealized_pl": -1908.78,
+          "pl_pct": -23.96
+        },
+        {
+          "symbol": "MRVL",
+          "name": "Marvell Technology",
+          "qty": 35.0,
+          "avg_cost": 253.714,
+          "price": 134.46,
+          "market_val": 4706.1,
+          "unrealized_pl": -4173.9,
+          "pl_pct": -47.0
+        },
+        {
+          "symbol": "INTC",
+          "name": "Intel",
+          "qty": 130.0,
+          "avg_cost": 102.072,
+          "price": 54.2,
+          "market_val": 7046.0,
+          "unrealized_pl": -6223.35,
+          "pl_pct": -46.9
+        },
+        {
+          "symbol": "GOOG",
+          "name": "Alphabet-C",
+          "qty": 5.0,
+          "avg_cost": 319.5,
+          "price": 269.63,
+          "market_val": 1348.15,
+          "unrealized_pl": -249.35,
+          "pl_pct": -15.61
+        },
+        {
+          "symbol": "G13",
+          "name": "Genting Sing",
+          "qty": 10000.0,
+          "avg_cost": 0.62,
+          "price": 0.535,
+          "market_val": 5350.0,
+          "unrealized_pl": -850.0,
+          "pl_pct": -13.71
+        },
+        {
+          "symbol": "DELL",
+          "name": "Dell Technologies",
+          "qty": 10.0,
+          "avg_cost": 467.9,
+          "price": 303.2,
+          "market_val": 3032.0,
+          "unrealized_pl": -1647.0,
+          "pl_pct": -35.199999999999996
+        },
+        {
+          "symbol": "CBRS",
+          "name": "Cerebras Systems",
+          "qty": 15.0,
+          "avg_cost": 137.333,
+          "price": 85.62,
+          "market_val": 1284.3,
+          "unrealized_pl": -775.7,
+          "pl_pct": -37.66
+        },
+        {
+          "symbol": "AMD",
+          "name": "Advanced Micro Devices",
+          "qty": 30.0,
+          "avg_cost": 553.657,
+          "price": 472.56,
+          "market_val": 14176.8,
+          "unrealized_pl": -2432.9,
+          "pl_pct": -14.649999999999999
+        }
+      ]
+    },
+    {
+      "acc_id": 283726800834133053,
+      "trd_env": "REAL",
+      "acc_type": "MARGIN",
+      "funds": {
+        "total_assets": 0.0,
+        "cash": 0.0,
+        "market_val": 0.0,
+        "us_cash": 0.0,
+        "hk_cash": 0.0,
+        "cn_cash": 0.0,
+        "frozen_cash": 0.0,
+        "power": 0.0
+      },
+      "positions": []
+    }
+  ],
+  "our_tickers": [
+    "TSM",
+    "NOK",
+    "MRVL",
+    "INTC",
+    "DELL",
+    "CBRS",
+    "AMD"
+  ],
+  "our_portfolio_market_val": 34759.7,
+  "our_portfolio_unrealized_pl": -16510.75,
+  "our_portfolio_cost_basis": 51270.46,
+  "our_portfolio_pl_pct": -32.2
+}

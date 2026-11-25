@@ -1,0 +1,50 @@
+{
+  "US.IWM": {
+    "name": "iShares Russell 2000 ETF",
+    "last_price": 256.61,
+    "prev_close": 264.22,
+    "change": null,
+    "change_rate": null,
+    "update_time": "2026-11-20 16:00:00"
+  },
+  "US.SPX": {
+    "name": "Unknown stock.",
+    "last_price": 0.0,
+    "prev_close": 0.0,
+    "change": null,
+    "change_rate": null,
+    "update_time": ""
+  },
+  "US.NDX": {
+    "name": "Unknown stock.",
+    "last_price": 0.0,
+    "prev_close": 0.0,
+    "change": null,
+    "change_rate": null,
+    "update_time": ""
+  },
+  "US.DJI": {
+    "name": "Unknown stock.",
+    "last_price": 0.0,
+    "prev_close": 0.0,
+    "change": null,
+    "change_rate": null,
+    "update_time": ""
+  },
+  "US.VIX": {
+    "name": "Unknown stock.",
+    "last_price": 0.0,
+    "prev_close": 0.0,
+    "change": null,
+    "change_rate": null,
+    "update_time": ""
+  },
+  "US.DXY": {
+    "name": "Unknown stock.",
+    "last_price": 0.0,
+    "prev_close": 0.0,
+    "change": null,
+    "change_rate": null,
+    "update_time": ""
+  }
+}
