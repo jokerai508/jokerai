@@ -1,152 +1,199 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
+<meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>US Stock Price Alert — 2026-11-25</title>
+<title>US Stock Price Alert — 2026-11-28</title>
 <link rel="stylesheet" href="report-style.css">
 </head>
 <body>
-<div class="container">
-<div class="pagehead">
-<h1>US Stock Price Alert</h1>
-<div class="meta">
-<span>Report date: 2026-11-25 (SGT)</span>
-<span>Generated: 19:00 SGT</span>
-<span>Data source: Moomoo OpenD (15-min delay) + Web</span>
-<span>vs last run 18:35: quoted prices unchanged (market closed, same Nov 24 close); VIX 29.49 → 28.70; regime stays Neutral</span>
-</div>
-</div>
+<div class="wrap">
+  <header class="topbar">
+    <div class="meta">
+      <div class="metarow"><span class="mlabel">Report date:</span><span class="mval">2026-11-28 (SGT)</span></div>
+      <div class="metarow"><span class="mlabel">Generation time:</span><span class="mval">04:00 SGT</span></div>
+      <div class="metarow"><span class="mlabel">Data source:</span><span class="mval">Moomoo OpenD (15-min delay) + Web</span></div>
+      <div class="metarow"><span class="mlabel">Previous run delta:</span><span class="mval">vs last run 03:33 · MV $475,442.20 → $474,857.24 (−$584.96, −0.1%) · P&L −$24,411.73 → −$24,489.15</span></div>
+    </div>
+    <div class="regimebar">
+      <span class="regtitle">Market regime</span>
+      <div class="regitems">
+        <div class="regitem"><span class="regname">S&amp;P 500</span><span class="regval">7,297.49</span><span class="regsub">+1.60%</span></div>
+        <div class="regitem"><span class="regname">Nasdaq</span><span class="regval">24,129.50</span><span class="regsub">+2.31%</span></div>
+        <div class="regitem"><span class="regname">VIX</span><span class="regval">24.60</span><span class="regsub reg-Neutral">elevated (20–30)</span></div>
+        <div class="regitem"><span class="regname">US 10Y</span><span class="regval">4.93%</span><span class="regsub">rising (vs 4.86%)</span></div>
+        <div class="regitem"><span class="regname">DXY</span><span class="regval">103.9</span><span class="regsub">firm</span></div>
+        <div class="regitem"><span class="regname">BTC</span><span class="regval">59,795</span><span class="regsub reg-OFF">−0.4%</span></div>
+      </div>
+      <span class="regcall reg-Neutral">🟡 NEUTRAL — mixed signals</span>
+      <div class="regnote">Risk-ON: VIX &lt; 18, 10Y falling, DXY soft, BTC up · Risk-OFF: VIX &gt; 25, 10Y rising, DXY firm, BTC down. Today: equities rally +1.6% to +2.3% but VIX ~25 elevated, yields and dollar firm, BTC slightly down → mixed → Neutral.</div>
+    </div>
+  </header>
 
-<section class="card">
-<h2>📋 Executive Summary</h2>
-<div class="kpirow">
-<div class="kpi"><div class="kpi-label">Portfolio Market Value</div><div class="kpi-v">$59,390.09</div><div class="kpi-sub">13 listed positions &middot; REAL margin account</div></div>
-<div class="kpi"><div class="kpi-label">Unrealized P&amp;L</div><div class="kpi-v neg">-$26,963.18</div><div class="kpi-sub neg">-31.2% vs cost basis $86,353.27</div></div>
-<div class="kpi"><div class="kpi-label">Active Alerts</div><div class="kpi-v">15</div><div class="kpi-sub">11 unique tickers &middot; URGENT 10 &middot; REVIEW 4 &middot; WATCH 1</div></div>
-<div class="kpi"><div class="kpi-label">Market Regime</div><div class="kpi-v">🟡 Neutral</div><div class="kpi-sub">mixed signals &middot; S&amp;P -0.49% &middot; Nasdaq -1.99%</div></div>
-</div>
-<div class="t3-label">Top 3 most urgent alerts this run</h4>
-<div class="t3-item"><span class="sym">DELL</span> <span class="num">$295.28 &nbsp;&nbsp;-11.83%</span> <span class="xs">URGENT &middot; downtrend &middot; volume spike 2.56×</span></div>
-<div class="t3-item"><span class="sym">CBRS</span> <span class="num">$88.78 &nbsp;&nbsp;-9.88%</span> <span class="xs">URGENT &middot; near 52w low (3.5% of range)</span></div>
-<div class="t3-item"><span class="sym">MRVL</span> <span class="num">$131.57 &nbsp;&nbsp;-9.10%</span> <span class="xs">URGENT &middot; -60.1% off 52w high</span></div>
-<div class="note">Regime one-liner: 🟡 Neutral — mixed signals. VIX ≈ 28.7 (elevated), BTC down ~1.5% and DXY firm ≈ 104 point risk-off, but the 10Y yield is falling (~4.89%), so conditions are not a clean Risk-ON or Risk-OFF day.</div>
-</section>
+  <section class="card">
+    <h2>📋 Executive Summary</h2>
+    <div class="kpirow">
+      <div class="kpi"><div class="klabel">Portfolio market value</div><div class="kval">$474,857.24</div><div class="kpinote">Moomoo REAL account · 13 positions</div></div>
+      <div class="kpi"><div class="klabel">Unrealized P&amp;L</div><div class="kval down">−$24,489.15</div><div class="kpinote">−28.4% vs cost basis $86,353.27</div></div>
+      <div class="kpi"><div class="klabel">Active alerts</div><div class="kval">10 tickers</div><div class="kpinote">8 watchlist · 7 portfolio positions</div></div>
+    </div>
+    <div style="margin-top:10px;">
+      <div style="font-weight:700; margin-bottom:6px;">Top 3 most urgent alerts this run</div>
+      <div style="display:flex; flex-direction:column; gap:5px;">
+        <div><span class="sym">INTC</span> <span class="price">$57.40</span> <span class="chgp up">+5.38%</span> <span class="badge urgent">🚨 URGENT</span></div>
+        <div><span class="sym">CBRS</span> <span class="price">$94.24</span> <span class="chgp up">+5.08%</span> <span class="badge urgent">🚨 URGENT</span></div>
+        <div><span class="sym">MRVL</span> <span class="price">$140.54</span> <span class="chgp up">+7.34%</span> <span class="badge review">🔴 REVIEW</span></div>
+      </div>
+    </div>
+    <div style="margin-top:10px;">
+      <span style="font-weight:700;">Regime:</span> <span class="reg-Neutral" style="font-weight:700;">🟡 Neutral</span> — mixed signals: strong equity rally (+1.6% to +2.3%) with VIX elevated ~25, 10Y yield and DXY firm, BTC slightly down.
+    </div>
+  </section>
 
-<section class="card">
-<h2>🔥 Watchlist Movers</h2>
-<table>
-<thead><tr><th>Symbol</th><th>Name</th><th class="num">Price</th><th class="num">Chg$</th><th class="num">Chg%</th><th>Badge</th><th class="num">RSI(14)</th><th class="num">Vol vs 20d</th><th>52w Range Pos</th></tr></thead>
-<tbody>
-<tr><td class="sym">CBRS</td><td>Ceribell, Inc.</td><td class="num">$88.78</td><td class="num neg">-$9.73</td><td class="num neg">-9.88%</td><td><span class="badge urgent">🚨 URGENT</span></td><td class="num rsi neu">40.0 Neutral</td><td class="num vol">0.72×</td><td><div class="range"><div class="rangebar"><div class="rangetrack"></div><div class="rangefill" style="width:3.5%"></div><div class="rangemarker" style="left:3.5%"></div></div><div class="rangelabel"><span>Lo $77.84</span><span class="num" style="float:right">Hi $386.34</span></div><div class="xs">3.5% of range</div></div></td></tr>
-<tr><td class="sym">RIOT</td><td>Riot Platforms, Inc.</td><td class="num">$16.34</td><td class="num neg">-$0.81</td><td class="num neg">-4.72%</td><td><span class="badge review">🔴 REVIEW</span></td><td class="num rsi neu">48.7 Neutral</td><td class="num vol">0.58×</td><td><div class="range"><div class="rangebar"><div class="rangetrack"></div><div class="rangefill" style="width:25.7%"></div><div class="rangemarker" style="left:25.7%"></div></div><div class="rangelabel"><span>Lo $11.50</span><span class="num" style="float:right">Hi $30.32</span></div><div class="xs">25.7% of range</div></div></td></tr>
-<tr><td class="sym">DELL</td><td>Dell Technologies Inc.</td><td class="num">$295.28</td><td class="num neg">-$39.61</td><td class="num neg">-11.83%</td><td><span class="badge urgent">🚨 URGENT</span></td><td class="num rsi neu">36.5 Neutral</td><td class="num vol">2.56× ⚡</td><td><div class="range"><div class="rangebar"><div class="rangetrack"></div><div class="rangefill" style="width:38.3%"></div><div class="rangemarker" style="left:38.3%"></div></div><div class="rangelabel"><span>Lo $109.55</span><span class="num" style="float:right">Hi $594.69</span></div><div class="xs">38.3% of range</div></div></td></tr>
-<tr><td class="sym">ANET</td><td>Arista Networks, Inc.</td><td class="num">$168.56</td><td class="num neg">-$9.73</td><td class="num neg">-5.47%</td><td><span class="badge urgent">🚨 URGENT</span></td><td class="num rsi neu">43.0 Neutral</td><td class="num vol">0.81×</td><td><div class="range"><div class="rangebar"><div class="rangetrack"></div><div class="rangefill" style="width:52.5%"></div><div class="rangemarker" style="left:52.5%"></div></div><div class="rangelabel"><span>Lo $114.52</span><span class="num" style="float:right">Hi $217.41</span></div><div class="xs">52.5% of range</div></div></td></tr>
-<tr><td class="sym">AMD</td><td>Advanced Micro Devices, Inc.</td><td class="num">$413.27</td><td class="num neg">-$39.99</td><td class="num neg">-8.86%</td><td><span class="badge urgent">🚨 URGENT</span></td><td class="num rsi neu">38.7 Neutral</td><td class="num vol">1.05×</td><td><div class="range"><div class="rangebar"><div class="rangetrack"></div><div class="rangefill" style="width:47.9%"></div><div class="rangemarker" style="left:47.9%"></div></div><div class="rangelabel"><span>Lo $188.22</span><span class="num" style="float:right">Hi $658.52</span></div><div class="xs">47.9% of range</div></div></td></tr>
-<tr><td class="sym">MRVL</td><td>Marvell Technology, Inc.</td><td class="num">$131.57</td><td class="num neg">-$13.20</td><td class="num neg">-9.10%</td><td><span class="badge urgent">🚨 URGENT</span></td><td class="num rsi neu">35.3 Neutral</td><td class="num vol">0.83×</td><td><div class="range"><div class="rangebar"><div class="rangetrack"></div><div class="rangefill" style="width:23.5%"></div><div class="rangemarker" style="left:23.5%"></div></div><div class="rangelabel"><span>Lo $70.62</span><span class="num" style="float:right">Hi $329.73</span></div><div class="xs">23.5% of range</div></div></td></tr>
-<tr><td class="sym">AVGO</td><td>Broadcom Inc.</td><td class="num">$301.08</td><td class="num neg">-$12.45</td><td class="num neg">-3.98%</td><td><span class="badge review">🔴 REVIEW</span></td><td class="num rsi neu">40.8 Neutral</td><td class="num vol">0.99×</td><td><div class="range"><div class="rangebar"><div class="rangetrack"></div><div class="rangefill" style="width:5.9%"></div><div class="rangemarker" style="left:5.9%"></div></div><div class="rangelabel"><span>Lo $288.98</span><span class="num" style="float:right">Hi $493.32</span></div><div class="xs">5.9% of range</div></div></td></tr>
-<tr><td class="sym">ADBE</td><td>Adobe Inc.</td><td class="num">$232.08</td><td class="num pos">+$8.09</td><td class="num pos">+3.62%</td><td><span class="badge review">🔴 REVIEW</span></td><td class="num rsi neu">44.9 Neutral</td><td class="num vol">0.94×</td><td><div class="range"><div class="rangebar"><div class="rangetrack"></div><div class="rangefill" style="width:24.3%"></div><div class="rangemarker" style="left:24.3%"></div></div><div class="rangelabel"><span>Lo $190.12</span><span class="num" style="float:right">Hi $362.71</span></div><div class="xs">24.3% of range</div></div></td></tr>
-</tbody>
-</table>
-<div class="note">Tier rules: 🟡 WATCH \|chg\| ≥ 2% &middot; 🔴 REVIEW ≥ 3% &middot; 🚨 URGENT ≥ 5% &middot; otherwise ⚪ CALM. All 8 watchlist tickers triggered an alert this run; none CALM. RSI: &lt;30 Oversold / &gt;70 Overbought / else Neutral. Vol: &gt;1.5× = spike ⚡.</div>
-</section>
+  <section class="card">
+    <h2>🔥 Watchlist Movers</h2>
+    <div style="overflow-x:auto;">
+    <table>
+      <thead><tr><th>Symbol</th><th>Name</th><th>Price</th><th>Chg$</th><th>Chg%</th><th>Badge</th><th>RSI(14)</th><th>Vol vs 20d</th><th>52w Range Pos</th></tr></thead>
+      <tbody>
+        <tr><td class="sym">CBRS</td><td>Cerebras Systems</td><td class="price">$94.24</td><td class="chg up">+$4.56</td><td class="chgp up">+5.08%</td><td><span class="badge urgent">🚨 URGENT</span></td><td><span class="rsi neutral">43.4 · Neutral</span></td><td><span class="volsig">0.39× ⬇ low</span></td><td><div class="rwrap"><div class="rbar" style="width:5.3%"></div></div><span class="rpos">5.3% (near low)</span></td></tr>
+        <tr><td class="sym">RIOT</td><td>Riot Platforms</td><td class="price">$17.65</td><td class="chg up">+$1.00</td><td class="chgp up">+6.01%</td><td><span class="badge review">🔴 REVIEW</span></td><td><span class="rsi neutral">54.8 · Neutral</span></td><td><span class="volsig">0.35× ⬇ low</span></td><td><div class="rwrap"><div class="rbar" style="width:32.7%"></div></div><span class="rpos">32.7%</span></td></tr>
+        <tr><td class="sym">DELL</td><td>Dell Technologies</td><td class="price">$316.96</td><td class="chg up">+$19.90</td><td class="chgp up">+6.70%</td><td><span class="badge review">🔴 REVIEW</span></td><td><span class="rsi neutral">41.0 · Neutral</span></td><td>0.87×</td><td><div class="rwrap"><div class="rbar" style="width:42.6%"></div></div><span class="rpos">42.6%</span></td></tr>
+        <tr><td class="sym">ANET</td><td>Arista Networks</td><td class="price">$174.73</td><td class="chg up">+$10.74</td><td class="chgp up">+6.55%</td><td><span class="badge review">🔴 REVIEW</span></td><td><span class="rsi neutral">46.6 · Neutral</span></td><td><span class="volsig">0.46× ⬇ low</span></td><td><div class="rwrap"><div class="rbar" style="width:58.2%"></div></div><span class="rpos">58.2%</span></td></tr>
+        <tr><td class="sym">AMD</td><td>Advanced Micro Devices</td><td class="price">$424.54</td><td class="chg up">+$18.51</td><td class="chgp up">+4.56%</td><td><span class="badge review">🔴 REVIEW</span></td><td><span class="rsi neutral">40.8 · Neutral</span></td><td><span class="volsig">0.47× ⬇ low</span></td><td><div class="rwrap"><div class="rbar" style="width:50.2%"></div></div><span class="rpos">50.2%</span></td></tr>
+        <tr><td class="sym">MRVL</td><td>Marvell Technology</td><td class="price">$140.54</td><td class="chg up">+$9.61</td><td class="chgp up">+7.34%</td><td><span class="badge review">🔴 REVIEW</span></td><td><span class="rsi neutral">39.5 · Neutral</span></td><td>0.54×</td><td><div class="rwrap"><div class="rbar" style="width:27.0%"></div></div><span class="rpos">27.0% (low zone)</span></td></tr>
+        <tr><td class="sym">AVGO</td><td>Broadcom</td><td class="price">$312.34</td><td class="chg up">+$11.48</td><td class="chgp up">+3.82%</td><td><span class="badge review">🔴 REVIEW</span></td><td><span class="rsi neutral">44.7 · Neutral</span></td><td>0.53×</td><td><div class="rwrap"><div class="rbar" style="width:15.8%"></div></div><span class="rpos">15.8% (near low)</span></td></tr>
+        <tr><td class="sym">ADBE</td><td>Adobe</td><td class="price">$234.79</td><td class="chg up">+$1.96</td><td class="chgp up">+0.84%</td><td><span class="badge calm">⚪ CALM</span></td><td><span class="rsi neutral">47.2 · Neutral</span></td><td><span class="volsig">0.44× ⬇ low</span></td><td><div class="rwrap"><div class="rbar" style="width:25.9%"></div></div><span class="rpos">25.9%</span></td></tr>
+      </tbody>
+    </table>
+    </div>
+    <p class="small-note">Multi-tier: 🟡 WATCH \|chg\| ≥ 2% · 🔴 REVIEW ≥ 3% · 🚨 URGENT ≥ 5% · ⚪ CALM otherwise · RSI: &lt;30 oversold / &gt;70 overbought · Vol: &gt;1.5× spike / &lt;0.5× low activity · 52w range: position between 52w low and high.</p>
+    <p class="small-note">All RSI readings neutral (39.5–54.8); no oversold/overbought extremes. Volume thin across the board (half-day Black Friday session); no volume spikes.</p>
+  </section>
 
-<section class="card">
-<h2>🚨 Portfolio Alerts</h2>
-<div class="xs">Only positions with \|chg\| ≥ 2% are shown — all 7 portfolio names qualify this run.</div>
-<table>
-<thead><tr><th>Symbol</th><th class="num">Price</th><th class="num">Chg%</th><th class="num">Cost Basis</th><th class="num">Unrealized P/L%</th><th class="num">Drawdown from 52w High</th><th>Action Signal</th></tr></thead>
-<tbody>
-<tr><td class="sym">TSM</td><td class="num">$349.20</td><td class="num neg">-3.96%</td><td class="num">$7,143.40</td><td class="num neg">-2.2%</td><td class="num neg">28.4%</td><td><span class="signal hold">HOLD</span> <span class="conf med">Med</span><br><span class="xs">steadiest of the group; uPL only -2.2%; RSI 40.2</span></td></tr>
-<tr><td class="sym">NOK</td><td class="num">$7.33</td><td class="num neg">-2.91%</td><td class="num">$1,869.00</td><td class="num neg">-41.2%</td><td class="num neg">57.6%</td><td><span class="signal avoid">AVOID</span> <span class="conf med">Med</span><br><span class="xs">deep drawdown (-57.6% off high); downtrend intact</span></td></tr>
-<tr><td class="sym">MRVL</td><td class="num">$131.57</td><td class="num neg">-9.10%</td><td class="num">$8,879.99</td><td class="num neg">-48.1%</td><td class="num neg">60.1%</td><td><span class="signal sell">SELL</span> <span class="conf med">Med</span><br><span class="xs">RSI 35.3; below 20-day MA; -48.1% uPL</span></td></tr>
-<tr><td class="sym">INTC</td><td class="num">$54.80</td><td class="num neg">-8.15%</td><td class="num">$13,269.36</td><td class="num neg">-46.3%</td><td class="num neg">61.5%</td><td><span class="signal sell">SELL</span> <span class="conf med">Med</span><br><span class="xs">multi-month low; -61.5% off 52w high; downtrend</span></td></tr>
-<tr><td class="sym">DELL</td><td class="num">$295.28</td><td class="num neg">-11.83%</td><td class="num">$4,679.00</td><td class="num neg">-36.9%</td><td class="num neg">50.3%</td><td><span class="signal sell">SELL</span> <span class="conf high">High</span><br><span class="xs">URGENT tier; 2.56× volume on breakdown; earnings week</span></td></tr>
-<tr><td class="sym">CBRS</td><td class="num">$88.78</td><td class="num neg">-9.88%</td><td class="num">$2,060.00</td><td class="num neg">-35.4%</td><td class="num neg">77.0%</td><td><span class="signal avoid">AVOID</span> <span class="conf med">Med</span><br><span class="xs">near 52w low (3.5% of range); thin volume 0.72×</span></td></tr>
-<tr><td class="sym">AMD</td><td class="num">$413.27</td><td class="num neg">-8.86%</td><td class="num">$16,609.71</td><td class="num neg">-25.4%</td><td class="num neg">37.2%</td><td><span class="signal hold">HOLD</span> <span class="conf med">Med</span><br><span class="xs">RSI 38.7 nearing oversold; below MA20 — wait for bounce</span></td></tr>
-</tbody>
-</table>
-<div class="note">Drawdown from 52w High = (52w High − Price) ÷ 52w High × 100. Price/cost basis from Moomoo position snapshot; day change from quote snapshot. Not investment advice.</div>
-</section>
+  <section class="card">
+    <h2>🚨 Portfolio Alerts</h2>
+    <p style="font-size:12px; color:var(--muted); margin-bottom:8px;">Positions with \|chg\| ≥ 2% · Drawdown = (52w High − Price) ÷ 52w High</p>
+    <div style="overflow-x:auto;">
+    <table>
+      <thead><tr><th>Symbol</th><th>Price</th><th>Chg%</th><th>Cost Basis</th><th>Unrealized P/L%</th><th>Drawdown from 52w High</th><th>Action Signal</th></tr></thead>
+      <tbody>
+        <tr><td class="sym">MRVL</td><td class="price">$140.54</td><td class="chgp up">+7.34%</td><td class="price">$8,880.00</td><td class="kval down">−45.1%</td><td class="chg down">−57.4%</td><td><span class="action add">ADD</span><br><span style="font-size:11.5px; color:var(--muted);">Earnings bounce from deep discount; RSI neutral</span></td></tr>
+        <tr><td class="sym">DELL</td><td class="price">$316.96</td><td class="chgp up">+6.70%</td><td class="price">$4,679.00</td><td class="kval down">−32.9%</td><td class="chg down">−46.7%</td><td><span class="action hold">HOLD</span><br><span style="font-size:11.5px; color:var(--muted);">Strong bounce but still well below highs; below MA20</span></td></tr>
+        <tr><td class="sym">INTC</td><td class="price">$57.40</td><td class="chgp up">+5.38%</td><td class="price">$13,269.36</td><td class="kval down">−44.1%</td><td class="chg down">−59.7%</td><td><span class="action add">ADD</span><br><span style="font-size:11.5px; color:var(--muted);">Testing 52w low zone; deeply discounted vs highs</span></td></tr>
+        <tr><td class="sym">CBRS</td><td class="price">$94.24</td><td class="chgp up">+5.08%</td><td class="price">$2,060.00</td><td class="kval down">−32.1%</td><td class="chg down">−75.6%</td><td><span class="action avoid">AVOID</span><br><span style="font-size:11.5px; color:var(--muted);">At 52w lows, −75.6% from highs, no volume confirmation</span></td></tr>
+        <tr><td class="sym">AMD</td><td class="price">$424.54</td><td class="chgp up">+4.56%</td><td class="price">$16,609.71</td><td class="kval down">−23.8%</td><td class="chg down">−35.5%</td><td><span class="action hold">HOLD</span><br><span style="font-size:11.5px; color:var(--muted);">Recovery under way; volume thin, trend below MA20</span></td></tr>
+        <tr><td class="sym">NOK</td><td class="price">$7.58</td><td class="chgp up">+3.84%</td><td class="price">$1,869.00</td><td class="kval down">−39.6%</td><td class="chg down">−56.2%</td><td><span class="action avoid">AVOID</span><br><span style="font-size:11.5px; color:var(--muted);">Weak penny bounce; still near 52w lows, below MA20</span></td></tr>
+        <tr><td class="sym">TSM</td><td class="price">$353.34</td><td class="chgp up">+3.21%</td><td class="price">$7,143.40</td><td class="kval down">−1.2%</td><td class="chg down">−27.5%</td><td><span class="action hold">HOLD</span><br><span style="font-size:11.5px; color:var(--muted);">Steady rebound; range-neutral, below MA20</span></td></tr>
+      </tbody>
+    </table>
+    </div>
+  </section>
 
-<section class="card">
-<h2>📊 Market Regime &amp; Sector Heat</h2>
-<div class="regimebar">
-<span class="regdot"></span>
-<span class="regime regime-neutral">🟡 Neutral — mixed signals</span>
-<span class="xs">VIX ≈ 28.7 elevated &middot; BTC down ~1.5% &middot; DXY firm ≈ 104 &middot; 10Y yield falling (~4.89%) — not a clean Risk-ON or Risk-OFF day</span>
-</div>
-<table>
-<thead><tr><th class="num">S&amp;P 500 (SPY)</th><th class="num">Nasdaq (QQQ)</th><th class="num">VIX</th><th class="num">US 10Y Yield</th><th class="num">DXY</th><th class="num">BTC</th></tr></thead>
-<tbody>
-<tr><td class="num">718.78 <span class="neg">-0.49%</span></td><td class="num">638.10 <span class="neg">-1.99%</span></td><td class="num">≈ 28.70 <span class="xs">elevated (20–30)</span></td><td class="num">≈ 4.89% <span class="xs">falling</span></td><td class="num">≈ 104.0 <span class="xs">firm</span></td><td class="num">58,781.23 <span class="neg">-1.46%</span></td></tr>
-</tbody>
-</table>
-<div class="xs">VIX context: &lt;15 calm &middot; 15–20 normal &middot; 20–30 elevated &middot; &gt;30 panic. Regime rules: Risk-ON needs VIX &lt; 18 &amp; 10Y falling &amp; DXY soft &amp; BTC up; Risk-OFF needs VIX &gt; 25 &amp; 10Y rising &amp; DXY firm &amp; BTC down; otherwise Neutral.</div>
-<div class="subhead">Sector heat (1-day perf, Moomoo)</div>
-<div class="sectors">
-<table>
-<tr>
-<td>
-<table>
-<tr><th colspan="2">Leading sectors</th></tr>
-<tr><td>Health Care (XLV)</td><td class="num pos">+2.95%</td></tr>
-<tr><td>Consumer Staples (XLP)</td><td class="num pos">+1.66%</td></tr>
-<tr><td>Real Estate (XLRE)</td><td class="num pos">+1.31%</td></tr>
-</table>
-</td>
-<td>
-<table>
-<tr><th colspan="2">Lagging sectors</th></tr>
-<tr><td>Technology (XLK)</td><td class="num neg">-3.26%</td></tr>
-<tr><td>Industrials (XLI)</td><td class="num neg">-0.53%</td></tr>
-<tr><td>Materials (XLB)</td><td class="num neg">+0.54%</td></tr>
-</table>
-</td>
-</tr>
-</table>
-</div>
-</section>
+  <section class="card">
+    <h2>📊 Market Regime &amp; Sector Heat</h2>
+    <div style="display:flex; flex-direction:column; gap:8px;">
+      <div style="font-weight:700; margin-bottom:4px;">Leading sectors (1-day, Fri Nov 27 close)</div>
+      <div class="sector-row"><span>Consumer Discretionary</span><span class="sector-up">~+2.6% (pacing)</span></div>
+      <div class="sector-row"><span>Technology</span><span class="sector-up">+1%+ (best week since 2022)</span></div>
+      <div class="sector-row"><span>Communication Services</span><span class="sector-up">+1%+</span></div>
+      <div style="font-weight:700; margin-top:6px; margin-bottom:4px;">Lagging sectors (1-day)</div>
+      <div class="sector-row"><span>Health Care</span><span class="sector-up">smallest gain</span></div>
+      <div class="sector-row"><span>Consumer Staples</span><span class="sector-up">smallest gain</span></div>
+      <div class="sector-row"><span>Utilities</span><span class="sector-up">smallest gain</span></div>
+    </div>
+    <p class="small-note">All 11 S&amp;P sectors closed higher on Friday (Investopedia / eOption, Nov 27 close). Tech-led breadth.</p>
+    <div class="regimebar" style="margin-top:10px;">
+      <span class="regtitle">VIX context</span>
+      <div class="regitem"><span class="regname">VIX</span><span class="regval">24.60</span><span class="regsub reg-Neutral">elevated (20–30)</span></div>
+      <span class="regcall reg-Neutral">🟡 Neutral regime</span>
+      <div class="regnote">VIX &lt;15 calm · 15–20 normal · 20–30 elevated · &gt;30 panic.</div>
+    </div>
+  </section>
 
-<section class="card">
-<h2>📰 News &amp; Sentiment (24h only)</h2>
-<div class="newsitem"><div class="chip chip-cnbc">CNBC</div><div><div class="ntitle">Nasdaq futures slide amid reports of fresh U.S. tariffs as tech sell-off intensifies: Live updates</div><div class="nsumm">U.S. equity futures pointed lower early Wednesday after Tuesday's tech sell-off drove the S&amp;P 500 and Nasdaq down; Nvidia sank and Anthropic fell below its IPO price. Schwab's Liz Ann Sonders weighed in on CNBC's Closing Bell.</div><div class="nts">Nov 25, 2026 &middot; 3:37 AM EST</div></div></div>
-<div class="newsitem"><div class="chip chip-cnbc">CNBC</div><div><div class="ntitle">Nasdaq slumps about 1.5% as Nvidia comeback reverses course and Anthropic breaks IPO price</div><div class="nsumm">Nasdaq Composite fell 1.48% to 23,733.54 and the S&amp;P 500 lost 0.5% to 7,201.09; Nvidia dropped ~6% reversing Monday's ~31% rally; Micron fell 11%, AMD ~9%, Broadcom ~4%.</div><div class="nts">Nov 24, 2026 &middot; 4:16 PM EST</div></div></div>
-<div class="newsitem"><div class="chip chip-yahoo">Yahoo Finance</div><div><div class="ntitle">Another Wall Street analyst revamps stock market outlook as volatility surges</div><div class="nsumm">The S&amp;P 500 and Nasdaq are in correction territory after tech-led declines; VIX spiked to 36 last Friday and stays elevated around 26–29; the put/call ratio is above 1.20, signaling fear.</div><div class="nts">Nov 25, 2026 &middot; 12:53 AM</div></div></div>
-<div class="newsitem"><div class="chip chip-yahoo">Yahoo Finance</div><div><div class="ntitle">Premarket unsettled after NVIDIA turmoil; VIX spikes and new China export tariffs loom</div><div class="nsumm">Pre-market futures swung after the NVIDIA CEO succession saga, chip stocks fell, and the VIX surged; NVDA -0.17%, SPY -0.47%, QQQ -1.98% intraday.</div><div class="nts">Nov 24, 2026 &middot; pre-market</div></div></div>
-<div class="subhead">X/Twitter sentiment</div>
-<div class="newsitem"><div class="chip" style="background:var(--card2);border-color:var(--line);color:var(--muted)">⚪ X/Twitter</div><div><div class="ntitle">Sentiment data unavailable</div><div class="nsumm">X/Twitter real-time sentiment is not connected (xurl OAuth incomplete). No mention counts or Bull/Bear % are shown — nothing is fabricated.</div><div class="nts">—</div></div></div>
-</section>
+  <section class="card">
+    <h2>📰 News &amp; Sentiment (24h only)</h2>
+    <div style="font-size:12px; color:var(--muted); margin-bottom:8px;">USA-branded sources: CNBC · Yahoo Finance · Investopedia · Items older than 24h dropped · No undated items</div>
+    <div class="news-item">
+      <span class="source-chip chip-cnbc">CNBC</span>
+      <div class="news-body">
+        <div class="news-title">Top 10 things to watch in the stock market on Black Friday</div>
+        <div class="news-summary">US stock futures higher on the holiday-shorted session, tech leading; S&P 500 on track for one of its best Black Friday sessions; early close at 1 p.m. ET.</div>
+        <div class="news-meta">Fri, Nov 27 2026 · cnbc.com/investingclub</div>
+      </div>
+    </div>
+    <div class="news-item">
+      <span class="source-chip chip-yahoo">Yahoo Finance</span>
+      <div class="news-body">
+        <div class="news-title">Stock Market Today: Indexes Log Best Thanksgiving Week In 18 Years</div>
+        <div class="news-summary">Dow and Nasdaq rose in the post-Thanksgiving session, marking the best Thanksgiving-week performance in 18 years.</div>
+        <div class="news-meta">Fri, Nov 27 2026 · 4:19 PM GMT-3</div>
+      </div>
+    </div>
+    <div class="news-item">
+      <span class="source-chip chip-yahoo">Yahoo Finance</span>
+      <div class="news-body">
+        <div class="news-title">Stock Market Today: Major Indexes Surge, on Track for Big Weekly Gains as AI Stocks Rally</div>
+        <div class="news-summary">Nasdaq +2.31%, S&amp;P 500 +1.6%, Dow +1.18%; Tesla +5%, Amazon/Meta +4%, SpaceX +3%; early close 1 p.m. ET ahead of the holiday.</div>
+        <div class="news-meta">Fri, Nov 27 2026 · Stephen Wisnefski</div>
+      </div>
+    </div>
+    <div class="news-item">
+      <span class="source-chip chip-invopedia">Investopedia</span>
+      <div class="news-body">
+        <div class="news-title">Markets news, Nov. 27, 2026: Major indexes surge as AI stocks rally; Dow posts best week since 2022</div>
+        <div class="news-summary">AI stocks surged Friday; all 11 S&amp;P sectors positive with consumer discretionary pacing at ~+2.6%; Dow on track for best week since 2022.</div>
+        <div class="news-meta">Nov 27 2026 · 6:29 PM GMT</div>
+      </div>
+    </div>
+    <div style="margin-top:8px;">
+      <div style="font-weight:700; margin-bottom:4px;">X/Twitter sentiment (24h)</div>
+      <div class="none-msg">⚪ N/A — X/Twitter mention data unavailable (OAuth incomplete, no API access).</div>
+    </div>
+  </section>
 
-<section class="card">
-<h2>▶️ YouTube Hot Videos (last 5 days)</h2>
-<div class="ytitem"><div class="yttitle">Chip Rout Hits Nasdaq, Dow Tops 50,000 \| Sanofi's $41B Deal \| Market Brief 25 Nov 2026</div><div class="ytmeta">MarketQyven &middot; Nov 25, 2026</div><div class="yttake">Takeaway: Nasdaq -1.48% on a chip rout while the Dow rose +0.85% above 50,000; Nvidia -5.86% after a ~31% jump — rotation out of mega-cap tech into defensives.</div></div>
-<div class="ytitem"><div class="yttitle">Market Update: November 24th, 2026 - Stocks Outside Of Tech Have A Good Day</div><div class="ytmeta">Talk Money with Tom &middot; Nov 24, 2026</div><div class="yttake">Takeaway: S&amp;P 500 ~-0.5% and QQQ ~-2% vs a higher Dow; money rotated out of mega-cap tech as doubts about the AI trade persisted.</div></div>
-</section>
+  <section class="card">
+    <h2>▶️ YouTube Hot Videos (last 5 days)</h2>
+    <div class="yt-item">
+      <div class="yt-title">Market Open: Stocks Rally, Markets Close 1p ET, Strong Black Friday Sales Forecast • 11/27/26</div>
+      <div class="yt-meta">Channel: CNBC Television · Nov 27, 2026</div>
+      <div class="yt-takeaway">Takeaway: Dow +496 pts (~1%), S&amp;P +80 pts (&gt;1%), Nasdaq +328 pts (~1.4%) at the open; chip shares green into the 1 p.m. ET early close.</div>
+    </div>
+    <div class="yt-item">
+      <div class="yt-title">Stock Market Today: Nasdaq Futures Jump 2.5%, China Chip Stocks Soar, Altria Eyes Imperial | Nov. 27</div>
+      <div class="yt-meta">Channel: StockInvest.us · Nov 27, 2026</div>
+      <div class="yt-takeaway">Takeaway: US futures sharply higher after Thanksgiving led by chip stocks; Nasdaq futures +2.5% premarket; S&amp;P +3.9% for the week.</div>
+    </div>
+    <div class="yt-item">
+      <div class="yt-title">Nasdaq futures jump almost 3% as Wall Street returns for a Black Friday half day</div>
+      <div class="yt-meta">Channel: Market Sunrise · Nov 27, 2026</div>
+      <div class="yt-takeaway">Takeaway: Chip stocks and China names lift US futures; S&amp;P/Dow/Nasdaq-100 opened and finished higher into the 1 p.m. ET early close.</div>
+    </div>
+  </section>
 
-<section class="card">
-<h2>📈 Signal Summary</h2>
-<table>
-<thead><tr><th>Ticker</th><th>Signal</th><th class="num">Confidence</th><th>1-line Reason</th></tr></thead>
-<tbody>
-<tr><td class="sym">DELL</td><td><span class="signal sell">SELL</span></td><td class="num"><span class="conf high">High</span></td><td>URGENT tier -11.83% on 2.56× volume; 50.3% off 52w high; earnings-week breakdown</td></tr>
-<tr><td class="sym">CBRS</td><td><span class="signal avoid">AVOID</span></td><td class="num"><span class="conf high">High</span></td><td>Near 52w low (3.5% of range), -77.0% off high; -9.88% on thin volume; no bottom evidence</td></tr>
-<tr><td class="sym">INTC</td><td><span class="signal sell">SELL</span></td><td class="num"><span class="conf high">High</span></td><td>Multi-month low at -61.5% off 52w high; downtrend intact, RSI 36.2</td></tr>
-<tr><td class="sym">MRVL</td><td><span class="signal sell">SELL</span></td><td class="num"><span class="conf med">Med</span></td><td>RSI 35.3 nearing oversold but price below 20-day MA; -48.1% unrealized loss</td></tr>
-<tr><td class="sym">AMD</td><td><span class="signal sell">SELL</span></td><td class="num"><span class="conf med">Med</span></td><td>Below 20-day MA (-17.0%); -37.2% off 52w high; -8.86% today</td></tr>
-<tr><td class="sym">TSM</td><td><span class="signal hold">HOLD</span></td><td class="num"><span class="conf med">Med</span></td><td>Steadiest of the group; unrealized loss only -2.2%; RSI 40.2 nearing relief zone</td></tr>
-<tr><td class="sym">NOK</td><td><span class="signal hold">HOLD</span></td><td class="num"><span class="conf low">Low</span></td><td>Small -2.91% move; already -57.6% off high, no new damage to act on</td></tr>
-<tr><td class="sym">AVGO</td><td><span class="signal hold">HOLD</span></td><td class="num"><span class="conf med">Med</span></td><td>Testing 52w low zone (5.9% of range); RSI neutral, no reversal confirmation yet</td></tr>
-<tr><td class="sym">ADBE</td><td><span class="signal hold">HOLD</span></td><td class="num"><span class="conf low">Low</span></td><td>Only watchlist gainer (+3.62%) but still -24% off 52w high and below MA20</td></tr>
-</tbody>
-</table>
-<div class="note">Signals are rule-based from price, RSI(14), 20-day MA, volume ratio and 52w position — not investment advice. RIOT and ANET omitted: no clear signal.</div>
-</section>
+  <section class="card">
+    <h2>📈 Signal Summary</h2>
+    <table class="sig-table">
+      <thead><tr><th>Ticker</th><th>Signal</th><th>Confidence</th><th>1-line Reason</th></tr></thead>
+      <tbody>
+        <tr><td class="sym">MRVL</td><td><span class="action add">ADD</span></td><td><span class="conf high">High</span></td><td>Earnings bounce from deep discount; −57.4% off 52w high, RSI neutral</td></tr>
+        <tr><td class="sym">INTC</td><td><span class="action add">ADD</span></td><td><span class="conf med">Med</span></td><td>Testing 52w low zone; −59.7% from highs, RSI 39.8 neutral, bounce confirmed</td></tr>
+        <tr><td class="sym">CBRS</td><td><span class="action avoid">AVOID</span></td><td><span class="conf high">High</span></td><td>At 52w lows, −75.6% from highs, no volume confirmation (0.39×)</td></tr>
+        <tr><td class="sym">NOK</td><td><span class="action avoid">AVOID</span></td><td><span class="conf med">Med</span></td><td>Weak penny bounce; still near 52w lows, −56.2% from highs, below MA20</td></tr>
+        <tr><td class="sym">DELL</td><td><span class="action hold">HOLD</span></td><td><span class="conf med">Med</span></td><td>Strong +6.7% bounce but −46.7% from highs and below MA20</td></tr>
+        <tr><td class="sym">AMD</td><td><span class="action hold">HOLD</span></td><td><span class="conf med">Med</span></td><td>+4.6% recovery under way, volume thin, −35.5% from highs</td></tr>
+        <tr><td class="sym">TSM</td><td><span class="action hold">HOLD</span></td><td><span class="conf med">Med</span></td><td>Steady +3.2% rebound; −27.5% from highs, range-neutral</td></tr>
+      </tbody>
+    </table>
+  </section>
 
-<footer class="footer">
-Generated by Hermes Agent &middot; Moomoo OpenD Real-Time &middot; 2026-11-25 19:00 SGT &middot; Data delay: ~15 min
-<div class="disclaimer"><strong>Disclaimer / 免责声明:</strong> This report is generated automatically from Moomoo OpenD snapshot data and public web sources for informational purposes only. It is not investment advice, an offer, or a solicitation to buy or sell any securities. Prices may be delayed ~15 minutes; verify before trading. Technical signals (RSI, moving averages, volume ratios) are formulaic and not guarantees of future performance.<br><strong>免责声明:</strong> 本报告由 Hermes Agent 根据 Moomoo OpenD 快照数据及公开网络来源自动生成，仅供参考，不构成投资建议、要约或招揽。行情可能延迟约 15 分钟，交易前请自行核实。技术信号（RSI、均线、量比）为公式化生成，不构成未来表现的保证。</div>
-</footer>
+  <footer>
+    Generated by Hermes Agent · Moomoo OpenD Real-Time · 2026-11-28 04:00 SGT · Data delay: ~15 min
+  </footer>
+  <div class="disclaimer">
+    <span class="lang">EN:</span> Not financial advice. Data sourced from Moomoo OpenD (~15-min delayed) and public web sources; prices may differ from live exchange quotes. Technical indicators computed from end-of-day klines. News limited to items dated within the last 24h from USA-branded sources; X/Twitter and YouTube items are not independently verified.<br>
+    <span class="lang">CN:</span> 非投资建议。数据来源 Moomoo OpenD（约15分钟延迟）及公开网络来源；行情可能与实时交易所报价不同。技术指标基于日线K线计算。新闻仅限过去24小时内的美媒报道；X/Twitter和YouTube内容未经独立核实。
+  </div>
 </div>
 </body>
 </html>
