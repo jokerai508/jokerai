@@ -284,3 +284,16 @@ footer .wrap{display:flex;flex-direction:column;gap:16px}
 .center{text-align:center}
 .mt-lg{margin-top:34px}
 .note{font-size:.82rem;color:var(--faint);font-style:italic}
+
+
+/* BUY-BOX */
+.buy-box{border:1px solid rgba(45,212,191,.42);background:linear-gradient(180deg,rgba(45,212,191,.09),var(--card));border-radius:var(--radius);padding:18px 20px;margin:0 0 22px;position:relative}
+.buy-box::after{content:"Our tool \00b7 one-time purchase";position:absolute;top:12px;right:14px;font-size:.64rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#2dd4bf;opacity:.85}
+.buy-box.free::after{content:"Free + premium tools"}
+.buy-box .h{font-size:.82rem;font-weight:700;color:#5eead4;margin-bottom:8px;display:flex;align-items:center;gap:8px}
+.buy-box p{font-size:.9rem;color:var(--muted);margin:0 0 12px;line-height:1.55}
+.buy-btn{display:inline-flex;align-items:center;gap:8px;color:#0b1016;font-weight:700;font-size:.9rem;background:linear-gradient(135deg,#2dd4bf,#5eead4);padding:11px 18px;border-radius:11px;box-shadow:0 10px 24px -12px rgba(45,212,191,.7);text-decoration:none}
+.buy-btn:hover{color:#0b1016;filter:brightness(1.06)}
+.buy-btn.gold{background:linear-gradient(135deg,#d9a832,#f0c75e)}
+.buy-code{font-size:.78rem;color:var(--gold-bright);margin-top:10px}
+.buy-code b{color:var(--gold-bright)}
