@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="description" content="Estimate covered call premium income per contract, per month, and per year — with the real formula, a worked hypothetical example, and the risks (assignment, capped upside) most calculators hide. Includes a free calculator to run your own numbers.">
+<meta name="robots" content="index, follow">
+<title>Covered Call Income Calculator: Estimate Premium Income | Joker AI Learn</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+
+<nav class="nav">
+  <div class="wrap">
+    <a class="brand" href="index.html"><span class="mark">J</span> Joker&nbsp;AI <small>Learn</small></a>
+    <div class="navlinks">
+      <a class="hide-sm" href="index.html#articles">Guides</a>
+      <a class="hide-sm" href="a2-wheel-strategy-explained.html">Wheel Strategy</a>
+      <a class="cta" href="index.html#articles">All Guides</a>
+    </div>
+  </div>
+</nav>
+
+<main>
+  <div class="wrap content">
+    <div class="prose">
+
+      <nav class="crumb">
+        <a href="index.html">Guides</a><span class="sep">/</span><span>Options Income</span>
+      </nav>
+
+      <header class="article-head">
+        <div class="meta-row">
+          <span class="chip gold">Options</span>
+          <span class="chip">Intermediate</span>
+          <span class="chip">~7 min read</span>
+        </div>
+        <h1>Covered Call Income Calculator: Estimate Real Premium Income</h1>
+        <p class="lede">Selling covered calls is the most common way retail traders try to turn stock they already own into monthly premium income. The math is simple, but the assumptions are where people lose money: premium per contract, contracts per 100 shares, annualized yield, and what happens when the stock gets called away. Here's the honest formula, a worked hypothetical example, and a free calculator to run your own numbers.</p>
+      </header>
+
+      <h2><span class="hno">01</span> What a covered call actually is</h2>
+      <p>You own 100 shares of a stock, and you sell (write) one call option against them. You collect the option premium upfront and keep it no matter what. In exchange, you agree to sell your 100 shares at the strike price if the buyer exercises — meaning your upside above the strike is capped, while your downside below the purchase price is fully yours (minus the premium you collected).</p>
+      <p>One contract = 100 shares. If you own 500 shares, you can sell up to 5 contracts; if you sell more than you have shares for, that's a <em>naked</em> call — a different, much riskier strategy. This guide is about covered calls only.</p>
+
+      <h2><span class="hno">02</span> The income formula</h2>
+      <div class="callout gold">
+        <span class="lab">Core formula</span>
+        <p style="margin:0"><strong>Premium income = premium per share × number of contracts × 100</strong></p>
+        <p style="margin:8px 0 0">Example: a $2.50 premium on 3 contracts = $2.50 × 3 × 100 = <b>$750</b> collected upfront.</p>
+      </div>
+      <p>To annualize, divide the premium by your cost basis (or the strike) to get a per-cycle yield, then multiply by how many cycles you realistically run per year. That number is a <em>scenario</em>, not a promise — markets go sideways, volatility collapses after earnings, and assignment can end the cycle early.</p>
+
+      <h2><span class="hno">03</span> Worked example (hypothetical numbers)</h2>
+      <div class="callout gold">
+        <span class="lab">Hypothetical: 100 shares @ $230, sell the $240 call</span>
+        <ul>
+          <li>Stock you own: 100 shares at <b>$230</b> = <b>$23,000</b> cost</li>
+          <li>Call you sell: strike <b>$240</b>, premium <b>$3.10/share</b> = <b>$310</b> collected</li>
+          <li>If called away: you sell at $240 → share gain $10/share + $3.10 premium = <b>$1,310 total (~5.7% on cost)</b></li>
+          <li>If not called: you keep the $310 premium (~1.35% for the cycle) and still own the stock, ready to sell another call next cycle</li>
+        </ul>
+        <p style="margin:8px 0 0">If the stock drops to $210 instead, you're down $2,000 on the shares and the $310 premium only softens the blow. The premium does <strong>not</strong> protect you from a real decline.</p>
+      </div>
+
+      <h2><span class="hno">04</span> The risks the calculators don't show</h2>
+      <ul>
+        <li><strong>Capped upside.</strong> Above $240 you participate nothing more — you sold that gain for the $310.</li>
+        <li><strong>Assignment risk.</strong> If the stock rallies hard, your shares are called away and you may miss the rest of the run.</li>
+        <li><strong>Full downside.</strong> You still own the stock in a crash; premium is a small cushion, not insurance.</li>
+        <li><strong>Pin risk.</strong> Near expiry at the strike, you may not know until Monday whether you still own the shares.</li>
+      </ul>
+
+      <h2><span class="hno">05</span> Run your own numbers (free)</h2>
+      <div class="aff-box">
+        <div class="h">📊 Covered Call Calculator — plan before you sell</div>
+        <p>Enter your share count, average cost, strike, and premium to see per-contract income, annualized yield, and the called-away vs. not-called outcomes side by side. Works offline; nothing leaves your device.</p>
+        <a class="aff-btn" href="../products/wheel-calculator/index.html">Open the Wheel Options Calculator →</a>
+      </div>
+
+      <div class="aff-box">
+        <div class="h">🧰 Pair it with a plan</div>
+        <p>Covered calls generate income from stock you hold; the companion <strong>Dividend Income Planner</strong> adds projected dividend cash flow on top. Both are one-time, offline tools.</p>
+        <a class="aff-btn" href="../products/index.html">See the full toolkit →</a>
+      </div>
+
+      <!-- AFFILIATE LINK SLOT: Broker referral — replace href once accepted -->
+      <div class="aff-box">
+        <div class="h">🏦 Where to run covered calls (optional)</div>
+        <p>You need a broker that supports options trading with clear margin and assignment rules. Compare commission structures and options approval levels before you open an account.</p>
+        <a class="aff-btn" href="#affiliate-broker-options" target="_blank" rel="sponsored nofollow noopener">Compare options brokers →</a>
+      </div>
+
+      <div class="callout take">
+        <span class="lab">Key takeaways</span>
+        <ul>
+          <li><strong>Income = premium × contracts × 100</strong> — one contract covers 100 shares.</li>
+          <li><strong>Upside is capped at the strike;</strong> downside is fully yours minus the premium.</li>
+          <li><strong>Annualized yield is a scenario,</strong> not a guaranteed monthly paycheck.</li>
+          <li><strong>Best suited to flat-to-moderately-bullish markets</strong> — and stocks you wouldn't mind selling at the strike.</li>
+        </ul>
+      </div>
+
+      <div class="related">
+        <div class="lab">Keep reading</div>
+        <ul>
+          <li><a href="a2-wheel-strategy-explained.html">The Wheel Strategy, Explained Honestly <span class="arw">→</span></a></li>
+          <li><a href="a5-dividend-income-calculator-guide.html">How to Calculate Dividend Income <span class="arw">→</span></a></li>
+          <li><a href="index.html#articles">Back to all guides <span class="arw">→</span></a></li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-top">
+      <div class="foot-brand"><span class="mark">J</span> Joker AI Learn</div>
+      <div class="foot-links">
+        <a href="index.html#articles">Guides</a>
+        <a href="a7-covered-call-income-calculator.html">Covered Call Income</a>
+        <a href="a2-wheel-strategy-explained.html">The Wheel</a>
+      </div>
+    </div>
+    <p class="disclaimer"><b>Educational content, not financial advice.</b> Options involve substantial risk and are not suitable for every investor. Covered calls cap your upside and do not protect against loss in a falling market. Examples are hypothetical, not projections or recommendations. Do your own research or consult a licensed adviser.</p>
+    <p class="copyright">© 2026 Joker AI<span class="sep">·</span>Some links on this site may be affiliate links, meaning we may earn a commission at no extra cost to you. This does not affect the price you pay and never changes our editorial conclusions.</p>
+  </div>
+</footer>
+
+</body>
+</html>
