@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free DCA Calculator — Average Cost & Dollar-Cost Averaging Projector</title>
+<meta name="description" content="Free dollar-cost averaging calculator. Compute your average cost basis from multiple buys, or project recurring DCA growth. No signup, works offline.">
+<style>
+:root{--bg:#0b1120;--panel:#111a2e;--panel2:#0e1626;--line:#1e293b;--ink:#e8eef7;--muted:#8fa0b8;--faint:#5b6b85;--accent:#2dd4bf;--accent-dim:#134e4a;--gold:#fbbf24;--green:#34d399;--red:#f87171;--blue:#60a5fa;--mono:"SF Mono",ui-monospace,"JetBrains Mono",Menlo,Consolas,monospace;--sans:-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;--r:12px}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.5;-webkit-font-smoothing:antialiased;padding:0 0 60px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 22px}
+header{border-bottom:1px solid var(--line);padding:26px 0 22px;margin-bottom:22px}
+.brand{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.mark{width:34px;height:34px;border-radius:9px;background:var(--accent-dim);display:grid;place-items:center;color:var(--accent);font-weight:800;font-size:18px;flex:none}
+h1{font-size:23px;font-weight:750;letter-spacing:-.3px}
+.tag{font-size:13px;color:var(--muted);margin-top:3px}
+.pill{margin-left:auto;font-size:12px;color:var(--green);border:1px solid #14532d;background:rgba(52,211,153,.08);padding:5px 12px;border-radius:100px;font-weight:700}
+.seg{display:flex;gap:6px;background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:5px;margin-bottom:22px;max-width:520px}
+.seg button{flex:1;background:none;border:none;color:var(--muted);font-family:var(--sans);font-size:14px;font-weight:650;padding:11px 8px;border-radius:7px;cursor:pointer;transition:.15s}
+.seg button.on{background:var(--accent-dim);color:var(--accent)}
+.grid{display:grid;grid-template-columns:400px 1fr;gap:22px;align-items:start}
+@media(max-width:860px){.grid{grid-template-columns:1fr}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:22px}
+.card h2{font-size:13px;text-transform:uppercase;letter-spacing:.8px;color:var(--muted);font-weight:650;margin-bottom:18px}
+.field{margin-bottom:15px}
+.field label{display:block;font-size:13px;color:var(--muted);margin-bottom:6px;font-weight:550}
+.field .hint{font-size:11px;color:var(--faint);margin-top:4px}
+.inp{position:relative;display:flex;align-items:center}
+.inp .pre,.inp .suf{position:absolute;color:var(--faint);font-size:14px;font-family:var(--mono);pointer-events:none}
+.inp .pre{left:13px}.inp .suf{right:13px}
+input[type=number]{width:100%;background:var(--panel2);border:1px solid var(--line);color:var(--ink);font-family:var(--mono);font-size:15px;padding:11px 13px;border-radius:9px;outline:none;transition:border .15s}
+input.has-pre{padding-left:28px}input.has-suf{padding-right:46px}
+input[type=number]:focus{border-color:var(--accent)}
+input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+input[type=number]{-moz-appearance:textfield;appearance:textfield}
+.buyrow{display:grid;grid-template-columns:1fr 1fr 34px;gap:8px;margin-bottom:9px;align-items:center}
+.buyrow .rm{background:none;border:1px solid var(--line);color:var(--faint);width:34px;height:40px;border-radius:8px;cursor:pointer;font-size:16px;transition:.15s}
+.buyrow .rm:hover{border-color:var(--red);color:var(--red)}
+.addbtn{width:100%;background:var(--panel2);border:1px dashed var(--line);color:var(--muted);font-size:13px;font-weight:600;padding:11px;border-radius:9px;cursor:pointer;transition:.15s;font-family:var(--sans)}
+.addbtn:hover{border-color:var(--accent);color:var(--accent)}
+.results{display:flex;flex-direction:column;gap:18px}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+@media(max-width:560px){.kpis{grid-template-columns:1fr}}
+.kpi{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:18px}
+.kpi .lab{font-size:12px;color:var(--muted);font-weight:550;margin-bottom:8px}
+.kpi .val{font-family:var(--mono);font-size:25px;font-weight:700;letter-spacing:-.5px;font-variant-numeric:tabular-nums}
+.kpi .sub{font-size:12px;color:var(--faint);margin-top:5px;font-family:var(--mono)}
+.kpi.hero{border-color:var(--accent-dim);background:linear-gradient(180deg,rgba(45,212,191,.06),var(--panel))}
+.kpi.hero .val{color:var(--accent)}
+.val.gold{color:var(--gold)}.val.green{color:var(--green)}.val.red{color:var(--red)}.val.blue{color:var(--blue)}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{text-align:left;font-size:11px;text-transform:uppercase;letter-spacing:.6px;color:var(--faint);font-weight:600;padding:0 12px 10px;border-bottom:1px solid var(--line)}
+td{padding:10px 12px;border-bottom:1px solid rgba(30,41,59,.5);font-family:var(--mono);font-variant-numeric:tabular-nums}
+td:first-child{font-family:var(--sans);color:var(--muted)}
+tr:last-child td{border-bottom:none}
+.num{text-align:right}th.num{text-align:right}
+.chart{display:flex;align-items:flex-end;gap:4px;height:150px;padding-top:10px}
+.bar{flex:1;background:var(--accent-dim);border-radius:4px 4px 0 0;position:relative;min-height:3px;transition:height .3s}
+.bar:hover{background:var(--accent)}
+.bar .tip{position:absolute;bottom:calc(100% + 6px);left:50%;transform:translateX(-50%);background:#0a0f1c;border:1px solid var(--line);color:var(--ink);font-family:var(--mono);font-size:11px;padding:4px 8px;border-radius:6px;white-space:nowrap;opacity:0;pointer-events:none;transition:.15s;z-index:5}
+.bar:hover .tip{opacity:1}
+.xaxis{display:flex;justify-content:space-between;font-size:11px;color:var(--faint);font-family:var(--mono);margin-top:8px}
+.note{font-size:12px;color:var(--faint)}
+.rowhead{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px;gap:10px;flex-wrap:wrap}
+.rowhead h2{margin-bottom:0}
+.upsell{border:1px solid var(--accent-dim);border-radius:var(--r);background:linear-gradient(120deg,rgba(45,212,191,.07),var(--panel));padding:22px}
+.upsell h3{font-size:16px;font-weight:700;margin-bottom:5px}
+.upsell p{font-size:13px;color:var(--muted);margin-bottom:16px}
+.tools{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:560px){.tools{grid-template-columns:1fr}}
+.tool{display:block;background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:15px;text-decoration:none;transition:.15s}
+.tool:hover{border-color:var(--accent)}
+.tool .tn{font-size:14px;font-weight:650;color:var(--ink);display:flex;justify-content:space-between;align-items:center}
+.tool .tn .pr{color:var(--gold);font-family:var(--mono);font-size:13px}
+.tool .td{font-size:12px;color:var(--muted);margin-top:5px}
+.tool .go{font-size:12px;color:var(--accent);font-weight:650;margin-top:10px}
+.aff{margin-top:14px;font-size:12px;color:var(--faint)}
+.aff a{color:var(--accent);text-decoration:none}
+footer{margin-top:30px;padding-top:20px;border-top:1px solid var(--line);font-size:12px;color:var(--faint);line-height:1.7}
+footer .disc{color:var(--muted)}
+.hidden{display:none}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="brand">
+    <div class="mark">∑</div>
+    <div><h1>DCA Calculator</h1><div class="tag">Average cost basis &amp; dollar-cost averaging projector · free, no signup</div></div>
+    <span class="pill">FREE TOOL</span>
+  </div>
+</header>
+
+<div class="seg" id="mode">
+  <button data-m="avg" class="on">Average my buys</button>
+  <button data-m="proj">Project recurring DCA</button>
+</div>
+
+<div class="grid">
+  <div class="card">
+    <!-- AVG MODE -->
+    <div id="avgInputs">
+      <h2>Your Buys</h2>
+      <div class="buyrow" style="margin-bottom:6px">
+        <span class="note">Price per share</span><span class="note">Shares</span><span></span>
+      </div>
+      <div id="buys"></div>
+      <button class="addbtn" id="addBuy">+ Add another buy</button>
+      <div class="field" style="margin-top:18px">
+        <label for="cur">Current price (for P/L)</label>
+        <div class="inp"><span class="pre">$</span><input type="number" id="cur" class="has-pre" value="60" step="0.01" min="0"></div>
+      </div>
+    </div>
+    <!-- PROJ MODE -->
+    <div id="projInputs" class="hidden">
+      <h2>Recurring Plan</h2>
+      <div class="field"><label for="monthly">Monthly investment</label><div class="inp"><span class="pre">$</span><input type="number" id="monthly" class="has-pre" value="500" step="50" min="0"></div></div>
+      <div class="field"><label for="ret">Expected annual return</label><div class="inp"><input type="number" id="ret" class="has-suf" value="8" step="0.5" min="0" max="100"><span class="suf">%/yr</span></div><div class="hint">Historical stock market ≈ 7–10%/yr (not guaranteed)</div></div>
+      <div class="field"><label for="yrs">Years</label><div class="inp"><input type="number" id="yrs" class="has-suf" value="20" step="1" min="1" max="50"><span class="suf">years</span></div></div>
+      <div class="field"><label for="start">Starting amount (optional)</label><div class="inp"><span class="pre">$</span><input type="number" id="start" class="has-pre" value="0" step="100" min="0"></div></div>
+    </div>
+  </div>
+
+  <div class="results">
+    <div class="kpis" id="kpis"></div>
+    <div class="card" id="tableCard">
+      <div class="rowhead"><h2 id="tableTitle">Breakdown</h2><span class="note" id="tableNote"></span></div>
+      <table><thead id="thead"></thead><tbody id="tbody"></tbody></table>
+    </div>
+    <div class="card" id="chartCard">
+      <div class="rowhead"><h2 id="chartTitle">Growth</h2><span class="note">hover bars for value</span></div>
+      <div class="chart" id="chart"></div>
+      <div class="xaxis"><span id="cx0"></span><span id="cxm"></span><span id="cxe"></span></div>
+    </div>
+
+    <div class="upsell">
+      <h3>🧰 Build your full income toolkit</h3>
+      <p>This DCA tool is free. These companion calculators go deeper — one-time purchase, offline, no subscription.</p>
+      <div class="tools">
+        <a class="tool" href="../wheel-calculator/index.html"><div class="tn">Wheel Options Calculator <span class="pr">$19</span></div><div class="td">Covered-call &amp; put premium income, annualized yield</div><div class="go">Open tool →</div></a>
+        <a class="tool" href="../dividend-planner/index.html"><div class="tn">Dividend Income Planner <span class="pr">$12</span></div><div class="td">DRIP compounding &amp; yield-on-cost projection</div><div class="go">Open tool →</div></a>
+      </div>
+      <div class="aff">📈 New to investing? <a href="#" id="affLink" rel="sponsored nofollow">Open a brokerage account →</a> <span style="color:#3f4d63">(affiliate link — supports these free tools)</span></div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div class="disc"><b>Disclaimer:</b> Free educational tool, not personalized financial advice. Nothing here recommends buying, selling, or holding any security. Investing involves risk, including loss of principal; expected returns are not guaranteed. Figures are illustrative projections based on your inputs. Consult a licensed financial advisor before investing.</div>
+  <div style="margin-top:10px">DCA Calculator · a free tool by JokerAI · works offline, no data leaves your device · v1.0</div>
+</footer>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var $=function(id){return document.getElementById(id)};
+  var mode="avg";
+  function money(v){if(!isFinite(v))v=0;return "$"+Math.round(v).toLocaleString("en-US");}
+  function money2(v){if(!isFinite(v))v=0;return "$"+v.toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});}
+  function pct(v){if(!isFinite(v))v=0;return (v>=0?"+":"")+v.toFixed(2)+"%";}
+  function num(id){var v=parseFloat($(id).value);return isFinite(v)&&v>=0?v:0;}
+
+  // ---- AVG MODE ----
+  function buyRow(p,s){
+    var d=document.createElement("div");d.className="buyrow";
+    d.innerHTML="<div class='inp'><span class='pre'>$</span><input type='number' class='bp has-pre' step='0.01' min='0' value='"+(p||"")+"' placeholder='0.00'></div>"+
+      "<div class='inp'><input type='number' class='bs' step='1' min='0' value='"+(s||"")+"' placeholder='0'></div>"+
+      "<button class='rm' title='remove'>×</button>";
+    d.querySelector(".rm").addEventListener("click",function(){d.remove();calcAvg();});
+    d.querySelectorAll("input").forEach(function(i){i.addEventListener("input",calcAvg);});
+    return d;
+  }
+  function calcAvg(){
+    var rows=$("buys").querySelectorAll(".buyrow"),totSh=0,totCost=0,n=0;
+    rows.forEach(function(r){
+      var p=parseFloat(r.querySelector(".bp").value)||0,s=parseFloat(r.querySelector(".bs").value)||0;
+      if(p>0&&s>0){totSh+=s;totCost+=p*s;n++;}
+    });
+    var avg=totSh>0?totCost/totSh:0,cur=num("cur"),mv=totSh*cur,pl=mv-totCost,plp=totCost>0?pl/totCost*100:0;
+    var k=$("kpis");k.innerHTML="";
+    [["Average cost basis",money2(avg),totSh+" shares total","hero",""],
+     ["Total invested",money(totCost),n+" buy"+(n!==1?"s":""),"","blue"],
+     ["Unrealized P/L",(pl>=0?"+":"−")+money(Math.abs(pl)).replace("$","$"),pct(plp),"",pl>=0?"green":"red"]
+    ].forEach(function(c){
+      var d=document.createElement("div");d.className="kpi "+c[3];
+      d.innerHTML="<div class='lab'>"+c[0]+"</div><div class='val "+c[4]+"'>"+c[1]+"</div><div class='sub'>"+c[2]+"</div>";
+      k.appendChild(d);
+    });
+    $("tableTitle").textContent="Position Summary";
+    $("tableNote").textContent="current price "+money2(cur);
+    $("thead").innerHTML="<tr><th>Metric</th><th class='num'>Value</th></tr>";
+    var tb=$("tbody");tb.innerHTML="";
+    [["Total shares",totSh.toLocaleString("en-US")],["Average cost / share",money2(avg)],["Total invested",money(totCost)],["Market value now",money(mv)],["Unrealized P/L",(pl>=0?"+":"−")+money(Math.abs(pl))+" ("+pct(plp)+")"]].forEach(function(r,i){
+      var tr=document.createElement("tr");var last=i===4;
+      tr.innerHTML="<td>"+r[0]+"</td><td class='num' style='"+(last?(pl>=0?"color:var(--green)":"color:var(--red)")+";font-weight:700":"")+"'>"+r[1]+"</td>";
+      tb.appendChild(tr);
+    });
+    $("chartCard").classList.add("hidden");
+  }
+
+  // ---- PROJ MODE ----
+  function calcProj(){
+    var m=num("monthly"),r=num("ret")/100,N=Math.max(1,Math.min(50,Math.round(num("yrs")))),start=num("start");
+    var rm=Math.pow(1+r,1/12)-1; // monthly rate
+    var bal=start,invested=start,rows=[],maxB=0;
+    for(var y=1;y<=N;y++){
+      for(var mo=0;mo<12;mo++){bal=bal*(1+rm)+m;invested+=m;}
+      rows.push({y:y,bal:bal,inv:invested});if(bal>maxB)maxB=bal;
+    }
+    var last=rows[rows.length-1],gain=last.bal-last.inv,gp=last.inv>0?gain/last.inv*100:0;
+    var k=$("kpis");k.innerHTML="";
+    [["Future value",money(last.bal),"after "+N+" years","hero",""],
+     ["Total invested",money(last.inv),money(m)+"/mo + "+money(start),"","blue"],
+     ["Investment gain","+"+money(gain).replace("$","$"),pct(gp),"","green"]
+    ].forEach(function(c){
+      var d=document.createElement("div");d.className="kpi "+c[3];
+      d.innerHTML="<div class='lab'>"+c[0]+"</div><div class='val "+c[4]+"'>"+c[1]+"</div><div class='sub'>"+c[2]+"</div>";
+      k.appendChild(d);
+    });
+    $("tableTitle").textContent="Year-by-Year Growth";
+    $("tableNote").textContent="compounded monthly";
+    $("thead").innerHTML="<tr><th>Year</th><th class='num'>Balance</th><th class='num'>Invested</th><th class='num'>Gain</th></tr>";
+    var tb=$("tbody");tb.innerHTML="";var show=[];
+    if(N<=12)show=rows;else{var st=Math.ceil(N/12);for(var i=0;i<N;i+=st)show.push(rows[i]);if(show[show.length-1]!==last)show.push(last);}
+    show.forEach(function(rr){
+      var g=rr.bal-rr.inv,isL=rr.y===N,tr=document.createElement("tr");
+      tr.innerHTML="<td>Year "+rr.y+"</td><td class='num' style='"+(isL?"color:var(--accent);font-weight:700":"")+"'>"+money(rr.bal)+"</td><td class='num'>"+money(rr.inv)+"</td><td class='num' style='color:var(--green)'>"+money(g)+"</td>";
+      tb.appendChild(tr);
+    });
+    $("chartCard").classList.remove("hidden");
+    $("chartTitle").textContent="Balance Growth";
+    var ch=$("chart");ch.innerHTML="";var mx=maxB||1;
+    rows.forEach(function(rr){
+      var b=document.createElement("div");b.className="bar";b.style.height=Math.max(3,(rr.bal/mx)*100)+"%";
+      var t=document.createElement("span");t.className="tip";t.textContent="Yr "+rr.y+": "+money(rr.bal);
+      b.appendChild(t);ch.appendChild(b);
+    });
+    $("cx0").textContent="Yr 1";$("cxm").textContent="Yr "+Math.ceil(N/2);$("cxe").textContent="Yr "+N;
+  }
+
+  function calc(){if(mode==="avg")calcAvg();else calcProj();}
+  $("mode").addEventListener("click",function(e){
+    var b=e.target.closest("button");if(!b)return;mode=b.dataset.m;
+    $("mode").querySelectorAll("button").forEach(function(x){x.classList.toggle("on",x===b);});
+    $("avgInputs").classList.toggle("hidden",mode!=="avg");
+    $("projInputs").classList.toggle("hidden",mode!=="proj");
+    calc();
+  });
+  $("addBuy").addEventListener("click",function(){$("buys").appendChild(buyRow());});
+  ["cur","monthly","ret","yrs","start"].forEach(function(id){$(id).addEventListener("input",calc);});
+  // seed 3 example buys
+  $("buys").appendChild(buyRow(50,100));
+  $("buys").appendChild(buyRow(45,100));
+  $("buys").appendChild(buyRow(55,50));
+  calc();
+})();
+</script>
+</body>
+</html>
