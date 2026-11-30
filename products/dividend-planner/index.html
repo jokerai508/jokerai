@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dividend Income Planner — DRIP & Yield-on-Cost Projector</title>
+<style>
+:root{
+  --bg:#0b1120; --panel:#111a2e; --panel2:#0e1626; --line:#1e293b;
+  --ink:#e8eef7; --muted:#8fa0b8; --faint:#5b6b85;
+  --accent:#2dd4bf; --accent-dim:#134e4a; --gold:#fbbf24;
+  --green:#34d399; --red:#f87171; --blue:#60a5fa;
+  --mono:"SF Mono",ui-monospace,"JetBrains Mono",Menlo,Consolas,monospace;
+  --sans:-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  --r:12px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.5;-webkit-font-smoothing:antialiased;padding:0 0 60px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 22px}
+header{border-bottom:1px solid var(--line);padding:26px 0 22px;margin-bottom:26px}
+.brand{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.mark{width:34px;height:34px;border-radius:9px;background:var(--accent-dim);display:grid;place-items:center;color:var(--accent);font-weight:800;font-size:18px;flex:none}
+h1{font-size:23px;font-weight:750;letter-spacing:-.3px}
+.tag{font-size:13px;color:var(--muted);margin-top:3px}
+.pill{margin-left:auto;font-size:12px;color:var(--accent);border:1px solid var(--accent-dim);background:rgba(45,212,191,.07);padding:5px 12px;border-radius:100px;font-weight:600}
+.grid{display:grid;grid-template-columns:380px 1fr;gap:22px;align-items:start}
+@media(max-width:860px){.grid{grid-template-columns:1fr}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:22px}
+.card h2{font-size:13px;text-transform:uppercase;letter-spacing:.8px;color:var(--muted);font-weight:650;margin-bottom:18px}
+.field{margin-bottom:16px}
+.field label{display:block;font-size:13px;color:var(--muted);margin-bottom:6px;font-weight:550}
+.field .hint{font-size:11px;color:var(--faint);margin-top:4px}
+.inp{position:relative;display:flex;align-items:center}
+.inp .pre,.inp .suf{position:absolute;color:var(--faint);font-size:14px;font-family:var(--mono);pointer-events:none}
+.inp .pre{left:13px}.inp .suf{right:13px}
+input[type=number]{width:100%;background:var(--panel2);border:1px solid var(--line);color:var(--ink);font-family:var(--mono);font-size:15px;padding:11px 13px;border-radius:9px;outline:none;transition:border .15s}
+input.has-pre{padding-left:28px}input.has-suf{padding-right:46px}
+input[type=number]:focus{border-color:var(--accent)}
+input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+input[type=number]{-moz-appearance:textfield;appearance:textfield}
+.field label.toggle{display:flex;align-items:center;gap:11px;cursor:pointer;user-select:none;margin-bottom:0}
+.toggle input{display:none}
+.toggle .track{width:42px;height:24px;border-radius:100px;background:var(--panel2);border:1px solid var(--line);position:relative;transition:.2s;flex:none}
+.toggle .track::after{content:"";position:absolute;top:2px;left:2px;width:18px;height:18px;border-radius:50%;background:var(--faint);transition:.2s}
+.toggle input:checked+.track{background:var(--accent-dim);border-color:var(--accent)}
+.toggle input:checked+.track::after{left:20px;background:var(--accent)}
+.toggle .tl{font-size:13px;color:var(--muted);font-weight:550}
+.results{display:flex;flex-direction:column;gap:18px}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+@media(max-width:560px){.kpis{grid-template-columns:1fr}}
+.kpi{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:18px}
+.kpi .lab{font-size:12px;color:var(--muted);font-weight:550;margin-bottom:8px}
+.kpi .val{font-family:var(--mono);font-size:26px;font-weight:700;letter-spacing:-.5px;font-variant-numeric:tabular-nums}
+.kpi .sub{font-size:12px;color:var(--faint);margin-top:5px;font-family:var(--mono)}
+.kpi.hero{border-color:var(--accent-dim);background:linear-gradient(180deg,rgba(45,212,191,.06),var(--panel))}
+.kpi.hero .val{color:var(--accent)}
+.val.gold{color:var(--gold)}.val.green{color:var(--green)}.val.blue{color:var(--blue)}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{text-align:left;font-size:11px;text-transform:uppercase;letter-spacing:.6px;color:var(--faint);font-weight:600;padding:0 12px 10px;border-bottom:1px solid var(--line)}
+td{padding:10px 12px;border-bottom:1px solid rgba(30,41,59,.5);font-family:var(--mono);font-variant-numeric:tabular-nums}
+td:first-child{font-family:var(--sans);color:var(--muted)}
+tr:last-child td{border-bottom:none}
+.num{text-align:right}th.num{text-align:right}
+.chart{display:flex;align-items:flex-end;gap:4px;height:160px;padding-top:10px}
+.bar{flex:1;background:var(--accent-dim);border-radius:4px 4px 0 0;position:relative;min-height:3px;transition:height .3s ease}
+.bar:hover{background:var(--accent)}
+.bar .tip{position:absolute;bottom:calc(100% + 6px);left:50%;transform:translateX(-50%);background:#0a0f1c;border:1px solid var(--line);color:var(--ink);font-family:var(--mono);font-size:11px;padding:4px 8px;border-radius:6px;white-space:nowrap;opacity:0;pointer-events:none;transition:.15s;z-index:5}
+.bar:hover .tip{opacity:1}
+.xaxis{display:flex;justify-content:space-between;font-size:11px;color:var(--faint);font-family:var(--mono);margin-top:8px}
+.note{font-size:12px;color:var(--faint);line-height:1.6}
+.note b{color:var(--muted)}
+details{border:1px solid var(--line);border-radius:var(--r);background:var(--panel);overflow:hidden}
+summary{padding:16px 20px;cursor:pointer;font-size:14px;font-weight:600;color:var(--muted);list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"▸ ";color:var(--accent)}
+details[open] summary::before{content:"▾ "}
+details .body{padding:0 20px 18px;font-size:13px;color:var(--muted);line-height:1.7}
+details .body p{margin-bottom:10px}
+footer{margin-top:30px;padding-top:20px;border-top:1px solid var(--line);font-size:12px;color:var(--faint);line-height:1.7}
+footer .disc{color:var(--muted)}
+.reset{background:none;border:1px solid var(--line);color:var(--muted);font-size:12px;padding:7px 14px;border-radius:8px;cursor:pointer;font-family:var(--sans);transition:.15s}
+.reset:hover{border-color:var(--accent);color:var(--accent)}
+.rowhead{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px;gap:10px;flex-wrap:wrap}
+.rowhead h2{margin-bottom:0}
+.cta{display:flex;align-items:center;justify-content:space-between;gap:14px;background:linear-gradient(90deg,rgba(45,212,191,.08),var(--panel));border:1px solid var(--accent-dim);border-radius:var(--r);padding:16px 20px;flex-wrap:wrap}
+.cta .t{font-size:14px;color:var(--ink);font-weight:600}
+.cta .t span{display:block;font-size:12px;color:var(--muted);font-weight:400;margin-top:2px}
+.cta a{background:var(--accent);color:#04211d;font-weight:700;font-size:13px;padding:9px 18px;border-radius:8px;text-decoration:none;white-space:nowrap}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="brand">
+    <div class="mark">◈</div>
+    <div>
+      <h1>Dividend Income Planner</h1>
+      <div class="tag">Project passive dividend income · DRIP compounding · yield-on-cost over time</div>
+    </div>
+    <span class="pill">JokerAI Tools</span>
+  </div>
+</header>
+
+<div class="grid">
+  <div class="card">
+    <h2>Your Portfolio</h2>
+    <div class="field">
+      <label for="value">Portfolio value</label>
+      <div class="inp"><span class="pre">$</span><input type="number" id="value" class="has-pre" value="50000" step="100" min="0"></div>
+      <div class="hint">Total market value of your dividend holdings</div>
+    </div>
+    <div class="field">
+      <label for="yield">Dividend yield</label>
+      <div class="inp"><input type="number" id="yield" class="has-suf" value="3.5" step="0.1" min="0" max="100"><span class="suf">%/yr</span></div>
+      <div class="hint">Annual dividend ÷ price (e.g. 3.5%)</div>
+    </div>
+    <div class="field">
+      <label for="growth">Dividend growth rate</label>
+      <div class="inp"><input type="number" id="growth" class="has-suf" value="6" step="0.5" min="0" max="100"><span class="suf">%/yr</span></div>
+      <div class="hint">How fast the payout grows yearly</div>
+    </div>
+    <div class="field">
+      <label for="contrib">Monthly contribution</label>
+      <div class="inp"><span class="pre">$</span><input type="number" id="contrib" class="has-pre" value="500" step="50" min="0"></div>
+      <div class="hint">New money added each month</div>
+    </div>
+    <div class="field">
+      <label for="years">Projection horizon</label>
+      <div class="inp"><input type="number" id="years" class="has-suf" value="10" step="1" min="1" max="40"><span class="suf">years</span></div>
+    </div>
+    <div class="field">
+      <label class="toggle"><input type="checkbox" id="drip" checked><span class="track"></span><span class="tl">Reinvest dividends (DRIP)</span></label>
+      <div class="hint">Compound dividends back into more shares</div>
+    </div>
+    <button class="reset" id="reset">↺ Reset example</button>
+  </div>
+
+  <div class="results">
+    <div class="kpis">
+      <div class="kpi hero">
+        <div class="lab">Year-1 annual income</div>
+        <div class="val" id="kAnnual">$1,750</div>
+        <div class="sub" id="kAnnualSub">≈ $146 / month</div>
+      </div>
+      <div class="kpi">
+        <div class="lab" id="kEndLab">Year-10 annual income</div>
+        <div class="val gold" id="kEnd">$5,200</div>
+        <div class="sub" id="kEndSub">projected</div>
+      </div>
+      <div class="kpi">
+        <div class="lab" id="kYocLab">Yield on cost (yr 10)</div>
+        <div class="val green" id="kYoc">10.4%</div>
+        <div class="sub">income ÷ total invested</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="rowhead"><h2>Year-by-Year Projection</h2><span class="note" id="modeLabel">DRIP on · dividends reinvested</span></div>
+      <table>
+        <thead><tr><th>Year</th><th class="num">Portfolio value</th><th class="num">Annual income</th><th class="num">Yield on cost</th></tr></thead>
+        <tbody id="projBody"></tbody>
+      </table>
+    </div>
+
+    <div class="card">
+      <div class="rowhead"><h2>Annual Dividend Income Growth</h2><span class="note">hover bars for value</span></div>
+      <div class="chart" id="chart"></div>
+      <div class="xaxis"><span id="x0">Yr 1</span><span id="xmid">Yr 5</span><span id="xend">Yr 10</span></div>
+    </div>
+
+    <div class="cta">
+      <div class="t">Also run the options Wheel?<span>Plan covered-call &amp; put premium income with the companion calculator.</span></div>
+      <a href="../wheel-calculator/index.html">Open Wheel Calculator →</a>
+    </div>
+
+    <details>
+      <summary>How dividend compounding &amp; yield-on-cost work</summary>
+      <div class="body">
+        <p><b>Dividend yield</b> is the annual payout divided by the share price. A $100 stock paying $3.50/year has a 3.5% yield. Your Year-1 income is simply portfolio value × yield.</p>
+        <p><b>DRIP (Dividend Reinvestment Plan)</b> uses each dividend payment to buy more shares, which then pay their own dividends — compounding. Over time this snowballs: your share count grows even without new contributions.</p>
+        <p><b>Dividend growth</b> models companies raising their payout each year (many dividend growers raise 5–10% annually). This is separate from reinvestment; both stack.</p>
+        <p><b>Yield on cost</b> = annual income ÷ total money you've invested. As dividends grow and reinvest, your yield-on-cost climbs well above the starting yield — the reward for holding and compounding.</p>
+        <p><b>Assumptions &amp; risks:</b> this model assumes a constant yield, steady dividend growth, and (with DRIP) reinvestment at a flat price. Real dividends can be cut or suspended, prices fluctuate, and growth is never guaranteed. Treat projections as illustrative planning, not promises.</p>
+      </div>
+    </details>
+  </div>
+</div>
+
+<footer>
+  <div class="disc"><b>Disclaimer:</b> Educational planning tool, not personalized financial advice. Nothing here recommends buying, selling, or holding any security. Dividends are not guaranteed and can be reduced or eliminated. Figures are illustrative projections based on your inputs, not guarantees of future results. Consult a licensed financial advisor before investing.</div>
+  <div style="margin-top:10px">Dividend Income Planner · JokerAI Tools · works offline, no data leaves your device · v1.0</div>
+</footer>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var $=function(id){return document.getElementById(id)};
+  var ids=["value","yield","growth","contrib","years"];
+  var defaults={value:50000,"yield":3.5,growth:6,contrib:500,years:10};
+  function num(id){var v=parseFloat($(id).value);return isFinite(v)&&v>=0?v:0;}
+  function money(v,dec){if(!isFinite(v))v=0;var d=(dec===undefined)?0:dec;return "$"+Math.round(v).toLocaleString("en-US");}
+  function pct(v){if(!isFinite(v))v=0;return v.toFixed(1)+"%";}
+
+  function calc(){
+    var V=num("value"), y=num("yield")/100, g=num("growth")/100,
+        c=num("contrib"), N=Math.max(1,Math.min(40,Math.round(num("years")))),
+        drip=$("drip").checked;
+    // simulate year by year; price assumed flat so yield constant on market value
+    var rows=[], val=V, invested=V, income1=V*y;
+    var maxInc=0;
+    for(var yr=1;yr<=N;yr++){
+      var annualInc=val*y;                 // income this year on current value
+      var yoc=invested>0?annualInc/invested:0;
+      rows.push({yr:yr,val:val,inc:annualInc,yoc:yoc});
+      if(annualInc>maxInc)maxInc=annualInc;
+      // grow for next year: contributions + dividend growth + DRIP
+      var add=c*12;
+      var reinvest=drip?annualInc:0;
+      // dividend growth raises per-share payout; with flat price, value scales by (1+g) on the dividend-driven portion
+      val=val*(1+g)+add+reinvest;
+      invested=invested+add+reinvest;
+    }
+    var first=rows[0], last=rows[rows.length-1];
+    $("kAnnual").textContent=money(first.inc);
+    $("kAnnualSub").textContent="≈ "+money(first.inc/12)+" / month";
+    $("kEndLab").textContent="Year-"+N+" annual income";
+    $("kEnd").textContent=money(last.inc);
+    $("kEndSub").textContent=money(last.inc/12)+" / month";
+    $("kYocLab").textContent="Yield on cost (yr "+N+")";
+    $("kYoc").textContent=pct(last.yoc*100);
+    $("modeLabel").textContent=drip?"DRIP on · dividends reinvested":"DRIP off · dividends taken as cash";
+
+    // table: show up to 12 rows (every year if <=12 else sample)
+    var tb=$("projBody");tb.innerHTML="";
+    var show=[];
+    if(N<=12){show=rows;}
+    else{var step=Math.ceil(N/12);for(var i=0;i<N;i+=step)show.push(rows[i]);if(show[show.length-1]!==last)show.push(last);}
+    show.forEach(function(r){
+      var tr=document.createElement("tr");
+      var isLast=(r.yr===N);
+      tr.innerHTML="<td>Year "+r.yr+"</td><td class='num'>"+money(r.val)+"</td><td class='num' style='"+(isLast?"color:var(--accent);font-weight:700":"")+"'>"+money(r.inc)+"</td><td class='num' style='"+(isLast?"color:var(--green);font-weight:700":"")+"'>"+pct(r.yoc*100)+"</td>";
+      tb.appendChild(tr);
+    });
+
+    // chart
+    var ch=$("chart");ch.innerHTML="";
+    var mx=maxInc||1;
+    rows.forEach(function(r){
+      var bar=document.createElement("div");bar.className="bar";
+      bar.style.height=Math.max(3,(r.inc/mx)*100)+"%";
+      var tip=document.createElement("span");tip.className="tip";tip.textContent="Yr "+r.yr+": "+money(r.inc);
+      bar.appendChild(tip);ch.appendChild(bar);
+    });
+    $("x0").textContent="Yr 1";
+    $("xmid").textContent="Yr "+Math.ceil(N/2);
+    $("xend").textContent="Yr "+N;
+    save();
+  }
+  function save(){try{var o={drip:$("drip").checked};ids.forEach(function(id){o[id]=$(id).value;});localStorage.setItem("divPlanner",JSON.stringify(o));}catch(e){}}
+  function load(){try{var o=JSON.parse(localStorage.getItem("divPlanner")||"null");if(o){$("drip").checked=o.drip!==false;ids.forEach(function(id){if(o[id]!==undefined)$(id).value=o[id];});}}catch(e){}}
+  ids.forEach(function(id){$(id).addEventListener("input",calc);});
+  $("drip").addEventListener("change",calc);
+  $("reset").addEventListener("click",function(){ids.forEach(function(id){$(id).value=defaults[id];});$("drip").checked=true;calc();});
+  load();calc();
+})();
+</script>
+</body>
+</html>
