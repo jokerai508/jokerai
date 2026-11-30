@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="description" content="A practical guide to free and cheap market data APIs for retail investors: Yahoo Finance, Twelve Data, Moomoo OpenD, Stooq and FRED — real endpoints, rate limits, caveats and what each is best for.">
+<meta name="robots" content="index, follow">
+<title>Free &amp; Cheap Market Data APIs for Retail Investors (With Real Endpoints) | Joker AI Learn</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+
+<nav class="nav">
+  <div class="wrap">
+    <a class="brand" href="index.html"><span class="mark">J</span> Joker&nbsp;AI <small>Learn</small></a>
+    <div class="navlinks">
+      <a class="hide-sm" href="index.html#articles">Guides</a>
+      <a class="hide-sm" href="a1-what-is-implied-volatility.html">IV Basics</a>
+      <a class="cta" href="index.html#articles">All Guides</a>
+    </div>
+  </div>
+</nav>
+
+<main>
+  <div class="wrap content">
+    <div class="prose">
+
+      <nav class="crumb">
+        <a href="index.html">Guides</a><span class="sep">/</span><span>Tools</span>
+      </nav>
+
+      <header class="article-head">
+        <div class="meta-row">
+          <span class="chip gold">Tools</span>
+          <span class="chip green">Practical</span>
+          <span class="chip">~9 min read</span>
+        </div>
+        <h1>Free &amp; Cheap Market Data APIs for Retail Investors — What Actually Works</h1>
+        <p class="lede">You don't need a Bloomberg terminal to pull real prices, historical bars, and macro series. Between a few free endpoints and a couple of cheap official APIs, a retail investor can build a genuine data pipeline on a laptop. Here's each option — what it gives you for free, the real endpoints you can test today, and the honest caveats about reliability, latency, and the fine print.</p>
+      </header>
+
+      <h2><span class="hno">01</span> The honest framing before we start</h2>
+      <p>Three things to keep in mind for every source below:</p>
+      <ul>
+        <li><strong>Free usually means delayed.</strong> Most free retail feeds are 10–15 minutes delayed (or end-of-day). Fine for strategy research, backtests, and daily reviews. Not acceptable if your strategy depends on the live tick.</li>
+        <li><strong>"Unofficial" means it can break.</strong> Anything that scrapes a consumer endpoint (like Yahoo) can change without notice, get rate-limited, or require a login token. Treat it as a hobby-grade source, not a dependency.</li>
+        <li><strong>Check the fine print on commercial use.</strong> Many free tiers explicitly forbid using the data to build a commercial product or to redistribute it. Personal research is usually fine; a public, money-making tool usually isn't. Read the terms before you build on it.</li>
+      </ul>
+
+      <h2><span class="hno">02</span> Yahoo Finance — free, unofficial, and everywhere</h2>
+      <p>Yahoo Finance has no official public API, but its <code>query1.finance.yahoo.com</code> endpoints are widely used and return clean JSON. The most reliable one for retail is the <strong>chart endpoint</strong>:</p>
+      <pre><code><span class="c"># Historical OHLCV bars (the most reliable free Yahoo endpoint)</span>
+curl "https://query1.finance.yahoo.com/v8/finance/chart/AAPL?range=6mo&amp;interval=1d"
+
+<span class="c"># Response: JSON with a "chart.result[0].indicators.quote[0]" array
+# containing open/high/low/close/volume, plus timestamps under "timestamp".</span></code></pre>
+      <p>There's also a quote endpoint (<code>/v7/finance/quote?symbols=AAPL,MSFT</code>), but it has increasingly required a <strong>cookie and a "crumb" token</strong> to avoid a 401 — a friction that's why the chart endpoint above is the one people actually rely on. In Python, the <code>yfinance</code> library wraps all of this, so you rarely hit the raw endpoint by hand.</p>
+      <div class="callout warn">
+        <span class="lab">Caveats</span>
+        <ul>
+          <li>Unofficial — endpoints, fields, and auth can change without warning. Pin versions and add retries if you depend on it.</li>
+          <li>Rate limits are unadvertised; aggressive polling gets you a 429. Be polite: cache, batch symbols, and don't poll on a tight loop.</li>
+          <li>Data is delayed and meant for personal use, not commercial redistribution.</li>
+        </ul>
+      </div>
+
+      <h2><span class="hno">03</span> Twelve Data — a clean official API with a usable free tier</h2>
+      <p>Twelve Data is a proper, documented market-data API with a real free tier. You register, get an API key, and call simple query-string endpoints. A few real examples:</p>
+      <pre><code><span class="c"># Time series (historical bars)</span>
+curl "https://api.twelvedata.com/time_series?symbol=AAPL&amp;interval=1day&amp;outputsize=10&amp;apikey=YOUR_KEY"
+
+<span class="c"># Current price</span>
+curl "https://api.twelvedata.com/price?symbol=AAPL&amp;apikey=YOUR_KEY"
+
+<span class="c"># Full quote (bid/ask, OHLC, change)</span>
+curl "https://api.twelvedata.com/quote?symbol=AAPL&amp;apikey=YOUR_KEY"</code></pre>
+      <p>The free tier has historically offered on the order of a few hundred to ~800 API calls per day and a per-minute cap (confirm the exact current limits on their pricing page, since they change). That's plenty for a handful of symbols updated a few times a day — and it's the best "first real API" for someone moving off Yahoo, because it's stable, documented, and you aren't scraping a consumer site. Paid tiers unlock more symbols, history, and higher rate limits.</p>
+
+      <h2><span class="hno">04</span> Moomoo OpenD — free quote data through a local gateway</h2>
+      <p>If you trade through Moomoo, its <strong>OpenD</strong> gateway is a free way to pull real quote data from a local machine. You run the OpenD app (which logs in to your Moomoo account), and it exposes a local interface — by default <code>http://127.0.0.1:11111</code> — that you talk to with the <code>moomoo-api</code> Python SDK. A real, minimal example:</p>
+      <pre><code><span class="k">from</span> moomoo <span class="k">import</span> OpenQuoteContext
+
+ctx = OpenQuoteContext(host=<span class="s">'127.0.0.1'</span>, port=<span class="n">11111</span>)
+snap = ctx.get_market_snapshot([<span class="s">'US.AAPL'</span>])
+<span class="k">print</span>(snap)   <span class="c"># last price, OHLC, volume, change, etc.</span>
+ctx.close()</code></pre>
+      <p>This is genuinely useful because it's <strong>official, free for account holders, and real-time-ish</strong> for the quotes your account is entitled to — a step above delayed feeds. The trade-off is that it's tied to a Moomoo account and the local OpenD app running, so it's less portable than a pure HTTP API. It's the natural choice if Moomoo is already your broker.</p>
+
+      <h2><span class="hno">05</span> Stooq — free CSV quotes and history, no key required</h2>
+      <p>Stooq is an old-school, no-frills source: plain CSV over HTTP, no API key, no registration. You can pull a live quote as CSV, or a range of daily history, with a query string:</p>
+      <pre><code><span class="c"># Latest quote for AAPL (US) as CSV</span>
+curl "https://stooq.com/q/l/?s=aapl.us&amp;f=sd2t2ohlcv&amp;h&amp;e=csv"
+
+<span class="c"># Daily historical CSV for a date range</span>
+curl "https://stooq.com/q/d/l/?s=aapl.us&amp;d1=20240101&amp;d2=20241231&amp;i=d"</code></pre>
+      <p>It's ideal for quick downloads, seeding a backtest dataset, or a cron job that needs a price with zero auth complexity. Expect delayed data and a simpler instrument universe than the US-focused options above. Treat it as a reliable "dumb pipe" for numbers, not a full-featured platform.</p>
+
+      <h2><span class="hno">06</span> FRED — the macro layer, free with an API key</h2>
+      <p>Equity prices are only half the market. The Fed, rates, and inflation move everything, and the <strong>Federal Reserve Economic Data (FRED)</strong> API gives you those series for free with a simple API key. Real examples:</p>
+      <pre><code><span class="c"># 10-year Treasury yield, latest 10 observations</span>
+curl "https://api.stlouisfed.org/fred/series/observations?series_id=DGS10&amp;api_key=YOUR_KEY&amp;file_type=json&amp;sort_order=desc&amp;limit=10"
+
+<span class="c"># CPI (all items, seasonally adjusted)</span>
+curl "https://api.stlouisfed.org/fred/series/observations?series_id=CPIAUCSL&amp;api_key=YOUR_KEY&amp;file_type=json&amp;sort_order=desc&amp;limit=5"</code></pre>
+      <p>Useful series to know: <code>DGS10</code> (10-year yield), <code>DGS2</code> (2-year yield), <code>T10Y2Y</code> (the 10s/2s spread — a classic yield-curve signal), <code>FEDFUNDS</code> (effective fed funds rate), <code>CPIAUCSL</code> (CPI), and <code>UNRATE</code> (unemployment). FRED is free, stable, and well-documented — the backbone of any macro-aware dashboard. Pair it with a price feed and you have the context that raw stock charts miss.</p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Source</th><th>Cost</th><th>What you get</th><th>Key?</th><th>Best for</th><th>Watch out</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><b>Yahoo Finance</b></td><td>Free</td><td>Prices, history, fundamentals</td><td>No (sometimes cookie)</td><td>Quick research, <code>yfinance</code></td><td>Unofficial, can break, 401 on quotes</td></tr>
+            <tr><td><b>Twelve Data</b></td><td>Free tier, paid above</td><td>Clean time series, quotes</td><td>Yes</td><td>First stable official API</td><td>Free call/day + per-minute caps</td></tr>
+            <tr><td><b>Moomoo OpenD</b></td><td>Free (account holders)</td><td>Near-real-time quotes, local</td><td>No (login)</td><td>Your own Moomoo quotes</td><td>Needs OpenD app + account</td></tr>
+            <tr><td><b>Stooq</b></td><td>Free</td><td>CSV quotes + daily history</td><td>No</td><td>Simple downloads, cron seeds</td><td>Delayed, smaller universe</td></tr>
+            <tr><td><b>FRED</b></td><td>Free</td><td>Macro series (rates, CPI, etc.)</td><td>Yes (free key)</td><td>Macro context, dashboards</td><td>Macro only, not equity prices</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2><span class="hno">07</span> Putting it together: a minimal retail stack</h2>
+      <p>A sensible, mostly-free stack for a retail investor:</p>
+      <ul>
+        <li><strong>Prices + history:</strong> Twelve Data free tier as your stable base, with Yahoo/<code>yfinance</code> as a fallback for breadth or a second source.</li>
+        <li><strong>Your own broker's quotes:</strong> Moomoo OpenD if that's your broker — real, free, and tied to what you actually trade.</li>
+        <li><strong>Macro overlay:</strong> FRED for rates, CPI, and the yield curve so you're not watching prices in a vacuum.</li>
+        <li><strong>Batch + cache:</strong> pull a watchlist once or twice a day, store it locally (CSV or SQLite), and do your analysis offline. This sidesteps rate limits and makes your pipeline robust to any one source flaking.</li>
+      </ul>
+      <blockquote>You do not need to pay for data to do serious retail work. You need <em>reliability</em> (cache, retry, a second source) and <em>honesty</em> about latency (delayed is fine for most strategy work). The expensive feeds are for people who need the live tick — that's a different game.</blockquote>
+
+      <!-- AFFILIATE LINK SLOT: Twelve Data — replace the href with your referral/link once accepted. Position the paid tier for higher rate limits + more history. -->
+      <div class="aff-box">
+        <div class="h">📈 When you outgrow the free tier (optional)</div>
+        <p>If your watchlist and update frequency outgrow the free call caps, Twelve Data's paid tiers are the natural next step — more history, more symbols, and higher rate limits under the same documented API you already know.</p>
+        <!-- PASTE REAL TWELVE DATA LINK HERE -->
+        <a class="aff-btn" href="#affiliate-twelvedata-paid" target="_blank" rel="sponsored nofollow noopener">See Twelve Data pricing →</a>
+      </div>
+
+      <!-- AFFILIATE LINK SLOT: TradingView — replace the href with your partner/referral link once accepted. Charting companion to the data pipeline. -->
+      <div class="aff-box">
+        <div class="h">📊 Visual companion to your data (optional)</div>
+        <p>A charting platform with alerts, screeners, and drawing tools is the visual half of a data pipeline. TradingView is the most common choice for retail traders, and its paid plans add more indicators, timeframes, and alerts on top of a usable free tier.</p>
+        <!-- PASTE REAL TRADINGVIEW LINK HERE -->
+        <a class="aff-btn" href="#affiliate-tradingview-pro" target="_blank" rel="sponsored nofollow noopener">Explore TradingView plans →</a>
+      </div>
+
+      <!-- AFFILIATE LINK SLOT: Amazon Associates — replace the href with your Amazon tracking URL for this book once you have an account -->
+      <div class="aff-box">
+        <div class="h">📚 If you'll be building in Python (optional)</div>
+        <p>Once you're pulling endpoints and assembling a pipeline, Yves Hilpisch's <em>Python for Finance</em> is a solid, practical bridge from "I can read a CSV" to "I can build a small data system" without needing a data-science degree.</p>
+        <!-- PASTE REAL AMAZON LINK HERE -->
+        <a class="aff-btn" href="#affiliate-amazon-hilpisch-pythonfinance" target="_blank" rel="sponsored nofollow noopener">View Python for Finance on Amazon →</a>
+      </div>
+
+      <div class="callout take">
+        <span class="lab">Key takeaways</span>
+        <ul>
+          <li><strong>Free is enough for most retail work if you accept delayed data</strong> and treat unofficial endpoints (Yahoo) as hobby-grade: cache, batch, add retries, and keep a second source.</li>
+          <li><strong>Match the tool to the job:</strong> Twelve Data for a stable base API, Moomoo OpenD for your own near-real-time quotes, Stooq for simple no-key CSV pulls, and FRED for the macro layer (rates, CPI, yield curve).</li>
+          <li><strong>Build a minimal, robust stack, not a maxed-out one:</strong> pull a watchlist a couple of times a day, store it locally, and analyze offline. Read the commercial-use terms before you build anything public or monetized on top of a free feed.</li>
+        </ul>
+      </div>
+
+      <div class="related">
+        <div class="lab">Keep reading</div>
+        <ul>
+          <li><a href="a1-what-is-implied-volatility.html">What Is Implied Volatility? <span class="arw">→</span></a></li>
+          <li><a href="a2-wheel-strategy-explained.html">The Wheel Strategy, Explained Honestly <span class="arw">→</span></a></li>
+          <li><a href="a3-reading-us-portfolio-diversification.html">Building a Diversified US Portfolio <span class="arw">→</span></a></li>
+          <li><a href="index.html#articles">Back to all guides <span class="arw">→</span></a></li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-top">
+      <div class="foot-brand"><span class="mark">J</span> Joker AI Learn</div>
+      <div class="foot-links">
+        <a href="index.html#articles">Guides</a>
+        <a href="a4-free-market-data-apis-for-retail.html">Data APIs</a>
+        <a href="a1-what-is-implied-volatility.html">IV Basics</a>
+      </div>
+    </div>
+    <p class="disclaimer"><b>Educational content, not financial advice.</b> Market data has latency and accuracy limitations; free feeds may be delayed or change without notice. Nothing here is a recommendation to buy, sell or hold any security. Verify terms of use before building on any free data source.</p>
+    <p class="copyright">© 2026 Joker AI<span class="sep">·</span>Some links on this site may be affiliate links, meaning we may earn a commission at no extra cost to you.</p>
+  </div>
+</footer>
+
+</body>
+</html>

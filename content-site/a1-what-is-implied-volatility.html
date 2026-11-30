@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="description" content="Implied volatility (IV) explained for retail options traders: what it measures, how it differs from realized volatility, IV rank and percentile, the VIX, and how to decide when options are cheap or expensive.">
+<meta name="robots" content="index, follow">
+<title>What Is Implied Volatility (IV)? A Plain-English Guide | Joker AI Learn</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+
+<nav class="nav">
+  <div class="wrap">
+    <a class="brand" href="index.html"><span class="mark">J</span> Joker&nbsp;AI <small>Learn</small></a>
+    <div class="navlinks">
+      <a class="hide-sm" href="index.html#articles">Guides</a>
+      <a class="hide-sm" href="a4-free-market-data-apis-for-retail.html">Tools</a>
+      <a class="cta" href="index.html#articles">All Guides</a>
+    </div>
+  </div>
+</nav>
+
+<main>
+  <div class="wrap content">
+    <div class="prose">
+
+      <nav class="crumb">
+        <a href="index.html">Guides</a><span class="sep">/</span><span>Options Basics</span>
+      </nav>
+
+      <header class="article-head">
+        <div class="meta-row">
+          <span class="chip gold">Options</span>
+          <span class="chip green">Beginner</span>
+          <span class="chip">~6 min read</span>
+        </div>
+        <h1>What Is Implied Volatility (IV), and Why It Decides What Your Option Costs</h1>
+        <p class="lede">Two traders can buy the exact same option on the same stock the same day — one pays a little, the other pays a lot — because the market's sense of <em>how wildly the stock will move</em> changed between them. That "wildness" is implied volatility, and it is the single biggest lever on option prices. Here is what it actually is, how to read it, and how to use it against your own overpaying habits.</p>
+      </header>
+
+      <h2><span class="hno">01</span> Volatility is the market's estimate of movement</h2>
+      <p>Volatility, at its core, is a measure of <strong>how big the price swings of a security tend to be</strong>. A stock that routinely moves 1–2% a day is less volatile than one that swings 5–8% a day. Traders and models express this as an <strong>annualized percentage</strong>, which is why you see numbers like "IV of 35%."</p>
+      <p>That phrasing trips people up. An IV of 35% does <strong>not</strong> mean "the stock will move 35% this year." It means the market is pricing in the <strong>daily move</strong> you'd expect if annualized daily swings of that size kept happening. A rough mental shortcut: divide the IV by about 15.8 to get an average <em>daily</em> move. So an IV of 35% corresponds to an average daily move of roughly 2.2% (35 ÷ 15.8 ≈ 2.2%). Use it as a feel, not a forecast — but it is the bridge between the scary annualized number and what you actually see on a chart.</p>
+
+      <h2><span class="hno">02</span> "Implied" means it is backed out of the price</h2>
+      <p>Here is the key idea. Option prices are quoted in the market as <strong>market prices</strong>, but those prices reflect many things at once: time left, strike price, interest rates, dividends — and <strong>how much movement everyone expects</strong>. Implied volatility is the one input in the standard option-pricing model (Black–Scholes) that is <strong>not known in advance</strong>, so traders work <em>backwards</em>: given the price someone is willing to pay, what volatility must the market be assuming for that price to make sense?</p>
+      <p>That "working backwards" is why it is called <strong>implied</strong>. It is not a measurement of past movement. It is the market's collective, forward-looking <strong>guess about future movement</strong>, expressed as a number you can compare. When IV is high, the option is expensive <em>because</em> traders expect big swings. When IV is low, the option is cheap <em>because</em> the market expects calm. You are not just buying a bet on direction — you are also paying (or collecting) for that expectation.</p>
+
+      <h2><span class="hno">03</span> Implied vs. realized volatility</h2>
+      <p>It helps to contrast the two terms that get confused constantly:</p>
+      <ul>
+        <li><strong>Realized (historical) volatility</strong> — what the stock <em>actually did</em> over some past window, measured from its daily closes. It is backward-looking and objective.</li>
+        <li><strong>Implied volatility</strong> — what the market <em>thinks</em> will happen going forward, priced into options. It is forward-looking and subjective.</li>
+      </ul>
+      <p>These two are often far apart, and that gap is where information (and mistakes) live. After a violent drop, realized volatility spikes but implied can spike even harder — because fear is priced in <em>before</em> the next move, not after. Conversely, in a long quiet uptrend, implied can sit <em>below</em> recent realized levels. Watching the relationship between the two, rather than the raw IV number, is what separates traders who are aware of what they're paying for from those who are not.</p>
+      <blockquote>Rule of thumb: when implied volatility is well <strong>above</strong> recent realized volatility, options are relatively <strong>rich</strong>. When implied is at or below realized, they are relatively <strong>cheap</strong>. "Relatively" is doing real work there — it is about the stock's own recent history, not a fixed number.</blockquote>
+
+      <h2><span class="hno">04</span> IV rank and IV percentile: comparing a stock to itself</h2>
+      <p>A raw IV number is hard to judge in isolation — a 20% IV can be cheap for a mega-cap bank and dearth for a biotech. So traders compare a stock's current IV to its <strong>own range over the past year</strong>. The two most useful lenses:</p>
+      <ul>
+        <li><strong>IV rank</strong> — where today's IV sits between its 52-week low and high, as a 0–100 score. <em>IVR = (current IV − 52-week low) ÷ (52-week high − 52-week low) × 100.</em> An IVR of 80 means today's IV is in the top 20% of the year's range.</li>
+        <li><strong>IV percentile</strong> — the percentage of the past year's <em>days</em> on which IV was lower than today's. An IV percentile of 80 means IV today is higher than it was on 80% of the days in the past year.</li>
+      </ul>
+      <p>They differ subtly: rank is range-based (sensitive to a single extreme spike), percentile is distribution-based (robust to outliers). For most retail traders either is fine — <strong>pick one, stay consistent, and treat it as a dial</strong>: low = options cheap (buying is less punishing), high = options rich (selling/premium-collection becomes more attractive). This is the practical heart of the guide: it turns a scary float into a simple "is this a good time to buy, or to sell, an option?" question.</p>
+
+      <h2><span class="hno">05</span> The VIX: one number for the whole market</h2>
+      <p>You may have heard the <strong>VIX</strong> called the "fear index." Formally, it is the CBOE Volatility Index — an index of <strong>S&amp;P 500 implied volatility</strong> built from a basket of near-term S&amp;P 500 index options. It is implied volatility, but for the broad market rather than a single stock. Use it the same way: as a gauge of how much short-term turbulence the market expects. Calm, complacent markets tend to show a low VIX; panic tends to show a high one. Individual stocks carry their own IV on top of this broad baseline, so a low-VIX day still can have a high-IV stock with an event coming up.</p>
+
+      <h2><span class="hno">06</span> What you should actually do with IV</h2>
+      <p>IV is not a direction signal — it tells you nothing about whether the stock goes up or down. It tells you <strong>the cost of being right</strong>. A few practical habits:</p>
+      <ul>
+        <li><strong>Check IV rank before buying an option.</strong> Buying a long-dated, high-IV option on an event is one of the fastest ways to give your money back. You are paying a premium that often deflates after the event, even if you got the direction "right."</li>
+        <li><strong>Use high IV as a cue to sell, not to buy.</strong> The same rich premium that punishes a buyer is a bigger premium for a seller to collect — which is exactly the logic behind the wheel strategy covered in the next guide.</li>
+        <li><strong>Know your event calendar.</strong> Earnings, Federal Reserve meetings, and macro data release are where implied volatility is most inflated. You are making a deliberate choice to trade around them — or to stay out.</li>
+        <li><strong>Re-check after big moves.</strong> A crash can make a previously "cheap" option suddenly rich. Your IV rank can jump many points in a day.</li>
+      </ul>
+
+      <div class="callout warn">
+        <span class="lab">Honest risk note</span>
+        <ul>
+          <li>High implied volatility does <strong>not</strong> guarantee big moves will happen — it often <em>overstates</em> them, which is why buying rich options frequently loses money to "vol crush."</li>
+          <li>IV rank is only as good as the window you use. A stock that was calm for 11 months and wild for 1 will have a distorted 52-week range.</li>
+          <li>Options expire. Even a correct IV read cannot save a trade that runs out of time.</li>
+        </ul>
+      </div>
+
+      <!-- AFFILIATE LINK SLOT: Amazon Associates — replace the href below with your Amazon Associates tracking URL for this book once you have an account -->
+      <div class="aff-box">
+        <div class="h">📚 Go deeper (optional)</div>
+        <p>If you want the full, rigorous treatment of how volatility drives option prices, the standard reference for decades is Sheldon Natenberg's <em>Option Volatility and Pricing</em>. It is dense but is the book that made IV a tradable concept for individuals.</p>
+        <!-- PASTE REAL AMAZON LINK HERE -->
+        <a class="aff-btn" href="#affiliate-amazon-natenberg-iv" target="_blank" rel="sponsored nofollow noopener">View Option Volatility and Pricing on Amazon →</a>
+      </div>
+
+      <div class="callout take">
+        <span class="lab">Key takeaways</span>
+        <ul>
+          <li><strong>IV is the market's forward-looking guess of future movement</strong>, backed out of option prices — not a measure of the past and not a direction signal.</li>
+          <li><strong>Use IV rank (0–100) to judge "cheap vs. rich"</strong> relative to the stock's own recent history. Low = less punishing to buy; high = more attractive to sell.</li>
+          <li><strong>Divide IV by ~15.8 to feel the average daily move</strong> it implies. Check IV before buying, and re-check it after any big market move.</li>
+        </ul>
+      </div>
+
+      <div class="related">
+        <div class="lab">Keep reading</div>
+        <ul>
+          <li><a href="a2-wheel-strategy-explained.html">The Wheel Strategy, Explained Honestly <span class="arw">→</span></a></li>
+          <li><a href="a4-free-market-data-apis-for-retail.html">Free &amp; Cheap Market Data APIs <span class="arw">→</span></a></li>
+          <li><a href="a3-reading-us-portfolio-diversification.html">Building a Diversified US Portfolio <span class="arw">→</span></a></li>
+          <li><a href="index.html#articles">Back to all guides <span class="arw">→</span></a></li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-top">
+      <div class="foot-brand"><span class="mark">J</span> Joker AI Learn</div>
+      <div class="foot-links">
+        <a href="index.html#articles">Guides</a>
+        <a href="a1-what-is-implied-volatility.html">IV Basics</a>
+        <a href="a2-wheel-strategy-explained.html">The Wheel</a>
+      </div>
+    </div>
+    <p class="disclaimer"><b>Educational content, not financial advice.</b> Options involve substantial risk of loss and are not suitable for every investor. This article is for education only and is not a recommendation to buy, sell or hold any security.</p>
+    <p class="copyright">© 2026 Joker AI<span class="sep">·</span>Some links on this site may be affiliate links, meaning we may earn a commission at no extra cost to you.</p>
+  </div>
+</footer>
+
+</body>
+</html>
