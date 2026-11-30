@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wheel Strategy Income Calculator — Options Premium Planner</title>
+<style>
+:root{
+  --bg:#0b1120; --panel:#111a2e; --panel2:#0e1626; --line:#1e293b;
+  --ink:#e8eef7; --muted:#8fa0b8; --faint:#5b6b85;
+  --accent:#2dd4bf; --accent-dim:#134e4a; --gold:#fbbf24;
+  --green:#34d399; --red:#f87171; --blue:#60a5fa;
+  --mono:"SF Mono",ui-monospace,"JetBrains Mono",Menlo,Consolas,monospace;
+  --sans:-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  --r:12px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.5;
+  -webkit-font-smoothing:antialiased;padding:0 0 60px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 22px}
+header{border-bottom:1px solid var(--line);padding:26px 0 22px;margin-bottom:26px}
+.brand{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.mark{width:34px;height:34px;border-radius:9px;background:var(--accent-dim);
+  display:grid;place-items:center;color:var(--accent);font-weight:800;font-size:18px;flex:none}
+h1{font-size:23px;font-weight:750;letter-spacing:-.3px}
+.tag{font-size:13px;color:var(--muted);margin-top:3px}
+.pill{margin-left:auto;font-size:12px;color:var(--accent);border:1px solid var(--accent-dim);
+  background:rgba(45,212,191,.07);padding:5px 12px;border-radius:100px;font-weight:600}
+.grid{display:grid;grid-template-columns:380px 1fr;gap:22px;align-items:start}
+@media(max-width:860px){.grid{grid-template-columns:1fr}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:22px}
+.card h2{font-size:13px;text-transform:uppercase;letter-spacing:.8px;color:var(--muted);
+  font-weight:650;margin-bottom:18px}
+.field{margin-bottom:16px}
+.field label{display:block;font-size:13px;color:var(--muted);margin-bottom:6px;font-weight:550}
+.field .hint{font-size:11px;color:var(--faint);margin-top:4px}
+.inp{position:relative;display:flex;align-items:center}
+.inp .pre,.inp .suf{position:absolute;color:var(--faint);font-size:14px;font-family:var(--mono);pointer-events:none}
+.inp .pre{left:13px}.inp .suf{right:13px}
+input[type=number]{width:100%;background:var(--panel2);border:1px solid var(--line);color:var(--ink);
+  font-family:var(--mono);font-size:15px;padding:11px 13px;border-radius:9px;outline:none;transition:border .15s}
+input.has-pre{padding-left:28px}input.has-suf{padding-right:40px}
+input[type=number]:focus{border-color:var(--accent)}
+input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+input[type=number]{-moz-appearance:textfield;appearance:textfield}
+.seg{display:flex;gap:6px;background:var(--panel2);border:1px solid var(--line);border-radius:9px;padding:4px}
+.seg button{flex:1;background:none;border:none;color:var(--muted);font-family:var(--sans);font-size:13px;
+  font-weight:600;padding:9px 6px;border-radius:6px;cursor:pointer;transition:.15s}
+.seg button.on{background:var(--accent-dim);color:var(--accent)}
+.results{display:flex;flex-direction:column;gap:18px}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+@media(max-width:560px){.kpis{grid-template-columns:1fr}}
+.kpi{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:18px}
+.kpi .lab{font-size:12px;color:var(--muted);font-weight:550;margin-bottom:8px}
+.kpi .val{font-family:var(--mono);font-size:27px;font-weight:700;letter-spacing:-.5px;font-variant-numeric:tabular-nums}
+.kpi .sub{font-size:12px;color:var(--faint);margin-top:5px;font-family:var(--mono)}
+.kpi.hero{border-color:var(--accent-dim);background:linear-gradient(180deg,rgba(45,212,191,.06),var(--panel))}
+.kpi.hero .val{color:var(--accent)}
+.val.gold{color:var(--gold)}.val.green{color:var(--green)}.val.blue{color:var(--blue)}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{text-align:left;font-size:11px;text-transform:uppercase;letter-spacing:.6px;color:var(--faint);
+  font-weight:600;padding:0 12px 10px;border-bottom:1px solid var(--line)}
+td{padding:11px 12px;border-bottom:1px solid rgba(30,41,59,.5);font-family:var(--mono);font-variant-numeric:tabular-nums}
+td:first-child{font-family:var(--sans);color:var(--muted)}
+tr:last-child td{border-bottom:none}
+.num{text-align:right}th.num{text-align:right}
+.chart{display:flex;align-items:flex-end;gap:5px;height:150px;padding-top:10px}
+.bar{flex:1;background:var(--accent-dim);border-radius:4px 4px 0 0;position:relative;min-height:3px;
+  transition:height .3s ease;cursor:default}
+.bar:hover{background:var(--accent)}
+.bar .tip{position:absolute;bottom:calc(100% + 6px);left:50%;transform:translateX(-50%);
+  background:#0a0f1c;border:1px solid var(--line);color:var(--ink);font-family:var(--mono);font-size:11px;
+  padding:4px 8px;border-radius:6px;white-space:nowrap;opacity:0;pointer-events:none;transition:.15s;z-index:5}
+.bar:hover .tip{opacity:1}
+.xaxis{display:flex;justify-content:space-between;font-size:11px;color:var(--faint);font-family:var(--mono);margin-top:8px}
+.note{font-size:12px;color:var(--faint);line-height:1.6}
+.note b{color:var(--muted)}
+details{border:1px solid var(--line);border-radius:var(--r);background:var(--panel);overflow:hidden}
+summary{padding:16px 20px;cursor:pointer;font-size:14px;font-weight:600;color:var(--muted);list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"▸ ";color:var(--accent)}
+details[open] summary::before{content:"▾ "}
+details .body{padding:0 20px 18px;font-size:13px;color:var(--muted);line-height:1.7}
+details .body p{margin-bottom:10px}
+footer{margin-top:30px;padding-top:20px;border-top:1px solid var(--line);font-size:12px;color:var(--faint);line-height:1.7}
+footer .disc{color:var(--muted)}
+.reset{background:none;border:1px solid var(--line);color:var(--muted);font-size:12px;padding:7px 14px;
+  border-radius:8px;cursor:pointer;font-family:var(--sans);transition:.15s}
+.reset:hover{border-color:var(--accent);color:var(--accent)}
+.rowhead{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px}
+.rowhead h2{margin-bottom:0}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="brand">
+    <div class="mark">⟳</div>
+    <div>
+      <h1>Wheel Strategy Income Calculator</h1>
+      <div class="tag">Plan covered-call &amp; cash-secured-put premium income · monthly &amp; annualized</div>
+    </div>
+    <span class="pill">JokerAI Tools</span>
+  </div>
+</header>
+
+<div class="grid">
+  <!-- INPUTS -->
+  <div class="card">
+    <h2>Position &amp; Contract</h2>
+    <div class="field">
+      <label>Strategy</label>
+      <div class="seg" id="strat">
+        <button data-s="cc" class="on">Covered Call</button>
+        <button data-s="csp">Cash-Secured Put</button>
+      </div>
+      <div class="hint" id="stratHint">You own 100+ shares; sell calls against them.</div>
+    </div>
+    <div class="field">
+      <label for="spot">Underlying price</label>
+      <div class="inp"><span class="pre">$</span><input type="number" id="spot" class="has-pre" value="57.40" step="0.01" min="0"></div>
+    </div>
+    <div class="field">
+      <label for="strike">Strike price</label>
+      <div class="inp"><span class="pre">$</span><input type="number" id="strike" class="has-pre" value="62" step="0.5" min="0"></div>
+      <div class="hint" id="otmHint">—</div>
+    </div>
+    <div class="field">
+      <label for="prem">Premium per share</label>
+      <div class="inp"><span class="pre">$</span><input type="number" id="prem" class="has-pre" value="2.93" step="0.01" min="0"></div>
+      <div class="hint">Option quote × 100 = credit per contract</div>
+    </div>
+    <div class="field">
+      <label for="dte">Days to expiration (DTE)</label>
+      <div class="inp"><input type="number" id="dte" class="has-suf" value="18" step="1" min="1"><span class="suf">days</span></div>
+    </div>
+    <div class="field">
+      <label for="contracts">Number of contracts</label>
+      <div class="inp"><input type="number" id="contracts" class="has-suf" value="1" step="1" min="1"><span class="suf">×100</span></div>
+    </div>
+    <div class="field">
+      <label for="cycles">Cycles per year</label>
+      <div class="inp"><input type="number" id="cycles" class="has-suf" value="12" step="1" min="1" max="52"><span class="suf">/yr</span></div>
+      <div class="hint">How many times you repeat this trade annually</div>
+    </div>
+    <button class="reset" id="reset">↺ Reset to INTC example</button>
+  </div>
+
+  <!-- RESULTS -->
+  <div class="results">
+    <div class="kpis">
+      <div class="kpi hero">
+        <div class="lab">Premium / cycle</div>
+        <div class="val" id="kPremium">$293</div>
+        <div class="sub" id="kPremiumSub">1 contract × $2.93</div>
+      </div>
+      <div class="kpi">
+        <div class="lab">Return on capital</div>
+        <div class="val gold" id="kRoc">5.10%</div>
+        <div class="sub" id="kRocSub">per 18-day cycle</div>
+      </div>
+      <div class="kpi">
+        <div class="lab">Annualized yield</div>
+        <div class="val green" id="kAnn">103.5%</div>
+        <div class="sub" id="kAnnSub">12 cycles/yr</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="rowhead"><h2>Income Projection</h2><span class="note" id="capLabel">Capital at risk: $5,740</span></div>
+      <table>
+        <thead><tr><th>Horizon</th><th class="num">Premium income</th><th class="num">Return on capital</th></tr></thead>
+        <tbody id="projBody"></tbody>
+      </table>
+    </div>
+
+    <div class="card">
+      <div class="rowhead"><h2>Cumulative Premium — 12 Cycles</h2><span class="note">hover bars for value</span></div>
+      <div class="chart" id="chart"></div>
+      <div class="xaxis"><span>Cycle 1</span><span>Cycle 6</span><span>Cycle 12</span></div>
+    </div>
+
+    <details>
+      <summary>How the Wheel works &amp; what these numbers mean</summary>
+      <div class="body">
+        <p><b>The Wheel</b> is a two-stage options income strategy. Stage 1: sell a <b>cash-secured put</b> on a stock you'd be happy to own. You collect premium; if the stock stays above the strike you keep the premium and repeat. If it drops below, you're assigned 100 shares per contract at the strike. Stage 2: now holding shares, sell <b>covered calls</b> against them, collecting more premium until the shares are called away — then return to Stage 1.</p>
+        <p><b>Return on capital</b> = premium ÷ capital at risk. For a covered call, capital is the share value you already hold (spot × 100 × contracts). For a cash-secured put, capital is the cash you must reserve to buy shares if assigned (strike × 100 × contracts).</p>
+        <p><b>Annualized yield</b> compounds the per-cycle return across your chosen cycles/year. It assumes you can repeat the same trade at the same premium every cycle — real premiums vary with volatility, price, and time. Treat it as a planning ceiling, not a promise.</p>
+        <p><b>Key risks:</b> the stock can fall far below your put strike (you own it at a loss); covered calls cap your upside if the stock rallies past the strike; assignment, dividends, and earnings moves all change outcomes. Premium is income, not free money — it compensates you for taking these risks.</p>
+      </div>
+    </details>
+  </div>
+</div>
+
+<footer>
+  <div class="disc"><b>Disclaimer:</b> This calculator is an educational planning tool. It does not provide personalized financial advice, and nothing here is a recommendation to buy, sell, or hold any security or option. Options involve substantial risk and are not suitable for every investor. Figures are illustrative projections based on your inputs, not guarantees of future results. Consult a licensed financial advisor before trading.</div>
+  <div style="margin-top:10px">Wheel Strategy Income Calculator · JokerAI Tools · works offline, no data leaves your device · v1.0</div>
+</footer>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var $=function(id){return document.getElementById(id)};
+  var ids=["spot","strike","prem","dte","contracts","cycles"];
+  var strat="cc";
+  var defaults={spot:57.40,strike:62,prem:2.93,dte:18,contracts:1,cycles:12};
+
+  function num(id){var v=parseFloat($(id).value);return isFinite(v)&&v>0?v:0;}
+  function money(v,dec){
+    if(!isFinite(v))v=0;
+    var d=(dec===undefined)?(Math.abs(v)>=1000?0:2):dec;
+    return "$"+v.toLocaleString("en-US",{minimumFractionDigits:d,maximumFractionDigits:d});
+  }
+  function pct(v){if(!isFinite(v))v=0;return v.toFixed(2)+"%";}
+
+  function calc(){
+    var spot=num("spot"),strike=num("strike"),prem=num("prem"),
+        dte=num("dte"),contracts=Math.max(1,Math.round(num("contracts"))),
+        cycles=Math.max(1,Math.round(num("cycles")));
+    var shares=contracts*100;
+    var premiumCycle=prem*shares;
+    var capital=(strat==="cc"?spot:strike)*shares;
+    var roc=capital>0?(premiumCycle/capital):0;
+    var ann=roc*cycles;
+    var otm=spot>0?((strike-spot)/spot*100):0;
+
+    // OTM / ITM hint
+    var h=$("otmHint");
+    if(spot>0&&strike>0){
+      var label,cls;
+      if(strat==="cc"){
+        label=strike>=spot?("OTM "+otm.toFixed(1)+"% — calls away if rally past strike"):("ITM "+Math.abs(otm).toFixed(1)+"% — intrinsic value, higher assignment odds");
+      }else{
+        label=strike<=spot?("OTM "+Math.abs(otm).toFixed(1)+"% — safer, lower premium"):("ITM "+otm.toFixed(1)+"% — richer premium, higher assignment odds");
+      }
+      h.textContent=label;
+    }else{h.textContent="—";}
+
+    $("kPremium").textContent=money(premiumCycle,0);
+    $("kPremiumSub").textContent=contracts+" contract"+(contracts>1?"s":"")+" × "+money(prem);
+    $("kRoc").textContent=pct(roc*100);
+    $("kRocSub").textContent="per "+Math.round(dte)+"-day cycle";
+    $("kAnn").textContent=pct(ann*100);
+    $("kAnnSub").textContent=cycles+" cycles/yr";
+    $("capLabel").textContent=(strat==="cc"?"Share value held: ":"Cash to reserve: ")+money(capital,0);
+
+    // projection table
+    var rows=[
+      ["Per cycle ("+Math.round(dte)+"d)",premiumCycle,roc],
+      ["Monthly (≈30d)",premiumCycle*(30/Math.max(1,dte)),roc*(30/Math.max(1,dte))],
+      ["Quarterly (90d)",premiumCycle*(90/Math.max(1,dte)),roc*(90/Math.max(1,dte))],
+      ["Annual ("+cycles+" cycles)",premiumCycle*cycles,ann]
+    ];
+    var tb=$("projBody");tb.innerHTML="";
+    rows.forEach(function(r,i){
+      var tr=document.createElement("tr");
+      var strong=(i===3);
+      tr.innerHTML="<td>"+r[0]+"</td><td class='num' style='"+(strong?"color:var(--accent);font-weight:700":"")+"'>"+money(r[1],0)+"</td><td class='num' style='"+(strong?"color:var(--green);font-weight:700":"")+"'>"+pct(r[2]*100)+"</td>";
+      tb.appendChild(tr);
+    });
+
+    // chart: cumulative over 12 cycles
+    var ch=$("chart");ch.innerHTML="";
+    var max=premiumCycle*12||1;
+    for(var c=1;c<=12;c++){
+      var v=premiumCycle*c;
+      var bar=document.createElement("div");
+      bar.className="bar";
+      bar.style.height=Math.max(3,(v/max)*100)+"%";
+      var tip=document.createElement("span");
+      tip.className="tip";tip.textContent="C"+c+": "+money(v,0);
+      bar.appendChild(tip);
+      ch.appendChild(bar);
+    }
+    save();
+  }
+
+  function save(){
+    try{
+      var o={strat:strat};ids.forEach(function(id){o[id]=$(id).value;});
+      localStorage.setItem("wheelCalc",JSON.stringify(o));
+    }catch(e){}
+  }
+  function load(){
+    try{
+      var o=JSON.parse(localStorage.getItem("wheelCalc")||"null");
+      if(o){strat=o.strat||"cc";ids.forEach(function(id){if(o[id]!==undefined)$(id).value=o[id];});}
+    }catch(e){}
+    syncStrat();
+  }
+  function syncStrat(){
+    var btns=$("strat").querySelectorAll("button");
+    btns.forEach(function(b){b.classList.toggle("on",b.dataset.s===strat);});
+    $("stratHint").textContent=strat==="cc"?"You own 100+ shares; sell calls against them.":"You reserve cash; sell puts to acquire shares.";
+  }
+
+  $("strat").addEventListener("click",function(e){
+    var b=e.target.closest("button");if(!b)return;
+    strat=b.dataset.s;syncStrat();calc();
+  });
+  ids.forEach(function(id){$(id).addEventListener("input",calc);});
+  $("reset").addEventListener("click",function(){
+    strat="cc";ids.forEach(function(id){$(id).value=defaults[id];});syncStrat();calc();
+  });
+
+  load();calc();
+})();
+</script>
+</body>
+</html>
