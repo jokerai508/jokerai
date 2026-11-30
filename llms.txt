@@ -10,13 +10,13 @@
 
 ## Guides
 
-- [Implied Volatility Rank vs Percentile](https://jokerai508.github.io/jokerai/content-site/a1-implied-volatility-rank-percentile.html): How IV Rank and IV Percentile differ and how to use them to time option premium selling.
-- [The Wheel Strategy, Step by Step](https://jokerai508.github.io/jokerai/content-site/a2-wheel-strategy-step-by-step.html): The full cash-secured put → assignment → covered call cycle.
-- [Portfolio Diversification: How Many Stocks](https://jokerai508.github.io/jokerai/content-site/a3-portfolio-diversification-calculator-guide.html): Concentration vs diversification and position sizing.
-- [Free Stock Market API: 5 Real Options](https://jokerai508.github.io/jokerai/content-site/a4-free-stock-market-api.html): Honest comparison of free market-data APIs and their limits.
-- [Dividend Yield vs Yield-on-Cost](https://jokerai508.github.io/jokerai/content-site/a5-dividend-yield-vs-yield-on-cost.html): Which metric matters for long-term dividend income.
-- [Dollar-Cost Averaging vs Lump Sum](https://jokerai508.github.io/jokerai/content-site/a6-dollar-cost-averaging-vs-lump-sum.html): What the data says about timing vs discipline.
-- [Covered Call Income: How Much Can You Really Make](https://jokerai508.github.io/jokerai/content-site/a7-covered-call-income-calculator.html): Realistic covered-call income math and the capped-upside trade-off.
+- [What Is Implied Volatility](https://jokerai508.github.io/jokerai/content-site/a1-what-is-implied-volatility.html): IV Rank vs IV Percentile and how to use them to time option premium selling.
+- [The Wheel Strategy Explained](https://jokerai508.github.io/jokerai/content-site/a2-wheel-strategy-explained.html): The full cash-secured put → assignment → covered call cycle.
+- [Reading US Portfolio Diversification](https://jokerai508.github.io/jokerai/content-site/a3-reading-us-portfolio-diversification.html): Concentration vs diversification and position sizing.
+- [Free Market Data APIs for Retail](https://jokerai508.github.io/jokerai/content-site/a4-free-market-data-apis-for-retail.html): Honest comparison of free market-data APIs and their limits.
+- [Dividend Income Calculator Guide](https://jokerai508.github.io/jokerai/content-site/a5-dividend-income-calculator-guide.html): Dividend yield vs yield-on-cost for long-term income.
+- [Dollar-Cost Averaging and Average Cost](https://jokerai508.github.io/jokerai/content-site/a6-dollar-cost-averaging-average-cost.html): What the data says about timing vs discipline.
+- [Covered Call Income Calculator](https://jokerai508.github.io/jokerai/content-site/a7-covered-call-income-calculator.html): Realistic covered-call income math and the capped-upside trade-off.
 
 ## Full offline versions (one-time purchase)
 
