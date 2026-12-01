@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Free Token Launch Radar — 758 Pre-Token Protocols, Fitted Launch Value & Costed Farm Verdicts</title>
+<meta name="description" content="Free offline token launch radar. 758 pre-token DeFi protocols ranked by fitted launch value, peer-based token odds, and costed farming verdicts. Dual blind holdout validation, integrity strip with snapshot sha256. No signup, no network calls.">
+<link rel="canonical" href="https://jokerai508.github.io/jokerai/products/token-radar/">
+<meta property="og:title" content="Free Token Launch Radar — Pre-Token Protocol Farming Verdicts">
+<meta property="og:description" content="758 pre-token protocols, fitted launch value, peer odds, costed farm verdicts. Dual blind holdout validation. Free, offline, no signup.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://jokerai508.github.io/jokerai/products/token-radar/">
+<link rel="stylesheet" href="app.css">
+<style>
+/* Site chrome — scoped, does not touch the radar's own theme */
+.jk-nav{--jk-bg:#0b1120;--jk-line:#1e293b;--jk-muted:#8fa0b8;--jk-accent:#2dd4bf;
+  background:#0b1120;border-bottom:1px solid #1e293b;padding:12px 22px;
+  font-family:-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;font-size:13px}
+.jk-nav .jk-wrap{max-width:1120px;margin:0 auto;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.jk-nav a{color:#8fa0b8;text-decoration:none}
+.jk-nav a:hover{color:#2dd4bf}
+.jk-nav .jk-brand{color:#e8eef7;font-weight:750;display:flex;align-items:center;gap:8px}
+.jk-nav .jk-mark{width:24px;height:24px;border-radius:6px;background:#134e4a;color:#2dd4bf;
+  display:grid;place-items:center;font-weight:800;font-size:13px}
+.jk-nav .jk-sep{color:#5b6b85}
+.jk-nav .jk-pill{margin-left:auto;color:#34d399;border:1px solid #14532d;background:rgba(52,211,153,.08);
+  padding:3px 10px;border-radius:100px;font-weight:700;font-size:11px}
+.jk-funnel{--jk-bg:#0b1120;--jk-panel:#111a2e;--jk-line:#1e293b;--jk-ink:#e8eef7;--jk-muted:#8fa0b8;--jk-accent:#2dd4bf;
+  background:#0b1120;border-top:1px solid #1e293b;padding:34px 22px 46px;margin-top:30px;
+  font-family:-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:#e8eef7}
+.jk-funnel .jk-wrap{max-width:1120px;margin:0 auto}
+.jk-funnel h2{font-size:15px;text-transform:uppercase;letter-spacing:.8px;color:#8fa0b8;font-weight:650;margin-bottom:16px}
+.jk-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-bottom:22px}
+.jk-card{background:#111a2e;border:1px solid #1e293b;border-radius:12px;padding:18px}
+.jk-card h3{font-size:15px;font-weight:700;margin-bottom:6px}
+.jk-card p{font-size:13px;color:#8fa0b8;line-height:1.5;margin-bottom:12px}
+.jk-card .jk-price{color:#2dd4bf;font-weight:750;font-size:14px}
+.jk-card a.jk-cta{display:inline-block;margin-top:10px;background:#134e4a;color:#2dd4bf;border:1px solid #1f6f52;
+  padding:8px 16px;border-radius:8px;text-decoration:none;font-weight:700;font-size:13px}
+.jk-card a.jk-cta:hover{background:#1f6f52;color:#e8eef7}
+.jk-aff{border:1px dashed #1e293b;border-radius:10px;padding:14px 16px;font-size:12px;color:#5b6b85;margin-bottom:18px}
+.jk-aff a{color:#8fa0b8}
+.jk-disc{font-size:11px;color:#5b6b85;line-height:1.6;border-top:1px solid #1e293b;padding-top:16px}
+.jk-disc a{color:#8fa0b8}
+</style>
+</head>
+<body>
+<nav class="jk-nav" aria-label="Site navigation">
+  <div class="jk-wrap">
+    <a class="jk-brand" href="/jokerai/"><span class="jk-mark">J</span> Joker AI</a>
+    <span class="jk-sep">/</span>
+    <a href="/jokerai/products/">Free Tools</a>
+    <span class="jk-sep">/</span>
+    <span style="color:#e8eef7">Token Launch Radar</span>
+    <span class="jk-pill">Free · Offline · No signup</span>
+  </div>
+</nav>
+
+<main id="board" tabindex="-1" aria-busy="true"></main>
+
+<section class="jk-funnel" aria-label="More tools from Joker AI">
+  <div class="jk-wrap">
+    <h2>More from Joker AI</h2>
+    <div class="jk-cards">
+      <div class="jk-card">
+        <h3>📈 Wheel Strategy Income Calculator</h3>
+        <p>Plan covered-call &amp; cash-secured-put premium income. Annualized yield, assignment scenarios, breakeven.</p>
+        <span class="jk-price">$19</span> <span style="color:#5b6b85;font-size:12px">· launch $9 first 20</span><br>
+        <a class="jk-cta" href="https://btlimber.gumroad.com/l/bqaigw" rel="sponsored nofollow">Get the calculator →</a>
+      </div>
+      <div class="jk-card">
+        <h3>💰 Dividend Income Planner</h3>
+        <p>DRIP &amp; yield-on-cost projector. Model dividend growth, reinvestment, and retirement income.</p>
+        <span class="jk-price">$12</span> <span style="color:#5b6b85;font-size:12px">· launch $6 first 20</span><br>
+        <a class="jk-cta" href="https://btlimber.gumroad.com/l/zfmnwe" rel="sponsored nofollow">Get the planner →</a>
+      </div>
+      <div class="jk-card">
+        <h3>🧮 Free DCA Calculator</h3>
+        <p>Average cost basis &amp; dollar-cost-averaging projector. Free, offline, no signup.</p>
+        <span class="jk-price" style="color:#34d399">Free</span><br>
+        <a class="jk-cta" href="/jokerai/products/dca-calculator/">Open the tool →</a>
+      </div>
+    </div>
+    <div class="jk-aff">
+      🤝 Broker / tool affiliate slot — <a href="#" rel="sponsored nofollow">placeholder</a> (real link pending).
+    </div>
+    <p class="jk-disc">
+      <strong>Disclaimer:</strong> This radar is an educational research tool, not financial advice. Pre-token protocol
+      valuations are model estimates from a public DefiLlama snapshot (as of 2026-11-14), not predictions or guarantees.
+      Farming airdrops carries smart-contract, rug-pull, and opportunity-cost risk; many protocols never launch a token.
+      Do your own research. Data: DefiLlama (api.llama.fi/protocols). Model radar-3 with dual blind holdout validation;
+      see the on-page integrity strip for the snapshot sha256 and fitted multiples.
+      · <a href="/jokerai/products/">All free tools</a> · <a href="/jokerai/content-site/">Guides</a>
+    </p>
+  </div>
+</section>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
