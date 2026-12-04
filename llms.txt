@@ -1,22 +1,12 @@
 # JokerAI — Free Stock & Options Income Tools
 
-> Free, no-signup calculators and plain-English guides for US stock and options income investors: the Wheel strategy, covered calls, dividend planning, dollar-cost averaging, and portfolio diversification. Educational tools, not financial advice.
+> Free, no-signup calculators for US stock and options income investors: the Wheel strategy, covered calls, dividend planning, dollar-cost averaging, and portfolio diversification. Educational tools, not financial advice.
 
 ## Tools (free, no signup)
 
 - [Wheel Strategy Income Calculator](https://jokerai508.github.io/jokerai/products/wheel-calculator/index.html): Project monthly cash-secured put + covered call premium, annualized yield, cost basis and assignment outcome.
 - [Dividend Income Planner](https://jokerai508.github.io/jokerai/products/dividend-planner/index.html): Project dividend income, yield-on-cost and DRIP reinvestment growth over time.
 - [Dollar-Cost Averaging Calculator](https://jokerai508.github.io/jokerai/products/dca-calculator/index.html): Compare DCA vs lump-sum investing and see the full offline version.
-
-## Guides
-
-- [What Is Implied Volatility](https://jokerai508.github.io/jokerai/content-site/a1-what-is-implied-volatility.html): IV Rank vs IV Percentile and how to use them to time option premium selling.
-- [The Wheel Strategy Explained](https://jokerai508.github.io/jokerai/content-site/a2-wheel-strategy-explained.html): The full cash-secured put → assignment → covered call cycle.
-- [Reading US Portfolio Diversification](https://jokerai508.github.io/jokerai/content-site/a3-reading-us-portfolio-diversification.html): Concentration vs diversification and position sizing.
-- [Free Market Data APIs for Retail](https://jokerai508.github.io/jokerai/content-site/a4-free-market-data-apis-for-retail.html): Honest comparison of free market-data APIs and their limits.
-- [Dividend Income Calculator Guide](https://jokerai508.github.io/jokerai/content-site/a5-dividend-income-calculator-guide.html): Dividend yield vs yield-on-cost for long-term income.
-- [Dollar-Cost Averaging and Average Cost](https://jokerai508.github.io/jokerai/content-site/a6-dollar-cost-averaging-average-cost.html): What the data says about timing vs discipline.
-- [Covered Call Income Calculator](https://jokerai508.github.io/jokerai/content-site/a7-covered-call-income-calculator.html): Realistic covered-call income math and the capped-upside trade-off.
 
 ## Full offline versions (one-time purchase)
 
@@ -26,4 +16,3 @@
 ## Optional
 
 - [All tools](https://jokerai508.github.io/jokerai/products/index.html)
-- [Content hub](https://jokerai508.github.io/jokerai/content-site/index.html)
