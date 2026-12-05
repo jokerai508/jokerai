@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>日内空头收盘报告 — 2026-12-04 (ET) · 终版</title>
+<style>/* report-style.css — Joker AI US price-alert dark theme */
+:root {
+  --bg: #0f172a;
+  --card: #1e293b;
+  --text: #e2e8f0;
+  --muted: #94a3b8;
+  --accent: #3b82f6;
+  --success: #22c55e;
+  --danger: #ef4444;
+  --warning: #f59e0b;
+  --border: #334155;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { -webkit-font-smoothing: antialiased; }
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Arial, sans-serif;
+  font-size: 15px; line-height: 1.5; margin: 0; padding: 16px;
+}
+.page { max-width: 720px; margin: 0 auto; padding-bottom: 40px; }
+h1 { font-size: 17px; margin: 0 0 2px 0; letter-spacing: 0.4px; text-transform: uppercase; }
+h1 .dot { color: var(--accent); margin-right: 6px; }
+.subtitle { color: var(--muted); font-size: 12.5px; margin-bottom: 14px; }
+.meta { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px; margin-bottom: 14px; font-size: 12.5px; color: var(--muted); }
+.meta b { color: var(--text); }
+.meta-row { display: flex; gap: 14px; flex-wrap: wrap; }
+.alert-banner { border: 1px solid var(--danger); background: rgba(239,68,68,0.10); color: #fecaca; border-radius: 8px; padding: 10px 12px; font-size: 12.5px; margin-bottom: 14px; }
+.section { margin-bottom: 18px; }
+.section h2 { font-size: 14px; display: flex; align-items: center; gap: 8px; margin-bottom: 10px; color: var(--text); }
+.section h2 .tag { color: var(--accent); }
+table { width: 100%; border-collapse: collapse; font-size: 13px; }
+th { text-align: left; color: var(--muted); font-size: 11px; text-transform: uppercase; letter-spacing: 0.3px; padding: 7px 8px; border-bottom: 1px solid var(--border); }
+td { padding: 7px 8px; border-bottom: 1px solid var(--border); vertical-align: top; }
+tr:last-child td { border-bottom: none; }
+tr:hover { background: rgba(255,255,255,0.03); }
+.sym { font-weight: 700; color: var(--accent); }
+.name { color: var(--muted); font-size: 12.5px; }
+.badge { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 700; letter-spacing: 0.3px; text-transform: uppercase; }
+.badge-urgent { background: rgba(239,68,68,0.18); color: #fca5a5; border: 1px solid rgba(239,68,68,0.45); }
+.badge-review { background: rgba(239,68,68,0.12); color: #f87171; border: 1px solid rgba(239,68,68,0.35); }
+.badge-watch { background: rgba(245,158,11,0.18); color: #fcd34d; border: 1px solid rgba(245,158,11,0.45); }
+.badge-calm { background: rgba(94,114,128,0.15); color: #cbd5e1; border: 1px solid rgba(94,114,128,0.35); }
+.pos { color: var(--success); } .neg { color: var(--danger); } .neu { color: var(--muted); }
+.rsi { font-size: 12px; }
+.range-bar { height: 6px; background: var(--border); border-radius: 3px; overflow: hidden; margin-top: 4px; }
+.range-fill { height: 100%; background: linear-gradient(90deg, var(--success), var(--accent)); }
+.kpi { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 12px; }
+.kpi .tile { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; flex: 1; min-width: 130px; }
+.kpi .tile .v { font-size: 16px; font-weight: 700; margin-top: 2px; }
+.regime { display: flex; align-items: center; gap: 10px; padding: 11px 14px; border-radius: 10px; background: var(--card); border: 1px solid var(--border); margin-bottom: 10px; }
+.regime .dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+.regime-on .dot { background: var(--success); } .regime-neutral .dot { background: var(--warning); } .regime-off .dot { background: var(--danger); }
+.regime b { color: var(--text); }
+.regime .sub { font-size: 12px; color: var(--muted); margin-top: 3px; display: block; }
+.source-chip { display: inline-block; font-size: 10.5px; padding: 1px 6px; border-radius: 6px; background: var(--border); color: var(--accent); font-weight: 700; margin-right: 6px; text-transform: uppercase; }
+.news-item { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 11px 14px; margin-bottom: 10px; }
+.news-item .t { font-weight: 700; margin-bottom: 3px; }
+.news-item .s { font-size: 13px; color: var(--text); margin-bottom: 4px; }
+.news-item .meta { font-size: 11.5px; color: var(--muted); display: flex; gap: 10px; }
+.youtube-item { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 11px 14px; margin-bottom: 10px; }
+.youtube-item .t { font-weight: 700; margin-bottom: 3px; }
+.youtube-item .ch { font-size: 12.5px; color: var(--accent); margin-bottom: 4px; }
+.youtube-item .meta { font-size: 11.5px; color: var(--muted); margin-bottom: 4px; display: flex; gap: 10px; }
+.youtube-item .take { font-size: 13px; color: var(--text); }
+.empty { color: var(--muted); font-size: 13px; padding: 14px; text-align: center; border: 1px dashed var(--border); border-radius: 10px; background: rgba(255,255,255,0.02); }
+.foot { margin-top: 26px; padding-top: 14px; border-top: 1px solid var(--border); color: var(--muted); font-size: 11.5px; text-align: center; }
+.disclaimer { margin-top: 12px; font-size: 11px; color: var(--muted); line-height: 1.5; border-top: 1px solid var(--border); padding-top: 10px; }
+.pulse { animation: pulse 2s infinite; }
+@keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: 0.55; } }
+@media (max-width: 480px) { body { padding: 10px; } .kpi .tile { min-width: 100%; } }
+.signal { font-weight: 800; font-size: 12px; padding: 1px 6px; border-radius: 6px; }
+.signal.add { background: rgba(59,130,246,0.15); color: var(--accent); }
+.signal.hold { background: rgba(148,163,184,0.15); color: #94a3b8; }
+.signal.avoid { background: rgba(239,68,68,0.2); color: #fca5a5; }
+.conf { font-size: 11px; font-weight: 700; color: var(--muted); }
+.zh { color: #94a3b8; }
+
+body { font-size: 17px; }
+table { font-size: 15px; min-width: 560px; }
+th { font-size: 12px; }
+.meta, .subtitle { font-size: 13.5px; }
+.table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; border: 1px solid var(--border); border-radius: 10px; }
+.card { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px; margin-bottom: 10px; font-size: 15px; }
+.card b { color: var(--text); }
+.card ul { margin: 6px 0 0 18px; }
+.card li { margin-bottom: 5px; }
+h1 { font-size: 19px; }
+.section h2 { font-size: 16px; }
+.kpi .tile .v { font-size: 18px; }
+.kpi .tile .l { font-size: 12.5px; color: var(--muted); }
+.ok-banner { border: 1px solid var(--success); background: rgba(34,197,94,0.10); color: #bbf7d0; border-radius: 8px; padding: 10px 12px; font-size: 13.5px; margin-bottom: 14px; }
+</style>
+</head>
+<body>
+<div class="page">
+<h1><span class="dot">●</span>日内空头收盘报告 <span class="badge badge-calm">终版</span></h1>
+<div class="subtitle">2026-12-04（美东）· ORCL + MSTR · 目标 +$200/笔</div>
+<div class="meta">
+<div class="meta-row">
+<span>账户 <b>REAL 283726804520289218</b>（FUTUSG / US）</span>
+<span>OpenD <b>127.0.0.1:11111</b></span>
+</div>
+<div class="meta-row" style="margin-top:6px">
+<span>数据：Moomoo SDK 实时成交 / 费用 / 持仓（<b>只读</b>，未下新单、未改仓、未解锁）</span>
+</div>
+<div class="meta-row" style="margin-top:6px">
+<span>生成：<b>2026-12-05 09:27 SGT</b>（2026-12-04 20:27 ET）· 持仓归零双重确认：<b>✅ 已平</b></span>
+</div>
+</div>
+
+<div class="ok-banner">✅ <b>两笔均已离场，无隔夜持仓、无残留挂单。</b>MSTR 由用户盘后限价单自行回补（17:40 ET @ 63.90），周末跳空风险已消除。Session 已实现净盈亏 <b><span class="pos">+$35.08</span></b>。</div>
+
+<div class="kpi">
+<div class="tile"><div class="l">ORCL 净利</div><div class="v"><span class="neg">−$82.56</span></div></div>
+<div class="tile"><div class="l">MSTR 净利</div><div class="v"><span class="pos">+$117.63</span></div></div>
+<div class="tile"><div class="l">Session 合计（已实现）</div><div class="v"><span class="pos">+$35.08</span></div></div>
+<div class="tile"><div class="l">USD 现金 (us_cash)</div><div class="v">$218.71</div></div>
+<div class="tile"><div class="l">USD 资产 (usd_assets)</div><div class="v">$58,711.32</div></div>
+</div>
+
+<div class="section">
+<h2><span class="tag">①</span>逐笔明细</h2>
+<div class="table-wrap">
+<table>
+<thead><tr><th>股票</th><th>方向/股数</th><th>开仓 (ET)</th><th>平仓 (ET)</th><th>毛利</th><th>费用</th><th>净利</th><th>退出方式</th></tr></thead>
+<tbody>
+<tr><td class="sym">ORCL</td><td>空 98</td><td>97.3033 · 13:54</td><td>98.115 · 14:20</td><td><span class="neg">−$79.55</span></td><td>3.01</td><td><span class="neg">−$82.56</span></td><td><span class="badge badge-review">手动市价 🔴</span></td></tr>
+<tr><td class="sym">MSTR</td><td>空 163</td><td>64.6429 · 14:28</td><td>63.90 · 17:40（盘后）</td><td><span class="pos">+$121.09</span></td><td>3.46</td><td><span class="pos">+$117.63</span></td><td><span class="badge badge-watch">用户限价 🟢</span></td></tr>
+</tbody>
+</table>
+</div>
+</div>
+
+<div class="section">
+<h2><span class="tag">②</span>ORCL — 空单，手动平仓 🔴 亏损</h2>
+<div class="card">
+<ul>
+<li>开仓：空 <b>98 股 @ 97.3033</b>（13:54 ET，FILLED_ALL）；同笔 TP 买回限价 @95.1 + 买停止损 — 平仓时均已 CANCELLED_ALL，<b>无残留</b></li>
+<li>平仓：买回 98 股 @ <b>98.115</b> 市价（14:20 ET，用户手动）</li>
+<li>毛利 <span class="neg">−$79.55</span> ｜ 费用 <b>$3.01</b>（开仓 1.61 + 平仓 1.40）｜ 净利 <span class="neg">−$82.56</span></li>
+<li><b>教训</b>：−9% 跳空股尾盘贴日低追空 = 反弹风险。入场 97.30 近日低，反弹至 98.11 被手动止损。新鲜催化剂 ≠ 延伸日内行情可以追。</li>
+</ul>
+</div>
+</div>
+
+<div class="section">
+<h2><span class="tag">③</span>MSTR — 空单，用户盘后限价回补 🟢 盈利</h2>
+<div class="card">
+<ul>
+<li>开仓：限价 64.62 空 <b>163 股</b>，成交 <b>64.6429</b>（14:28 ET，FILLED_ALL，价格改善）；设计 TP 63.20 / 止损 65.50 → RR 1.68，净目标 +$232</li>
+<li><b>用户退出时间线（SDK 订单记录核实）</b>：16:00–16:02 ET 撤掉原 TP/止损 → 16:02:54 ET 重挂 BUY_BACK 限价 <b>@63.9</b> ×163 → <b>17:40 ET 盘后全部成交</b>（FILLED_ALL）</li>
+<li>毛利 <span class="pos">+$121.09</span> ｜ 费用 <b>$3.46</b>（开仓 1.85 + 平仓 1.61）｜ 净利 <span class="pos">+$117.63</span></li>
+<li>持仓归零双重确认 ✅；原 TP/止损均 CANCELLED_ALL，新限价单 FILLED_ALL，<b>无任何残留挂单</b></li>
+<li>16:40 ET 用户指令「dont auto buy, i monitor myself」→ 监控 16:41 ET 已停、未重启；最终由用户自己的盘后限价单完成离场，<b>无周末持仓</b></li>
+</ul>
+</div>
+</div>
+
+<div class="section">
+<h2><span class="tag">④</span>监控事故与修复（v2 已上线）</h2>
+<div class="card">
+<ul>
+<li><b>事故</b>：v1 监控 SDK 调用挂死 → 进程存活但 2h 无心跳，<b>15:50 ET 强平被静默跳过</b>；旧版报告 cron 又把昨日旧日志（cancel_order bug，模板早已修复用 modify_order）误读为今日故障，浮盈 +$51 为脏缓存</li>
+<li><b>v2 修复</b>：每圈心跳日志；180s 挂死看门狗（过期先用新连接紧急强平再退出）；日志轮转 .prev；平舱需连续两次确认；查询失败 None ≠ 平舱</li>
+<li><b>新规则</b>：活性 = 日志新鲜度（&lt;2 分钟），不是 ps 里进程活着；用户手动接管 → 立即停监控、持仓/挂单不动、风险只提醒一次；收盘报告必须 SDK 实时复核 + 以 HTML 文件交付</li>
+</ul>
+</div>
+</div>
+
+<div class="section">
+<h2><span class="tag">⑤</span>账户交叉核对</h2>
+<div class="card">
+<ul>
+<li>USD 现金 (us_cash)：<b>$218.71</b> ｜ USD 资产 (usd_assets)：<b>$58,711.32</b></li>
+<li>账户总资产（基准货币 <b>HKD</b>）：510,271.18；多头持仓市值 long_mv：500,649.25（用户其他多头仓位，非本 session）</li>
+<li>与 16:41 ET 快照（USD 现金 $10,636.02）的差异来自用户盘后自身操作（MSTR 回补及其他交易）；本报告只核算两笔空头</li>
+<li>accinfo <code>realized_pl = N/A</code>（FUTUSG 同日结算不反映）— 费用以 <code>order_fee_query</code> 精确值为准</li>
+<li>目标对比：+$200/笔 — ORCL −82.56 未达标；MSTR +117.63 达目标的 59%；session 合计 <span class="pos">+$35.08</span></li>
+</ul>
+</div>
+</div>
+
+<div class="foot">
+Joker AI · 日内空头收盘报告（终版）· 生成 2026-12-05 09:27 SGT<br>
+数据源：Moomoo OpenD SDK（订单 / 成交 / 费用 / 持仓 / 账户，只读核实）
+<div class="disclaimer">本报告仅为交易记录与复盘，非投资建议。市场有风险，交易需谨慎。<br>This report is a trade log / post-session review, not investment advice. Trading involves risk.</div>
+</div>
+</div>
+</body>
+</html>
